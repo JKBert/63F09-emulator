@@ -12,19 +12,19 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
 
 static uint64_t f_gray_next_0(ptm_63f40 *self, uint64_t a_g)
 {
-    uint64_t v_b_27984 = 0;
-    v_b_27984 = (v_b_27984 & ~(UINT64_C(0x1) << 2)) | (((uint64_t)(((a_g >> 2) & 1)) << 2) & (UINT64_C(0x1) << 2));
-    v_b_27984 = (v_b_27984 & ~(UINT64_C(0x1) << 1)) | (((uint64_t)((((a_g >> 2) & 1) ^ ((a_g >> 1) & 1))) << 1) & (UINT64_C(0x1) << 1));
-    v_b_27984 = (v_b_27984 & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(((((a_g >> 2) & 1) ^ ((a_g >> 1) & 1)) ^ ((a_g >> 0) & 1))) << 0) & (UINT64_C(0x1) << 0));
-    v_b_27984 = ((v_b_27984 + UINT64_C(0x1)) & UINT64_C(0x7));
-    return (((uint64_t)((((uint64_t)(((v_b_27984 >> 2) & 1)) << 1) | (((v_b_27984 >> 2) & 1) ^ ((v_b_27984 >> 1) & 1)))) << 1) | (((v_b_27984 >> 1) & 1) ^ ((v_b_27984 >> 0) & 1)));
+    uint64_t v_b_24688 = 0;
+    v_b_24688 = (v_b_24688 & ~(UINT64_C(0x1) << 2)) | (((uint64_t)(((a_g >> 2) & 1)) << 2) & (UINT64_C(0x1) << 2));
+    v_b_24688 = (v_b_24688 & ~(UINT64_C(0x1) << 1)) | (((uint64_t)((((a_g >> 2) & 1) ^ ((a_g >> 1) & 1))) << 1) & (UINT64_C(0x1) << 1));
+    v_b_24688 = (v_b_24688 & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(((((a_g >> 2) & 1) ^ ((a_g >> 1) & 1)) ^ ((a_g >> 0) & 1))) << 0) & (UINT64_C(0x1) << 0));
+    v_b_24688 = ((v_b_24688 + UINT64_C(0x1)) & UINT64_C(0x7));
+    return (((uint64_t)((((uint64_t)(((v_b_24688 >> 2) & 1)) << 1) | (((v_b_24688 >> 2) & 1) ^ ((v_b_24688 >> 1) & 1)))) << 1) | (((v_b_24688 >> 1) & 1) ^ ((v_b_24688 >> 0) & 1)));
 }
 
 static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n, vs_sig *a_addr, vs_sig *a_sysclk, vs_sig *a_rst_n, vs_sig *a_counter, vs_sig *a_latch_register, vs_sig *a_control_register, vs_ref a_interrupt_request, vs_ref a_c_n, vs_ref a_c_n_old, vs_ref a_g_n, vs_ref a_g_n_old, vs_ref a_o_out, vs_ref a_counter_init, vs_ref a_set_irq, vs_sig *a_stage, vs_ref a_start, vs_ref a_start_old, vs_sig *a_lw_tog, vs_sig *a_lw_old, vs_sig *a_lw_latch, vs_sig *a_sr_tog, vs_sig *a_sr_old, uint64_t a_is_timer_3, uint64_t a_soft_reset)
 {
-    uint64_t v_decr_94096 = 0;
-    uint64_t v_reload_95984 = 0;
-    uint64_t v_sr_event_95952 = 0;
+    uint64_t v_decr_12080 = 0;
+    uint64_t v_reload_11952 = 0;
+    uint64_t v_sr_event_11984 = 0;
     if (((*a_rst_n).cur == 0))
     {
         vs_drive(&(*a_counter), UINT64_C(0x7FFF8));
@@ -42,11 +42,11 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
     {
         if (vs_falling(&(*a_sysclk)))
         {
-            v_reload_95984 = ((*a_lw_tog).cur != (*a_lw_old).cur);
+            v_reload_11952 = ((*a_lw_tog).cur != (*a_lw_old).cur);
             vs_drive(&(*a_lw_old), (*a_lw_tog).cur);
-            v_sr_event_95952 = ((*a_sr_tog).cur != (*a_sr_old).cur);
+            v_sr_event_11984 = ((*a_sr_tog).cur != (*a_sr_old).cur);
             vs_drive(&(*a_sr_old), (*a_sr_tog).cur);
-            if ((a_soft_reset | v_sr_event_95952))
+            if ((a_soft_reset | v_sr_event_11984))
             {
                 if ((a_is_timer_3 & ((((*a_control_register).cur >> 0) & 1) == 1)))
                 {
@@ -64,7 +64,7 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                 vs_drive(&(*a_stage), (uint64_t)(INT64_C(0)));
                 vs_ref_drive(a_start_old, (uint64_t)(0));
             }
-            else if (v_reload_95984)
+            else if (v_reload_11952)
             {
                 if ((a_is_timer_3 & ((((*a_control_register).cur >> 0) & 1) == 1)))
                 {
@@ -378,24 +378,24 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                             }
                             if (((int64_t) (*a_stage).cur >= INT64_C(1)))
                             {
-                                v_decr_94096 = 0;
+                                v_decr_12080 = 0;
                                 if ((vs_ref_get(a_interrupt_request) == 0))
                                 {
                                     if (((((*a_control_register).cur >> 1) & 1) == 0))
                                     {
                                         if (((vs_ref_get(a_c_n) != vs_ref_get(a_c_n_old)) & (vs_ref_get(a_c_n) == 1)))
                                         {
-                                            v_decr_94096 = 1;
+                                            v_decr_12080 = 1;
                                         }
                                         vs_ref_drive(a_c_n_old, (uint64_t)(vs_ref_get(a_c_n)));
                                     }
                                     else if (((((*a_control_register).cur >> 1) & 1) == 1))
                                     {
-                                        v_decr_94096 = 1;
+                                        v_decr_12080 = 1;
                                         vs_ref_drive(a_c_n_old, (uint64_t)(vs_ref_get(a_c_n)));
                                     }
                                 }
-                                if (v_decr_94096)
+                                if (v_decr_12080)
                                 {
                                     if ((a_is_timer_3 & ((((*a_control_register).cur >> 0) & 1) == 1)))
                                     {
@@ -410,7 +410,7 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                                 {
                                     if (((*a_counter).cur == UINT64_C(0x0)))
                                     {
-                                        if (v_decr_94096)
+                                        if (v_decr_12080)
                                         {
                                             vs_ref_drive(a_o_out, (uint64_t)(((vs_ref_get(a_o_out) ^ UINT64_C(0x1)) & UINT64_C(0x1))));
                                         }
@@ -429,7 +429,7 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                                 {
                                     if ((((*a_counter).cur == UINT64_C(0x0)) & ((int64_t) (*a_stage).cur == INT64_C(1))))
                                     {
-                                        if (v_decr_94096)
+                                        if (v_decr_12080)
                                         {
                                             vs_ref_drive(a_o_out, (uint64_t)(((vs_ref_get(a_o_out) ^ UINT64_C(0x1)) & UINT64_C(0x1))));
                                         }
@@ -470,24 +470,24 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                             }
                             if (((int64_t) (*a_stage).cur >= INT64_C(1)))
                             {
-                                v_decr_94096 = 0;
+                                v_decr_12080 = 0;
                                 if ((vs_ref_get(a_interrupt_request) == 0))
                                 {
                                     if (((((*a_control_register).cur >> 1) & 1) == 0))
                                     {
                                         if (((vs_ref_get(a_c_n) != vs_ref_get(a_c_n_old)) & (vs_ref_get(a_c_n) == 1)))
                                         {
-                                            v_decr_94096 = 1;
+                                            v_decr_12080 = 1;
                                         }
                                         vs_ref_drive(a_c_n_old, (uint64_t)(vs_ref_get(a_c_n)));
                                     }
                                     else if (((((*a_control_register).cur >> 1) & 1) == 1))
                                     {
-                                        v_decr_94096 = 1;
+                                        v_decr_12080 = 1;
                                         vs_ref_drive(a_c_n_old, (uint64_t)(vs_ref_get(a_c_n)));
                                     }
                                 }
-                                if (v_decr_94096)
+                                if (v_decr_12080)
                                 {
                                     if ((a_is_timer_3 & ((((*a_control_register).cur >> 0) & 1) == 1)))
                                     {
@@ -502,7 +502,7 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                                 {
                                     if (((*a_counter).cur == UINT64_C(0x0)))
                                     {
-                                        if (v_decr_94096)
+                                        if (v_decr_12080)
                                         {
                                             vs_ref_drive(a_o_out, (uint64_t)(((vs_ref_get(a_o_out) ^ UINT64_C(0x1)) & UINT64_C(0x1))));
                                         }
@@ -521,7 +521,7 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                                 {
                                     if ((((*a_counter).cur == UINT64_C(0x0)) & ((int64_t) (*a_stage).cur == INT64_C(1))))
                                     {
-                                        if (v_decr_94096)
+                                        if (v_decr_12080)
                                         {
                                             vs_ref_drive(a_o_out, (uint64_t)(((vs_ref_get(a_o_out) ^ UINT64_C(0x1)) & UINT64_C(0x1))));
                                         }
@@ -934,24 +934,24 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                             }
                             if (((int64_t) (*a_stage).cur >= INT64_C(1)))
                             {
-                                v_decr_94096 = 0;
+                                v_decr_12080 = 0;
                                 if ((vs_ref_get(a_interrupt_request) == 0))
                                 {
                                     if (((((*a_control_register).cur >> 1) & 1) == 0))
                                     {
                                         if (((vs_ref_get(a_c_n) != vs_ref_get(a_c_n_old)) & (vs_ref_get(a_c_n) == 1)))
                                         {
-                                            v_decr_94096 = 1;
+                                            v_decr_12080 = 1;
                                         }
                                         vs_ref_drive(a_c_n_old, (uint64_t)(vs_ref_get(a_c_n)));
                                     }
                                     else if (((((*a_control_register).cur >> 1) & 1) == 1))
                                     {
-                                        v_decr_94096 = 1;
+                                        v_decr_12080 = 1;
                                         vs_ref_drive(a_c_n_old, (uint64_t)(vs_ref_get(a_c_n)));
                                     }
                                 }
-                                if (v_decr_94096)
+                                if (v_decr_12080)
                                 {
                                     if (((*a_counter).cur == UINT64_C(0x0)))
                                     {
@@ -996,7 +996,7 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                                 {
                                     if (((*a_counter).cur == UINT64_C(0x0)))
                                     {
-                                        if (v_decr_94096)
+                                        if (v_decr_12080)
                                         {
                                             vs_ref_drive(a_o_out, (uint64_t)(((vs_ref_get(a_o_out) ^ UINT64_C(0x1)) & UINT64_C(0x1))));
                                         }
@@ -1015,7 +1015,7 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                                 {
                                     if ((((*a_counter).cur == UINT64_C(0x0)) & ((int64_t) (*a_stage).cur == INT64_C(1))))
                                     {
-                                        if (v_decr_94096)
+                                        if (v_decr_12080)
                                         {
                                             vs_ref_drive(a_o_out, (uint64_t)(((vs_ref_get(a_o_out) ^ UINT64_C(0x1)) & UINT64_C(0x1))));
                                         }
@@ -1056,24 +1056,24 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                             }
                             if (((int64_t) (*a_stage).cur >= INT64_C(1)))
                             {
-                                v_decr_94096 = 0;
+                                v_decr_12080 = 0;
                                 if ((vs_ref_get(a_interrupt_request) == 0))
                                 {
                                     if (((((*a_control_register).cur >> 1) & 1) == 0))
                                     {
                                         if (((vs_ref_get(a_c_n) != vs_ref_get(a_c_n_old)) & (vs_ref_get(a_c_n) == 1)))
                                         {
-                                            v_decr_94096 = 1;
+                                            v_decr_12080 = 1;
                                         }
                                         vs_ref_drive(a_c_n_old, (uint64_t)(vs_ref_get(a_c_n)));
                                     }
                                     else if (((((*a_control_register).cur >> 1) & 1) == 1))
                                     {
-                                        v_decr_94096 = 1;
+                                        v_decr_12080 = 1;
                                         vs_ref_drive(a_c_n_old, (uint64_t)(vs_ref_get(a_c_n)));
                                     }
                                 }
-                                if (v_decr_94096)
+                                if (v_decr_12080)
                                 {
                                     if (((*a_counter).cur == UINT64_C(0x0)))
                                     {
@@ -1118,7 +1118,7 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                                 {
                                     if (((*a_counter).cur == UINT64_C(0x0)))
                                     {
-                                        if (v_decr_94096)
+                                        if (v_decr_12080)
                                         {
                                             vs_ref_drive(a_o_out, (uint64_t)(((vs_ref_get(a_o_out) ^ UINT64_C(0x1)) & UINT64_C(0x1))));
                                         }
@@ -1137,7 +1137,7 @@ static void p_timer_0(ptm_63f40 *self, vs_sig *a_e, vs_sig *a_cs, vs_sig *a_rw_n
                                 {
                                     if ((((*a_counter).cur == UINT64_C(0x0)) & ((int64_t) (*a_stage).cur == INT64_C(1))))
                                     {
-                                        if (v_decr_94096)
+                                        if (v_decr_12080)
                                         {
                                             vs_ref_drive(a_o_out, (uint64_t)(((vs_ref_get(a_o_out) ^ UINT64_C(0x1)) & UINT64_C(0x1))));
                                         }
@@ -1322,32 +1322,32 @@ static void ptm_63f40_p9(void *inst)
             }
             case UINT64_C(0x2):
             {
-                vs_drive(&(*self->p_d_out), ((self->s_counter_eff.a[0].cur >> (11)) & UINT64_C(0xFF)));
+                vs_drive(&(*self->p_d_out), ((self->s_snap.a[0].cur >> (8)) & UINT64_C(0xFF)));
                 break;
             }
             case UINT64_C(0x3):
             {
-                vs_drive(&(*self->p_d_out), ((self->s_counter_eff.a[0].cur >> (3)) & UINT64_C(0xFF)));
+                vs_drive(&(*self->p_d_out), (self->s_snap.a[0].cur & UINT64_C(0xFF)));
                 break;
             }
             case UINT64_C(0x4):
             {
-                vs_drive(&(*self->p_d_out), ((self->s_counter_eff.a[1].cur >> (11)) & UINT64_C(0xFF)));
+                vs_drive(&(*self->p_d_out), ((self->s_snap.a[1].cur >> (8)) & UINT64_C(0xFF)));
                 break;
             }
             case UINT64_C(0x5):
             {
-                vs_drive(&(*self->p_d_out), ((self->s_counter_eff.a[1].cur >> (3)) & UINT64_C(0xFF)));
+                vs_drive(&(*self->p_d_out), (self->s_snap.a[1].cur & UINT64_C(0xFF)));
                 break;
             }
             case UINT64_C(0x6):
             {
-                vs_drive(&(*self->p_d_out), ((self->s_counter_eff.a[2].cur >> (11)) & UINT64_C(0xFF)));
+                vs_drive(&(*self->p_d_out), ((self->s_snap.a[2].cur >> (8)) & UINT64_C(0xFF)));
                 break;
             }
             case UINT64_C(0x7):
             {
-                vs_drive(&(*self->p_d_out), ((self->s_counter_eff.a[2].cur >> (3)) & UINT64_C(0xFF)));
+                vs_drive(&(*self->p_d_out), (self->s_snap.a[2].cur & UINT64_C(0xFF)));
                 break;
             }
             default:
@@ -1372,6 +1372,8 @@ static void ptm_63f40_p10(void *inst)
         lw_type_drive(&self->s_lw_tog, lw_type_fill(UINT64_C(0x0)));
         latch_type_drive(&self->s_lw_latch, latch_type_fill(UINT64_C(0xFFFF)));
         vs_drive(&self->s_sr_tog, UINT64_C(0x0));
+        control_type_drive(&self->s_msb_buf, control_type_fill(UINT64_C(0xFF)));
+        latch_type_drive(&self->s_snap, latch_type_fill(UINT64_C(0x0)));
     }
     else if (vs_falling(&(*self->p_e)))
     {
@@ -1405,52 +1407,52 @@ static void ptm_63f40_p10(void *inst)
                     }
                     case UINT64_C(0x2):
                     {
-                        vs_drive_bits(&self->s_latch_register.a[0], 8, UINT64_C(0xFF), (*self->p_d_in).cur);
+                        vs_drive(&self->s_msb_buf.a[0], (*self->p_d_in).cur);
                         break;
                     }
                     case UINT64_C(0x3):
                     {
-                        vs_drive_bits(&self->s_latch_register.a[0], 0, UINT64_C(0xFF), (*self->p_d_in).cur);
+                        vs_drive(&self->s_latch_register.a[0], (((uint64_t)(self->s_msb_buf.a[0].cur) << 8) | (*self->p_d_in).cur));
                         vs_drive_bits(&self->s_clr_irq, 2, UINT64_C(0x1), ((((self->s_clr_irq.cur >> 2) & 1) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
                         vs_drive_bits(&self->s_start, 2, UINT64_C(0x1), ((((self->s_start.cur >> 2) & 1) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
                         if ((((self->s_control_register.a[0].cur >> 4) & 1) == 0))
                         {
                             vs_drive(&self->s_lw_tog.a[0], f_gray_next_0(self, self->s_lw_tog.a[0].cur));
-                            vs_drive(&self->s_lw_latch.a[0], (((uint64_t)(((self->s_latch_register.a[0].cur >> (8)) & UINT64_C(0xFF))) << 8) | (*self->p_d_in).cur));
+                            vs_drive(&self->s_lw_latch.a[0], (((uint64_t)(self->s_msb_buf.a[0].cur) << 8) | (*self->p_d_in).cur));
                         }
                         break;
                     }
                     case UINT64_C(0x4):
                     {
-                        vs_drive_bits(&self->s_latch_register.a[1], 8, UINT64_C(0xFF), (*self->p_d_in).cur);
+                        vs_drive(&self->s_msb_buf.a[1], (*self->p_d_in).cur);
                         break;
                     }
                     case UINT64_C(0x5):
                     {
-                        vs_drive_bits(&self->s_latch_register.a[1], 0, UINT64_C(0xFF), (*self->p_d_in).cur);
+                        vs_drive(&self->s_latch_register.a[1], (((uint64_t)(self->s_msb_buf.a[1].cur) << 8) | (*self->p_d_in).cur));
                         vs_drive_bits(&self->s_clr_irq, 1, UINT64_C(0x1), ((((self->s_clr_irq.cur >> 1) & 1) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
                         vs_drive_bits(&self->s_start, 1, UINT64_C(0x1), ((((self->s_start.cur >> 1) & 1) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
                         if ((((self->s_control_register.a[1].cur >> 4) & 1) == 0))
                         {
                             vs_drive(&self->s_lw_tog.a[1], f_gray_next_0(self, self->s_lw_tog.a[1].cur));
-                            vs_drive(&self->s_lw_latch.a[1], (((uint64_t)(((self->s_latch_register.a[1].cur >> (8)) & UINT64_C(0xFF))) << 8) | (*self->p_d_in).cur));
+                            vs_drive(&self->s_lw_latch.a[1], (((uint64_t)(self->s_msb_buf.a[1].cur) << 8) | (*self->p_d_in).cur));
                         }
                         break;
                     }
                     case UINT64_C(0x6):
                     {
-                        vs_drive_bits(&self->s_latch_register.a[2], 8, UINT64_C(0xFF), (*self->p_d_in).cur);
+                        vs_drive(&self->s_msb_buf.a[2], (*self->p_d_in).cur);
                         break;
                     }
                     default:
                     {
-                        vs_drive_bits(&self->s_latch_register.a[2], 0, UINT64_C(0xFF), (*self->p_d_in).cur);
+                        vs_drive(&self->s_latch_register.a[2], (((uint64_t)(self->s_msb_buf.a[2].cur) << 8) | (*self->p_d_in).cur));
                         vs_drive_bits(&self->s_clr_irq, 0, UINT64_C(0x1), ((((self->s_clr_irq.cur >> 0) & 1) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
                         vs_drive_bits(&self->s_start, 0, UINT64_C(0x1), ((((self->s_start.cur >> 0) & 1) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
                         if ((((self->s_control_register.a[2].cur >> 4) & 1) == 0))
                         {
                             vs_drive(&self->s_lw_tog.a[2], f_gray_next_0(self, self->s_lw_tog.a[2].cur));
-                            vs_drive(&self->s_lw_latch.a[2], (((uint64_t)(((self->s_latch_register.a[2].cur >> (8)) & UINT64_C(0xFF))) << 8) | (*self->p_d_in).cur));
+                            vs_drive(&self->s_lw_latch.a[2], (((uint64_t)(self->s_msb_buf.a[2].cur) << 8) | (*self->p_d_in).cur));
                         }
                         break;
                     }
@@ -1460,6 +1462,21 @@ static void ptm_63f40_p10(void *inst)
             {
                 switch ((*self->p_addr).cur)
                 {
+                    case UINT64_C(0x2):
+                    {
+                        vs_drive(&self->s_snap.a[0], ((self->s_counter_eff.a[0].cur >> (3)) & UINT64_C(0xFFFF)));
+                        break;
+                    }
+                    case UINT64_C(0x4):
+                    {
+                        vs_drive(&self->s_snap.a[1], ((self->s_counter_eff.a[1].cur >> (3)) & UINT64_C(0xFFFF)));
+                        break;
+                    }
+                    case UINT64_C(0x6):
+                    {
+                        vs_drive(&self->s_snap.a[2], ((self->s_counter_eff.a[2].cur >> (3)) & UINT64_C(0xFFFF)));
+                        break;
+                    }
                     case UINT64_C(0x1):
                     {
                         vs_drive(&self->s_pending_irq, (self->s_status_register.cur & UINT64_C(0x7)));
@@ -1576,6 +1593,8 @@ void ptm_63f40_create(vs_kernel *k, ptm_63f40 *self, const char *path, vs_sig *e
     vs_name(k, &self->s_sr_tog, path, "sr_tog", 3);
     lw_type_register(k, &self->s_sr_old, lw_type_zero());
     counter_type_register(k, &self->s_counter_eff, counter_type_zero());
+    control_type_register(k, &self->s_msb_buf, control_type_zero());
+    latch_type_register(k, &self->s_snap, latch_type_zero());
     stage_type_register(k, &self->s_stage, stage_type_zero());
     self->v5_i = INT64_C(1);
     self->v11_soft_reset = 0;
@@ -1707,7 +1726,7 @@ void ptm_63f40_create(vs_kernel *k, ptm_63f40 *self, const char *path, vs_sig *e
         sens[n++] = &(*self->p_rw_n);
         sens[n++] = &(*self->p_addr);
         sens[n++] = &self->s_status_register;
-        n += counter_type_leaves(&self->s_counter_eff, sens + n);
+        n += latch_type_leaves(&self->s_snap, sens + n);
         vs_register_process(k, ptm_63f40_p9, self, sens, n);
     }
 

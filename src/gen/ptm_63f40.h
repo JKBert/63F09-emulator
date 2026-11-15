@@ -46,6 +46,8 @@ typedef struct ptm_63f40
     vs_sig s_sr_tog;
     lw_type_s s_sr_old;
     counter_type_s s_counter_eff;
+    control_type_s s_msb_buf;
+    latch_type_s s_snap;
     stage_type_s s_stage;
     int64_t v5_i;
     uint64_t v11_soft_reset;
