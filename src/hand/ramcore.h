@@ -13,6 +13,7 @@ typedef struct ramcore_t
     unsigned    bits;               /* 1 or 8 */
     uint8_t     *mem;               /* 65536 words */
     uint8_t     out[2][4];          /* output latch of each block of each port */
+    unsigned    shift;              /* 14 : four 16K blocks ; 15 : one 32K bank, no multiplexer on the output */
     vs_sig      *clk[2], *rw[2], *addr[2], *din[2], *dout[2], *en[2];
 } ramcore_t;
 
@@ -20,6 +21,11 @@ typedef struct ramcore_t
 void ramcore_create(vs_kernel *k, ramcore_t *self, const char *path, unsigned bits, vs_sig *clk, vs_sig *rw, vs_sig *addr, vs_sig *din,
                     vs_sig *dout, vs_sig *en, vs_sig *clk2, vs_sig *rw2, vs_sig *addr2, vs_sig *din2, vs_sig *dout2,
                     vs_sig *en2);
+
+/* Same, for a 32K bank of one RAMB36 : a single output latch per port. */
+void ramcore_create_bank(vs_kernel *k, ramcore_t *self, const char *path, unsigned bits, vs_sig *clk, vs_sig *rw, vs_sig *addr, vs_sig *din,
+                         vs_sig *dout, vs_sig *en, vs_sig *clk2, vs_sig *rw2, vs_sig *addr2, vs_sig *din2, vs_sig *dout2,
+                         vs_sig *en2);
 
 /* The content of the memory, for the loader (ELF) and the debugger. */
 uint8_t *ramcore_data(ramcore_t *self);

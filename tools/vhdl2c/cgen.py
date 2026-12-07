@@ -221,13 +221,58 @@ class Translator(Subprograms, Ops):
         bl, ol = split(nodes.Get_Left_Limit_Expr(rng))
         br, orr = split(nodes.Get_Right_Limit_Expr(rng))
         if bl != br or bl is None:
-            raise unsupported(n, "slice bounds that are not offsets of one expression")
+            bl, ol, orr = self.slice_linear_bounds(n, rng)
         w = abs(orr - ol) + 1
         if asc:
             hi = max(ol, orr)
             return "%d - (%s) - %d" % (ct.hi, bl, hi), w
         lo = min(ol, orr)
         return "(%s) + %d - %d" % (bl, lo, ct.lo), w
+
+    def slice_linear_bounds(self, n, rng):
+        """Fallback of slice_bounds_dynamic : both bounds are a static constant plus the same non-static terms, scaled by
+        static constants (`W(63 - 8 * I downto 56 - 8 * I)`) : returns (C code of the common part, offset of the left
+        bound, offset of the right bound)."""
+        def lin(e):
+            """(constant, {C code of a term: coefficient}) : `63 - 8 * I` is (63, {I: -8})."""
+            v = self.static_or_code(e)
+            if v is not None:
+                return v, {}
+            k = nodes.Get_Kind(e)
+            if k == K.Parenthesis_Expression:
+                return lin(nodes.Get_Expression(e))
+            if k in (K.Addition_Operator, K.Substraction_Operator):
+                c1, t1 = lin(nodes.Get_Left(e))
+                c2, t2 = lin(nodes.Get_Right(e))
+                sg = 1 if k == K.Addition_Operator else -1
+                t = dict(t1)
+                for code, co in t2.items():
+                    t[code] = t.get(code, 0) + sg * co
+                return c1 + sg * c2, t
+            if k == K.Negation_Operator:
+                c, t = lin(nodes.Get_Operand(e))
+                return -c, {code: -co for code, co in t.items()}
+            if k == K.Multiplication_Operator:
+                cl = self.static_or_code(nodes.Get_Left(e))
+                cr = self.static_or_code(nodes.Get_Right(e))
+                if cl is not None or cr is not None:
+                    f, other = (cl, nodes.Get_Right(e)) if cl is not None else (cr, nodes.Get_Left(e))
+                    c, t = lin(other)
+                    return f * c, {code: f * co for code, co in t.items()}
+            return 0, {self.expr(e).code: 1}
+
+        cl, tl = lin(nodes.Get_Left_Limit_Expr(rng))
+        cr, tr = lin(nodes.Get_Right_Limit_Expr(rng))
+        tl = {c: co for c, co in tl.items() if co}
+        tr = {c: co for c, co in tr.items() if co}
+        if tl != tr or not tl:
+            raise unsupported(n, "slice bounds that are not offsets of one expression")
+        terms = sorted(tl.items())
+        if len(terms) == 1 and terms[0][1] == 1:
+            base = terms[0][0]
+        else:
+            base = "(" + " + ".join("(%d) * (%s)" % (co, code) for code, co in terms) + ")"
+        return base, cl, cr
 
     def slice_range(self, n):
         from vtypes import range_of

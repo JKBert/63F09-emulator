@@ -37,6 +37,9 @@ typedef struct spi_63f52
     vs_sig s_dr_evt_e1;
     vs_sig s_txe_evt_e1;
     vs_sig s_dr_flag_e;
+    vs_sig s_divrd_tog;
+    vs_sig s_divrd_seen;
+    vs_sig s_div_view;
     vs_sig s_txe_flag_e;
     vs_sig s_rx_reg;
     vs_sig s_dr_evt;
@@ -100,16 +103,16 @@ typedef struct spi_63f52
     iobuf_t c_ss0_iobuffer_6;
     vs_sig x7_tie_i;
     vs_sig x8_tie_io;
-    uint64_t v12_rx_next;
-    uint64_t v12_ev_dr;
-    uint64_t v12_ev_txe;
-    uint64_t v12_pending;
-    uint64_t v12_cap_edge;
-    uint64_t v12_shf_edge;
-    uint64_t v12_rise;
-    uint64_t v12_fall;
-    uint64_t v12_flag_dr;
-    uint64_t v12_flag_txe;
+    uint64_t v14_rx_next;
+    uint64_t v14_ev_dr;
+    uint64_t v14_ev_txe;
+    uint64_t v14_pending;
+    uint64_t v14_cap_edge;
+    uint64_t v14_shf_edge;
+    uint64_t v14_rise;
+    uint64_t v14_fall;
+    uint64_t v14_flag_dr;
+    uint64_t v14_flag_txe;
 } spi_63f52;
 
 void spi_63f52_create(vs_kernel *k, spi_63f52 *self, const char *path, vs_sig *e, vs_sig *cpuclk, vs_sig *rst_n, vs_sig *cs, vs_sig *mrdy, vs_sig *addr, vs_sig *rw_n, vs_sig *d_in, vs_sig *d_out, vs_sig *irq_n, vs_sig *miso, vs_sig *mosi, vs_sig *ss, vs_sig *sclk);

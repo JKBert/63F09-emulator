@@ -123,10 +123,29 @@ static void spi_63f52_p9(void *inst)
 static void spi_63f52_p10(void *inst)
 {
     spi_63f52 *self = inst;
+    vs_drive(&self->s_div_view, (((self->s_cc_reg.cur >> 0) & 1) | (self->s_divrd_tog.cur ^ self->s_divrd_seen.cur)));
+}
+
+static void spi_63f52_p11(void *inst)
+{
+    spi_63f52 *self = inst;
+    if (((*self->p_rst_n).cur == 0))
+    {
+        vs_drive(&self->s_divrd_seen, 0);
+    }
+    else if (vs_rising(&(*self->p_e)))
+    {
+        vs_drive(&self->s_divrd_seen, self->s_divrd_tog.cur);
+    }
+}
+
+static void spi_63f52_p12(void *inst)
+{
+    spi_63f52 *self = inst;
     vs_drive(&(*self->p_d_out), UINT64_C(0x0));
     if ((((*self->p_cs).cur == 1) & ((*self->p_rw_n).cur == 1)))
     {
-        if ((((self->s_cc_reg.cur >> 0) & 1) == 1))
+        if ((self->s_div_view.cur == 1))
         {
             if (((*self->p_addr).cur == UINT64_C(0x0)))
             {
@@ -166,7 +185,7 @@ static void spi_63f52_p10(void *inst)
     }
 }
 
-static void spi_63f52_p11(void *inst)
+static void spi_63f52_p13(void *inst)
 {
     spi_63f52 *self = inst;
     if (((*self->p_rst_n).cur == 0))
@@ -176,6 +195,7 @@ static void spi_63f52_p11(void *inst)
         vs_drive(&self->s_cs_reg, UINT64_C(0xFFFF));
         vs_drive(&self->s_tx_reg, UINT64_C(0x0));
         vs_drive(&self->s_txw_tog, 0);
+        vs_drive(&self->s_divrd_tog, 0);
         vs_drive(&self->s_dr_ack, 0);
         vs_drive(&self->s_txe_ack, 0);
     }
@@ -241,13 +261,14 @@ static void spi_63f52_p11(void *inst)
                 else if (((*self->p_addr).cur == UINT64_C(0x1)))
                 {
                     vs_drive_bits(&self->s_cc_reg, 0, UINT64_C(0x1), 0);
+                    vs_drive(&self->s_divrd_tog, ((self->s_divrd_tog.cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
                 }
             }
         }
     }
 }
 
-static void spi_63f52_p12(void *inst)
+static void spi_63f52_p14(void *inst)
 {
     spi_63f52 *self = inst;
     if (((*self->p_rst_n).cur == 0))
@@ -326,18 +347,18 @@ static void spi_63f52_p12(void *inst)
         vs_drive(&self->s_ss_s1, self->s_ss_n.cur);
         vs_drive(&self->s_ss_s2, self->s_ss_s1.cur);
         vs_drive(&self->s_ss_s3, self->s_ss_s2.cur);
-        self->v12_ev_dr = 0;
-        self->v12_ev_txe = 0;
-        self->v12_pending = (self->s_txw_s2.cur != self->s_txw_last.cur);
+        self->v14_ev_dr = 0;
+        self->v14_ev_txe = 0;
+        self->v14_pending = (self->s_txw_s2.cur != self->s_txw_last.cur);
         if ((self->s_slave_f.cur == 0))
         {
             if ((self->s_busy.cur == 0))
             {
                 vs_drive(&self->s_sclk_out, self->s_cpol_f.cur);
-                if (self->v12_pending)
+                if (self->v14_pending)
                 {
                     vs_drive(&self->s_txw_last, self->s_txw_s2.cur);
-                    self->v12_ev_txe = 1;
+                    self->v14_ev_txe = 1;
                     vs_drive(&self->s_busy, 1);
                     vs_drive(&self->s_div_f, self->s_clock_divisor.cur);
                     vs_drive(&self->s_cnt, self->s_clock_divisor.cur);
@@ -376,11 +397,11 @@ static void spi_63f52_p12(void *inst)
                     {
                         vs_drive(&self->s_cnt_zero, 0);
                     }
-                    self->v12_rx_next = self->s_sh_rx.cur;
+                    self->v14_rx_next = self->s_sh_rx.cur;
                     if ((self->s_pend_cap.cur == 1))
                     {
-                        self->v12_rx_next = (((uint64_t)((self->s_sh_rx.cur & UINT64_C(0x7F))) << 1) | self->s_miso_s2.cur);
-                        vs_drive(&self->s_sh_rx, self->v12_rx_next);
+                        self->v14_rx_next = (((uint64_t)((self->s_sh_rx.cur & UINT64_C(0x7F))) << 1) | self->s_miso_s2.cur);
+                        vs_drive(&self->s_sh_rx, self->v14_rx_next);
                         vs_drive(&self->s_pend_cap, 0);
                     }
                     if (((int64_t) self->s_toggles.cur <= INT64_C(15)))
@@ -399,8 +420,8 @@ static void spi_63f52_p12(void *inst)
                     }
                     if (((((int64_t) self->s_toggles.cur == INT64_C(15)) & (self->s_phase.cur == 1)) | ((int64_t) self->s_toggles.cur == INT64_C(16))))
                     {
-                        vs_drive(&self->s_rx_reg, self->v12_rx_next);
-                        self->v12_ev_dr = 1;
+                        vs_drive(&self->s_rx_reg, self->v14_rx_next);
+                        self->v14_ev_dr = 1;
                         vs_drive(&self->s_busy, 0);
                     }
                     else
@@ -425,17 +446,17 @@ static void spi_63f52_p12(void *inst)
         else
         {
             vs_drive(&self->s_busy, 0);
-            self->v12_rise = ((self->s_sclk_s2.cur == 1) & (self->s_sclk_s3.cur == 0));
-            self->v12_fall = ((self->s_sclk_s2.cur == 0) & (self->s_sclk_s3.cur == 1));
+            self->v14_rise = ((self->s_sclk_s2.cur == 1) & (self->s_sclk_s3.cur == 0));
+            self->v14_fall = ((self->s_sclk_s2.cur == 0) & (self->s_sclk_s3.cur == 1));
             if (((self->s_cpol_f.cur ^ self->s_cpha_f.cur) == 0))
             {
-                self->v12_cap_edge = self->v12_rise;
-                self->v12_shf_edge = self->v12_fall;
+                self->v14_cap_edge = self->v14_rise;
+                self->v14_shf_edge = self->v14_fall;
             }
             else
             {
-                self->v12_cap_edge = self->v12_fall;
-                self->v12_shf_edge = self->v12_rise;
+                self->v14_cap_edge = self->v14_fall;
+                self->v14_shf_edge = self->v14_rise;
             }
             if ((self->s_ss_s2.cur == 1))
             {
@@ -455,38 +476,38 @@ static void spi_63f52_p12(void *inst)
             {
                 if ((self->s_ss_s3.cur == 1))
                 {
-                    if (self->v12_pending)
+                    if (self->v14_pending)
                     {
                         vs_drive(&self->s_txw_last, self->s_txw_s2.cur);
-                        self->v12_ev_txe = 1;
+                        self->v14_ev_txe = 1;
                     }
                 }
-                if (self->v12_cap_edge)
+                if (self->v14_cap_edge)
                 {
-                    self->v12_rx_next = (((uint64_t)((self->s_sh_rx.cur & UINT64_C(0x7F))) << 1) | self->s_mosi_s2.cur);
-                    vs_drive(&self->s_sh_rx, self->v12_rx_next);
+                    self->v14_rx_next = (((uint64_t)((self->s_sh_rx.cur & UINT64_C(0x7F))) << 1) | self->s_mosi_s2.cur);
+                    vs_drive(&self->s_sh_rx, self->v14_rx_next);
                     if (((int64_t) self->s_cap_cnt.cur == INT64_C(7)))
                     {
                         vs_drive(&self->s_cap_cnt, (uint64_t)(INT64_C(0)));
-                        vs_drive(&self->s_rx_reg, self->v12_rx_next);
-                        self->v12_ev_dr = 1;
+                        vs_drive(&self->s_rx_reg, self->v14_rx_next);
+                        self->v14_ev_dr = 1;
                     }
                     else
                     {
                         vs_drive(&self->s_cap_cnt, (uint64_t)(((int64_t) self->s_cap_cnt.cur + INT64_C(1))));
                     }
                 }
-                if (self->v12_shf_edge)
+                if (self->v14_shf_edge)
                 {
                     vs_drive(&self->s_miso_out, ((self->s_sh_tx.cur >> 7) & 1));
                     vs_drive(&self->s_sh_tx, (((uint64_t)((self->s_sh_tx.cur & UINT64_C(0x7F))) << 1) | 0));
                 }
             }
         }
-        self->v12_flag_dr = (self->s_dr_evt.cur ^ self->s_drack_s2.cur);
-        if (self->v12_ev_dr)
+        self->v14_flag_dr = (self->s_dr_evt.cur ^ self->s_drack_s2.cur);
+        if (self->v14_ev_dr)
         {
-            if ((self->v12_flag_dr == 0))
+            if ((self->v14_flag_dr == 0))
             {
                 vs_drive(&self->s_dr_evt, ((self->s_dr_evt.cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
             }
@@ -495,17 +516,17 @@ static void spi_63f52_p12(void *inst)
                 vs_drive(&self->s_dr_ovr, 1);
             }
         }
-        else if (((self->s_dr_ovr.cur == 1) & (self->v12_flag_dr == 0)))
+        else if (((self->s_dr_ovr.cur == 1) & (self->v14_flag_dr == 0)))
         {
             vs_drive(&self->s_dr_evt, ((self->s_dr_evt.cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
             vs_drive(&self->s_dr_ovr, 0);
         }
-        if (self->v12_ev_txe)
+        if (self->v14_ev_txe)
         {
             vs_drive(&self->s_txe_evt, ((self->s_txe_evt.cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
         }
-        self->v12_flag_txe = (self->s_txe_evt.cur ^ self->s_txeack_s2.cur);
-        vs_drive(&self->s_irq_r, ((self->s_rxie_f.cur & self->v12_flag_dr) | (self->s_txie_f.cur & self->v12_flag_txe)));
+        self->v14_flag_txe = (self->s_txe_evt.cur ^ self->s_txeack_s2.cur);
+        vs_drive(&self->s_irq_r, ((self->s_rxie_f.cur & self->v14_flag_dr) | (self->s_txie_f.cur & self->v14_flag_txe)));
     }
 }
 
@@ -546,6 +567,12 @@ void spi_63f52_create(vs_kernel *k, spi_63f52 *self, const char *path, vs_sig *e
     vs_name(k, &self->s_txe_evt_e1, path, "txe_evt_e1", 1);
     vs_register_signal(k, &self->s_dr_flag_e, (uint64_t) (0));
     vs_name(k, &self->s_dr_flag_e, path, "dr_flag_e", 1);
+    vs_register_signal(k, &self->s_divrd_tog, (uint64_t) (0));
+    vs_name(k, &self->s_divrd_tog, path, "divrd_tog", 1);
+    vs_register_signal(k, &self->s_divrd_seen, (uint64_t) (0));
+    vs_name(k, &self->s_divrd_seen, path, "divrd_seen", 1);
+    vs_register_signal(k, &self->s_div_view, (uint64_t) (0));
+    vs_name(k, &self->s_div_view, path, "div_view", 1);
     vs_register_signal(k, &self->s_txe_flag_e, (uint64_t) (0));
     vs_name(k, &self->s_txe_flag_e, path, "txe_flag_e", 1);
     vs_register_signal(k, &self->s_rx_reg, (uint64_t) (0));
@@ -684,16 +711,16 @@ void spi_63f52_create(vs_kernel *k, spi_63f52 *self, const char *path, vs_sig *e
     vs_tie_fields(&self->x8_tie_io, 0, &(*self->p_ss), 0, 1);
     vs_tie_fields(&(*self->p_ss), 0, &self->x8_tie_io, 0, 1);
     iobuf_create(k, &self->c_ss0_iobuffer_6, vs_join(k, path, "ss0_iobuffer"), &self->x7_tie_i, &self->x8_tie_io, &self->s_ss_n, &self->s_sclk_out_ctrl);
-    self->v12_rx_next = 0;
-    self->v12_ev_dr = 0;
-    self->v12_ev_txe = 0;
-    self->v12_pending = 0;
-    self->v12_cap_edge = 0;
-    self->v12_shf_edge = 0;
-    self->v12_rise = 0;
-    self->v12_fall = 0;
-    self->v12_flag_dr = 0;
-    self->v12_flag_txe = 0;
+    self->v14_rx_next = 0;
+    self->v14_ev_dr = 0;
+    self->v14_ev_txe = 0;
+    self->v14_pending = 0;
+    self->v14_cap_edge = 0;
+    self->v14_shf_edge = 0;
+    self->v14_rise = 0;
+    self->v14_fall = 0;
+    self->v14_flag_dr = 0;
+    self->v14_flag_txe = 0;
     vs_register_process(k, spi_63f52_p0, self, NULL, 0);
 
     {
@@ -775,18 +802,42 @@ void spi_63f52_create(vs_kernel *k, spi_63f52 *self, const char *path, vs_sig *e
     }
 
     {
-        vs_sig *sens[9];
+        vs_sig *sens[3];
+        uint64_t masks[3];
+        { size_t j; for (j = 0; j < 3; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        masks[n] = UINT64_C(0x1);
+        sens[n++] = &self->s_cc_reg;
+        sens[n++] = &self->s_divrd_tog;
+        sens[n++] = &self->s_divrd_seen;
+        vs_register_process_masked(k, spi_63f52_p10, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[2];
+        uint8_t edges[2];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 1;
+        sens[n++] = &(*self->p_e);
+        sens[n++] = &(*self->p_rst_n);
+        vs_register_process_edges(k, spi_63f52_p11, self, sens, NULL, edges, n);
+    }
+
+    {
+        vs_sig *sens[10];
         size_t n = 0;
         sens[n++] = &(*self->p_cs);
         sens[n++] = &(*self->p_rw_n);
         sens[n++] = &(*self->p_addr);
+        sens[n++] = &self->s_div_view;
         sens[n++] = &self->s_cc_reg;
         sens[n++] = &self->s_clock_divisor;
         sens[n++] = &self->s_cs_reg;
         sens[n++] = &self->s_rx_reg;
         sens[n++] = &self->s_dr_flag_e;
         sens[n++] = &self->s_txe_flag_e;
-        vs_register_process(k, spi_63f52_p10, self, sens, n);
+        vs_register_process(k, spi_63f52_p12, self, sens, n);
     }
 
     {
@@ -797,7 +848,7 @@ void spi_63f52_create(vs_kernel *k, spi_63f52 *self, const char *path, vs_sig *e
         edges[n] = 2;
         sens[n++] = &(*self->p_e);
         sens[n++] = &(*self->p_rst_n);
-        vs_register_process_edges(k, spi_63f52_p11, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, spi_63f52_p13, self, sens, NULL, edges, n);
     }
 
     {
@@ -808,7 +859,7 @@ void spi_63f52_create(vs_kernel *k, spi_63f52 *self, const char *path, vs_sig *e
         edges[n] = 1;
         sens[n++] = &(*self->p_cpuclk);
         sens[n++] = &(*self->p_rst_n);
-        vs_register_process_edges(k, spi_63f52_p12, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, spi_63f52_p14, self, sens, NULL, edges, n);
     }
 }
 

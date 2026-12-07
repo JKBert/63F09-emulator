@@ -32,6 +32,43 @@ LEGAL_6809 = [op for op in range(256) if op not in ILLEGAL_6809 and op not in (0
 # probability that an input changes from one cycle to the next.
 RX_BIT = int(os.environ.get("ACIA_RX_BIT", "448"))
 
+def dma_script():
+    """Register writes of the DMA (the bus writes at the fall of E from the values of one CLK before), then the responses of a
+    memory : M_RSP_VALID for one CLK every 7 CLK."""
+    ev = []
+    t = [20]
+
+    def wr(ctrl, ch, addr, val):
+        ev.append((t[0], {"cs_ctrl": ctrl, "cs_ch": ch, "addr": addr, "d_in": val, "rw_n": 0, "e": 1}))
+        ev.append((t[0] + 2, {"e": 0}))
+        ev.append((t[0] + 4, {"cs_ctrl": 0, "cs_ch": 0, "rw_n": 1, "e": 1}))
+        t[0] += 8
+
+    def wr36(ctrl, ch, base, v):
+        for i in range(8):
+            wr(ctrl, ch, base + i, (v >> (56 - 8 * i)) & 0xFF)
+
+    wr36(1, 0, 0x08, 0)                 # memory window : [0, $10000[
+    wr36(1, 0, 0x10, 0x10000)
+    wr(1, 0, 0x00, 1)                   # enable
+    wr36(0, 1, 0x00, 0x1003)            # channel 0 : source, destination, count, GO (increment both)
+    wr36(0, 1, 0x08, 0x2005)
+    for i, b in enumerate((0, 0, 0, 37)):
+        wr(0, 1, 0x10 + i, b)
+    wr(0, 1, 0x14, 0x01)
+    for k in range(200):
+        at = t[0] + 7 * k
+        ev.append((at, {"m_rsp_valid": 1, "m_rsp_data": 0x0123456789ABCDEF}))
+        ev.append((at + 1, {"m_rsp_valid": 0}))
+    ev.append((t[0] + 7 * 200 + 20, {"cs_ch": 1, "addr": 0x15, "rw_n": 1, "e": 1}))
+    ev.append((t[0] + 7 * 200 + 22, {"e": 0}))
+    ev.append((t[0] + 7 * 200 + 24, {"cs_ch": 0, "e": 1}))
+    return ev
+
+
+DMA_SCRIPT = dma_script()
+
+
 BLOCKS = {
     "clk_63f75": dict(clocks=["tick"], resets={"reset_n": 0}, warm=2, cycles=600, change=0.3),
     "lzc_4": dict(clocks=[], resets={}, warm=0, cycles=300, change=0.5),
@@ -106,6 +143,12 @@ BLOCKS = {
     "spi_63f52": dict(clocks=["e", "cpuclk"], resets={"rst_n": 0}, warm=3, cycles=6000, change=0.1),
     "pia_63f21": dict(clocks=["e"], resets={"reset_n": 0}, warm=3, cycles=6000, change=0.3),
     "wdg_63f46": dict(clocks=["e", "sysclk"], resets={"rst_n": 0}, warm=3, cycles=3000, change=0.2),
+    # DMA : random registers and responses ; E is an input sampled by CLK, not a clock of the bench
+    "dma_63f44": dict(clocks=["clk"], resets={"rst_n": 0}, warm=3, cycles=6000, change=0.2),
+    # DMA : a copy of 37 bytes programmed through channel 0, the memory answers every request after a few CLK
+    "dma_copy": dict(entity="dma_63f44", clocks=["clk"], resets={"rst_n": 0}, warm=3, cycles=3000, change=0,
+                     initial={"rw_n": 1, "e": 1, "m_ready": 1, "inv_busy": 0},
+                     script=DMA_SCRIPT),
 }
 
 
@@ -128,8 +171,22 @@ def generic_defaults(entity, overrides=None):
     return out
 
 
-def port_info(entity):
-    from vtypes import type_of
+def port_info(entity, overrides=None):
+    """The ports of the entity : (name, type, mode). A port whose width depends on a generic (the DMA : `NCHANNELS - 1 downto 0`)
+    takes the default value of the generic, or the one of `overrides`, as the bound."""
+    from vtypes import STATIC_GENERICS, Unsupported, const_int, type_of
+    g = nodes.Get_Generic_Chain(entity)
+    while g:
+        name = frontend.ident(g).lower()
+        dv = nodes.Get_Default_Value(g)
+        try:
+            if overrides and name in overrides:
+                STATIC_GENERICS[g] = int(overrides[name])
+            elif dv:
+                STATIC_GENERICS[g] = const_int(dv)
+        except Unsupported:
+            pass
+        g = nodes.Get_Chain(g)
     ports = []
     p = nodes.Get_Port_Chain(entity)
     while p:
@@ -560,7 +617,7 @@ def main(argv):
             return 1
         for name in names:
             ent = BLOCKS[name].get("entity", name)
-            result = run_block(ent, BLOCKS[name], port_info(entities[ent]), ghdl, shared, root, libs[ent], generic_defaults(entities[ent], BLOCKS[name].get('generics')), port_type_texts(entities[ent]))
+            result = run_block(ent, BLOCKS[name], port_info(entities[ent], BLOCKS[name].get('generics')), ghdl, shared, root, libs[ent], generic_defaults(entities[ent], BLOCKS[name].get('generics')), port_type_texts(entities[ent]))
             print("%s: %s" % (name, result))
             if not result.startswith("OK"):
                 failures += 1

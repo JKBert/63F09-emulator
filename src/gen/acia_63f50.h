@@ -8,6 +8,8 @@
 
 #include "vsim.h"
 #include "gen_types.h"
+#include "fifo_63f35.h"
+#include "fifo_63f50_rx.h"
 
 typedef struct acia_63f50
 {
@@ -26,6 +28,8 @@ typedef struct acia_63f50
     vs_sig *p_dcd_n;
     vs_sig *p_cts_n;
     vs_sig *p_rts_n;
+    vs_sig *p_xsel;
+    vs_sig *p_xaddr;
     vs_sig s_ac_rst;
     vs_sig s_rx_rst;
     vs_sig s_tx_rst;
@@ -134,8 +138,62 @@ typedef struct acia_63f50
     vs_sig s_clockcnt;
     vs_sig s_clockrst;
     vs_sig s_irq;
+    vs_sig s_fctl;
+    vs_sig s_rxtrig;
+    vs_sig s_txtrig;
+    vs_sig s_rtsmark;
+    vs_sig s_rxfl_r;
+    vs_sig s_txfl_tog;
+    vs_sig s_txfl_s1;
+    vs_sig s_txfl_s2;
+    vs_sig s_txfl_s3;
+    vs_sig s_fen_s1;
+    vs_sig s_fen_s;
+    vs_sig s_afe_s1;
+    vs_sig s_afe_s;
+    vs_sig s_toen_s1;
+    vs_sig s_toen_s;
+    vs_sig s_rxtrig_s1;
+    vs_sig s_rxtrig_s;
+    vs_sig s_rtsmark_s1;
+    vs_sig s_rtsmark_s;
+    vs_sig s_ne;
+    vs_sig s_sckn;
+    vs_sig s_rxf_we;
+    vs_sig s_rxf_drop;
+    vs_sig s_rxf_re;
+    vs_sig s_rxf_empty;
+    vs_sig s_rxf_wdata;
+    vs_sig s_rxf_rdata;
+    vs_sig s_rxf_level;
+    vs_sig s_txf_we;
+    vs_sig s_txf_re;
+    vs_sig s_txf_empty;
+    vs_sig s_txf_flush;
+    vs_sig s_txf_head;
+    vs_sig s_txf_wlevel;
+    vs_sig s_txf_rlevel;
+    vs_sig s_tx_pend;
+    vs_sig s_fovr;
+    vs_sig s_tocnt;
+    vs_sig s_rxtimeout;
+    vs_sig s_rts_auto;
+    vs_sig s_rts_leg;
+    vs_sig s_rxtrig_use;
+    vs_sig s_rxhit;
+    vs_sig s_txlow;
+    vs_sig s_txall;
+    vs_sig s_fstat;
+    vs_sig s_status_fifo;
+    vs_sig s_pe_used;
+    vs_sig s_irq_fifo;
+    vs_sig s_irq_leg;
+    fifo_63f50_rx c_rxf_0;
+    fifo_63f35 c_txf_1;
+    vs_sig x2_open_rsclk;
+    vs_sig x3_open_rempty;
 } acia_63f50;
 
-void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig *e, vs_sig *sysclk, vs_sig *rst_n, vs_sig *cs, vs_sig *mrdy, vs_sig *addr, vs_sig *rw_n, vs_sig *d_in, vs_sig *d_out, vs_sig *irq_n, vs_sig *rxd, vs_sig *txd, vs_sig *dcd_n, vs_sig *cts_n, vs_sig *rts_n);
+void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig *e, vs_sig *sysclk, vs_sig *rst_n, vs_sig *cs, vs_sig *mrdy, vs_sig *addr, vs_sig *rw_n, vs_sig *d_in, vs_sig *d_out, vs_sig *irq_n, vs_sig *rxd, vs_sig *txd, vs_sig *dcd_n, vs_sig *cts_n, vs_sig *rts_n, vs_sig *xsel, vs_sig *xaddr);
 
 #endif

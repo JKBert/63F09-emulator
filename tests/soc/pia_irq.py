@@ -14,7 +14,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 sock = os.path.join(work, "pia_irq.sock")
 elf = os.path.join(work, "pia_irq.elf")
 # LDMD, LDS, clear the marker, CRA = 07 (port selected, C1 rising edge, IRQ enabled), unmask IRQ, loop in the cache
-main = ("11 3D 31  10 CE FF FC FF F0  86 00 B7 00 00 10 00  86 07 B7 FF FE F0 01  1C EF  20 FE  " + "12 " * 16)
+main = ("11 3D 31  10 CE FF FC FF F0  86 00 B7 00 00 10 00  86 07 B7 FF FE F0 01  38 12  20 FE  " + "12 " * 16)
 # handler : marker++, read the port (acknowledges the flag), RTI ; vector EIRQ19 = $FFE6
 isr = "B6 00 00 10 00 8B 01 B7 00 00 10 00 B6 FF FE F0 00 3B"
 subprocess.check_call([sys.executable, os.path.join(here, "mkelf.py"), elf, "0xFFFFF000=" + main, "0xFFFFF200=" + isr,

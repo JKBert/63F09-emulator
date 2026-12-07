@@ -9,6 +9,1251 @@
 #include <string.h>
 #include "vwide.h"
 
+typedef struct ram_t
+{
+    uint64_t a[4096];
+} ram_t;
+typedef struct ram_t_s
+{
+    vs_sig a[4096];
+} ram_t_s;
+
+static inline ram_t ram_t_zero(void)
+{
+    ram_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ram_t ram_t_fill(uint64_t e)
+{
+    size_t i;
+    ram_t v;
+    for (i = 0; i < 4096; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ram_t ram_t_put(ram_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ram_t ram_t_get(const ram_t_s *s)
+{
+    size_t i;
+    ram_t v;
+    for (i = 0; i < 4096; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void ram_t_drive(ram_t_s *s, ram_t v)
+{
+    size_t i;
+    for (i = 0; i < 4096; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void ram_t_register(vs_kernel *k, ram_t_s *s, ram_t v)
+{
+    size_t i;
+    for (i = 0; i < 4096; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t ram_t_leaves(ram_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4096; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int ram_t_eq(ram_t a, ram_t b)
+{
+    size_t i;
+    for (i = 0; i < 4096; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ram_t_2
+{
+    uint64_t a[64];
+} ram_t_2;
+typedef struct ram_t_2_s
+{
+    vs_sig a[64];
+} ram_t_2_s;
+
+static inline ram_t_2 ram_t_2_zero(void)
+{
+    ram_t_2 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ram_t_2 ram_t_2_fill(uint64_t e)
+{
+    size_t i;
+    ram_t_2 v;
+    for (i = 0; i < 64; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ram_t_2 ram_t_2_put(ram_t_2 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ram_t_2 ram_t_2_get(const ram_t_2_s *s)
+{
+    size_t i;
+    ram_t_2 v;
+    for (i = 0; i < 64; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void ram_t_2_drive(ram_t_2_s *s, ram_t_2 v)
+{
+    size_t i;
+    for (i = 0; i < 64; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void ram_t_2_register(vs_kernel *k, ram_t_2_s *s, ram_t_2 v)
+{
+    size_t i;
+    for (i = 0; i < 64; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t ram_t_2_leaves(ram_t_2_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 64; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int ram_t_2_eq(ram_t_2 a, ram_t_2 b)
+{
+    size_t i;
+    for (i = 0; i < 64; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct trd_t
+{
+    uint64_t a[4];
+} trd_t;
+typedef struct trd_t_s
+{
+    vs_sig a[4];
+} trd_t_s;
+
+static inline trd_t trd_t_zero(void)
+{
+    trd_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline trd_t trd_t_fill(uint64_t e)
+{
+    size_t i;
+    trd_t v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline trd_t trd_t_put(trd_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline trd_t trd_t_get(const trd_t_s *s)
+{
+    size_t i;
+    trd_t v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void trd_t_drive(trd_t_s *s, trd_t v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void trd_t_register(vs_kernel *k, trd_t_s *s, trd_t v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t trd_t_leaves(trd_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int trd_t_eq(trd_t a, trd_t b)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct trdvd_t
+{
+    uint64_t a[4];
+} trdvd_t;
+typedef struct trdvd_t_s
+{
+    vs_sig a[4];
+} trdvd_t_s;
+
+static inline trdvd_t trdvd_t_zero(void)
+{
+    trdvd_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline trdvd_t trdvd_t_fill(uint64_t e)
+{
+    size_t i;
+    trdvd_t v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline trdvd_t trdvd_t_put(trdvd_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline trdvd_t trdvd_t_get(const trdvd_t_s *s)
+{
+    size_t i;
+    trdvd_t v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void trdvd_t_drive(trdvd_t_s *s, trdvd_t v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void trdvd_t_register(vs_kernel *k, trdvd_t_s *s, trdvd_t v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t trdvd_t_leaves(trdvd_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int trdvd_t_eq(trdvd_t a, trdvd_t b)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct dram_t
+{
+    uint64_t a[32768];
+} dram_t;
+typedef struct dram_t_s
+{
+    vs_sig a[32768];
+} dram_t_s;
+
+static inline dram_t dram_t_zero(void)
+{
+    dram_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline dram_t dram_t_fill(uint64_t e)
+{
+    size_t i;
+    dram_t v;
+    for (i = 0; i < 32768; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline dram_t dram_t_put(dram_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline dram_t dram_t_get(const dram_t_s *s)
+{
+    size_t i;
+    dram_t v;
+    for (i = 0; i < 32768; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void dram_t_drive(dram_t_s *s, dram_t v)
+{
+    size_t i;
+    for (i = 0; i < 32768; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void dram_t_register(vs_kernel *k, dram_t_s *s, dram_t v)
+{
+    size_t i;
+    for (i = 0; i < 32768; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t dram_t_leaves(dram_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 32768; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int dram_t_eq(dram_t a, dram_t b)
+{
+    size_t i;
+    for (i = 0; i < 32768; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct plru_t
+{
+    uint64_t a[1024];
+} plru_t;
+typedef struct plru_t_s
+{
+    vs_sig a[1024];
+} plru_t_s;
+
+static inline plru_t plru_t_zero(void)
+{
+    plru_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline plru_t plru_t_fill(uint64_t e)
+{
+    size_t i;
+    plru_t v;
+    for (i = 0; i < 1024; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline plru_t plru_t_put(plru_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline plru_t plru_t_get(const plru_t_s *s)
+{
+    size_t i;
+    plru_t v;
+    for (i = 0; i < 1024; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void plru_t_drive(plru_t_s *s, plru_t v)
+{
+    size_t i;
+    for (i = 0; i < 1024; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void plru_t_register(vs_kernel *k, plru_t_s *s, plru_t v)
+{
+    size_t i;
+    for (i = 0; i < 1024; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t plru_t_leaves(plru_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 1024; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int plru_t_eq(plru_t a, plru_t b)
+{
+    size_t i;
+    for (i = 0; i < 1024; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct tagram_t
+{
+    uint64_t a[1024];
+} tagram_t;
+typedef struct tagram_t_s
+{
+    vs_sig a[1024];
+} tagram_t_s;
+
+static inline tagram_t tagram_t_zero(void)
+{
+    tagram_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline tagram_t tagram_t_fill(uint64_t e)
+{
+    size_t i;
+    tagram_t v;
+    for (i = 0; i < 1024; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline tagram_t tagram_t_put(tagram_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline tagram_t tagram_t_get(const tagram_t_s *s)
+{
+    size_t i;
+    tagram_t v;
+    for (i = 0; i < 1024; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void tagram_t_drive(tagram_t_s *s, tagram_t v)
+{
+    size_t i;
+    for (i = 0; i < 1024; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void tagram_t_register(vs_kernel *k, tagram_t_s *s, tagram_t v)
+{
+    size_t i;
+    for (i = 0; i < 1024; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t tagram_t_leaves(tagram_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 1024; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int tagram_t_eq(tagram_t a, tagram_t b)
+{
+    size_t i;
+    for (i = 0; i < 1024; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct vdram_t
+{
+    uint64_t a[1024];
+} vdram_t;
+typedef struct vdram_t_s
+{
+    vs_sig a[1024];
+} vdram_t_s;
+
+static inline vdram_t vdram_t_zero(void)
+{
+    vdram_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline vdram_t vdram_t_fill(uint64_t e)
+{
+    size_t i;
+    vdram_t v;
+    for (i = 0; i < 1024; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline vdram_t vdram_t_put(vdram_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline vdram_t vdram_t_get(const vdram_t_s *s)
+{
+    size_t i;
+    vdram_t v;
+    for (i = 0; i < 1024; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void vdram_t_drive(vdram_t_s *s, vdram_t v)
+{
+    size_t i;
+    for (i = 0; i < 1024; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void vdram_t_register(vs_kernel *k, vdram_t_s *s, vdram_t v)
+{
+    size_t i;
+    for (i = 0; i < 1024; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t vdram_t_leaves(vdram_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 1024; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int vdram_t_eq(vdram_t a, vdram_t b)
+{
+    size_t i;
+    for (i = 0; i < 1024; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct win24_type
+{
+    uint64_t a[4];
+} win24_type;
+typedef struct win24_type_s
+{
+    vs_sig a[4];
+} win24_type_s;
+
+static inline win24_type win24_type_zero(void)
+{
+    win24_type v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline win24_type win24_type_fill(uint64_t e)
+{
+    size_t i;
+    win24_type v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline win24_type win24_type_put(win24_type v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline win24_type win24_type_get(const win24_type_s *s)
+{
+    size_t i;
+    win24_type v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void win24_type_drive(win24_type_s *s, win24_type v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void win24_type_register(vs_kernel *k, win24_type_s *s, win24_type v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t win24_type_leaves(win24_type_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int win24_type_eq(win24_type a, win24_type b)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct win8_type
+{
+    uint64_t a[4];
+} win8_type;
+typedef struct win8_type_s
+{
+    vs_sig a[4];
+} win8_type_s;
+
+static inline win8_type win8_type_zero(void)
+{
+    win8_type v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline win8_type win8_type_fill(uint64_t e)
+{
+    size_t i;
+    win8_type v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline win8_type win8_type_put(win8_type v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline win8_type win8_type_get(const win8_type_s *s)
+{
+    size_t i;
+    win8_type v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void win8_type_drive(win8_type_s *s, win8_type v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void win8_type_register(vs_kernel *k, win8_type_s *s, win8_type v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t win8_type_leaves(win8_type_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int win8_type_eq(win8_type a, win8_type b)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct rxmem_t
+{
+    uint64_t a[32768];
+} rxmem_t;
+typedef struct rxmem_t_s
+{
+    vs_sig a[32768];
+} rxmem_t_s;
+
+static inline rxmem_t rxmem_t_zero(void)
+{
+    rxmem_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline rxmem_t rxmem_t_fill(uint64_t e)
+{
+    size_t i;
+    rxmem_t v;
+    for (i = 0; i < 32768; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline rxmem_t rxmem_t_put(rxmem_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline rxmem_t rxmem_t_get(const rxmem_t_s *s)
+{
+    size_t i;
+    rxmem_t v;
+    for (i = 0; i < 32768; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void rxmem_t_drive(rxmem_t_s *s, rxmem_t v)
+{
+    size_t i;
+    for (i = 0; i < 32768; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void rxmem_t_register(vs_kernel *k, rxmem_t_s *s, rxmem_t v)
+{
+    size_t i;
+    for (i = 0; i < 32768; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t rxmem_t_leaves(rxmem_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 32768; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int rxmem_t_eq(rxmem_t a, rxmem_t b)
+{
+    size_t i;
+    for (i = 0; i < 32768; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct rxdesc_t
+{
+    uint64_t a[256];
+} rxdesc_t;
+typedef struct rxdesc_t_s
+{
+    vs_sig a[256];
+} rxdesc_t_s;
+
+static inline rxdesc_t rxdesc_t_zero(void)
+{
+    rxdesc_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline rxdesc_t rxdesc_t_fill(uint64_t e)
+{
+    size_t i;
+    rxdesc_t v;
+    for (i = 0; i < 256; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline rxdesc_t rxdesc_t_put(rxdesc_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline rxdesc_t rxdesc_t_get(const rxdesc_t_s *s)
+{
+    size_t i;
+    rxdesc_t v;
+    for (i = 0; i < 256; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void rxdesc_t_drive(rxdesc_t_s *s, rxdesc_t v)
+{
+    size_t i;
+    for (i = 0; i < 256; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void rxdesc_t_register(vs_kernel *k, rxdesc_t_s *s, rxdesc_t v)
+{
+    size_t i;
+    for (i = 0; i < 256; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t rxdesc_t_leaves(rxdesc_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 256; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int rxdesc_t_eq(rxdesc_t a, rxdesc_t b)
+{
+    size_t i;
+    for (i = 0; i < 256; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct txdesc_t
+{
+    uint64_t a[256];
+} txdesc_t;
+typedef struct txdesc_t_s
+{
+    vs_sig a[256];
+} txdesc_t_s;
+
+static inline txdesc_t txdesc_t_zero(void)
+{
+    txdesc_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline txdesc_t txdesc_t_fill(uint64_t e)
+{
+    size_t i;
+    txdesc_t v;
+    for (i = 0; i < 256; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline txdesc_t txdesc_t_put(txdesc_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline txdesc_t txdesc_t_get(const txdesc_t_s *s)
+{
+    size_t i;
+    txdesc_t v;
+    for (i = 0; i < 256; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void txdesc_t_drive(txdesc_t_s *s, txdesc_t v)
+{
+    size_t i;
+    for (i = 0; i < 256; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void txdesc_t_register(vs_kernel *k, txdesc_t_s *s, txdesc_t v)
+{
+    size_t i;
+    for (i = 0; i < 256; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t txdesc_t_leaves(txdesc_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 256; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int txdesc_t_eq(txdesc_t a, txdesc_t b)
+{
+    size_t i;
+    for (i = 0; i < 256; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct mac_t
+{
+    uint64_t a[6];
+} mac_t;
+typedef struct mac_t_s
+{
+    vs_sig a[6];
+} mac_t_s;
+
+static inline mac_t mac_t_zero(void)
+{
+    mac_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline mac_t mac_t_fill(uint64_t e)
+{
+    size_t i;
+    mac_t v;
+    for (i = 0; i < 6; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline mac_t mac_t_put(mac_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline mac_t mac_t_get(const mac_t_s *s)
+{
+    size_t i;
+    mac_t v;
+    for (i = 0; i < 6; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void mac_t_drive(mac_t_s *s, mac_t v)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void mac_t_register(vs_kernel *k, mac_t_s *s, mac_t v)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t mac_t_leaves(mac_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 6; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int mac_t_eq(mac_t a, mac_t b)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct cnt_t
+{
+    uint64_t a[5];
+} cnt_t;
+typedef struct cnt_t_s
+{
+    vs_sig a[5];
+} cnt_t_s;
+
+static inline cnt_t cnt_t_zero(void)
+{
+    cnt_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline cnt_t cnt_t_fill(uint64_t e)
+{
+    size_t i;
+    cnt_t v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline cnt_t cnt_t_put(cnt_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline cnt_t cnt_t_get(const cnt_t_s *s)
+{
+    size_t i;
+    cnt_t v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void cnt_t_drive(cnt_t_s *s, cnt_t v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void cnt_t_register(vs_kernel *k, cnt_t_s *s, cnt_t v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t cnt_t_leaves(cnt_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 5; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int cnt_t_eq(cnt_t a, cnt_t b)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
 typedef struct control_type
 {
     uint64_t a[3];
@@ -426,11 +1671,11 @@ static inline int stage_type_eq(stage_type a, stage_type b)
 
 typedef struct std_logic_matrix
 {
-    uint64_t a[17];
+    uint64_t a[22];
 } std_logic_matrix;
 typedef struct std_logic_matrix_s
 {
-    vs_sig a[17];
+    vs_sig a[22];
 } std_logic_matrix_s;
 
 static inline std_logic_matrix std_logic_matrix_zero(void)
@@ -444,7 +1689,7 @@ static inline std_logic_matrix std_logic_matrix_fill(uint64_t e)
 {
     size_t i;
     std_logic_matrix v;
-    for (i = 0; i < 17; i++)
+    for (i = 0; i < 22; i++)
     {
         v.a[i] = e;
     }
@@ -461,7 +1706,7 @@ static inline std_logic_matrix std_logic_matrix_get(const std_logic_matrix_s *s)
 {
     size_t i;
     std_logic_matrix v;
-    for (i = 0; i < 17; i++)
+    for (i = 0; i < 22; i++)
     {
         v.a[i] = s->a[i].cur;
     }
@@ -471,7 +1716,7 @@ static inline std_logic_matrix std_logic_matrix_get(const std_logic_matrix_s *s)
 static inline void std_logic_matrix_drive(std_logic_matrix_s *s, std_logic_matrix v)
 {
     size_t i;
-    for (i = 0; i < 17; i++)
+    for (i = 0; i < 22; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
@@ -480,7 +1725,7 @@ static inline void std_logic_matrix_drive(std_logic_matrix_s *s, std_logic_matri
 static inline void std_logic_matrix_register(vs_kernel *k, std_logic_matrix_s *s, std_logic_matrix v)
 {
     size_t i;
-    for (i = 0; i < 17; i++)
+    for (i = 0; i < 22; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
@@ -490,7 +1735,7 @@ static inline size_t std_logic_matrix_leaves(std_logic_matrix_s *s, vs_sig **out
 {
     size_t i;
     size_t n = 0;
-    for (i = 0; i < 17; i++)
+    for (i = 0; i < 22; i++)
     {
         out[n++] = &s->a[i];
     }
@@ -500,7 +1745,7 @@ static inline size_t std_logic_matrix_leaves(std_logic_matrix_s *s, vs_sig **out
 static inline int std_logic_matrix_eq(std_logic_matrix a, std_logic_matrix b)
 {
     size_t i;
-    for (i = 0; i < 17; i++)
+    for (i = 0; i < 22; i++)
     {
         if (!(a.a[i] == b.a[i])) { return 0; }
     }
@@ -7606,255 +8851,6 @@ static inline int payload_array_type_eq(payload_array_type a, payload_array_type
     return 1;
 }
 
-typedef struct ut_vpn_type
-{
-    uint64_t a[4];
-} ut_vpn_type;
-typedef struct ut_vpn_type_s
-{
-    vs_sig a[4];
-} ut_vpn_type_s;
-
-static inline ut_vpn_type ut_vpn_type_zero(void)
-{
-    ut_vpn_type v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline ut_vpn_type ut_vpn_type_fill(uint64_t e)
-{
-    size_t i;
-    ut_vpn_type v;
-    for (i = 0; i < 4; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline ut_vpn_type ut_vpn_type_put(ut_vpn_type v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline ut_vpn_type ut_vpn_type_get(const ut_vpn_type_s *s)
-{
-    size_t i;
-    ut_vpn_type v;
-    for (i = 0; i < 4; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void ut_vpn_type_drive(ut_vpn_type_s *s, ut_vpn_type v)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void ut_vpn_type_register(vs_kernel *k, ut_vpn_type_s *s, ut_vpn_type v)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t ut_vpn_type_leaves(ut_vpn_type_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 4; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int ut_vpn_type_eq(ut_vpn_type a, ut_vpn_type b)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
-typedef struct ut_ppn_type
-{
-    uint64_t a[4];
-} ut_ppn_type;
-typedef struct ut_ppn_type_s
-{
-    vs_sig a[4];
-} ut_ppn_type_s;
-
-static inline ut_ppn_type ut_ppn_type_zero(void)
-{
-    ut_ppn_type v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline ut_ppn_type ut_ppn_type_fill(uint64_t e)
-{
-    size_t i;
-    ut_ppn_type v;
-    for (i = 0; i < 4; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline ut_ppn_type ut_ppn_type_put(ut_ppn_type v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline ut_ppn_type ut_ppn_type_get(const ut_ppn_type_s *s)
-{
-    size_t i;
-    ut_ppn_type v;
-    for (i = 0; i < 4; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void ut_ppn_type_drive(ut_ppn_type_s *s, ut_ppn_type v)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void ut_ppn_type_register(vs_kernel *k, ut_ppn_type_s *s, ut_ppn_type v)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t ut_ppn_type_leaves(ut_ppn_type_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 4; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int ut_ppn_type_eq(ut_ppn_type a, ut_ppn_type b)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
-typedef struct ut_ring_type
-{
-    uint64_t a[4];
-} ut_ring_type;
-typedef struct ut_ring_type_s
-{
-    vs_sig a[4];
-} ut_ring_type_s;
-
-static inline ut_ring_type ut_ring_type_zero(void)
-{
-    ut_ring_type v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline ut_ring_type ut_ring_type_fill(uint64_t e)
-{
-    size_t i;
-    ut_ring_type v;
-    for (i = 0; i < 4; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline ut_ring_type ut_ring_type_put(ut_ring_type v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline ut_ring_type ut_ring_type_get(const ut_ring_type_s *s)
-{
-    size_t i;
-    ut_ring_type v;
-    for (i = 0; i < 4; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void ut_ring_type_drive(ut_ring_type_s *s, ut_ring_type v)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void ut_ring_type_register(vs_kernel *k, ut_ring_type_s *s, ut_ring_type v)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t ut_ring_type_leaves(ut_ring_type_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 4; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int ut_ring_type_eq(ut_ring_type a, ut_ring_type b)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
 typedef struct ut_sel_type
 {
     uint64_t a[4];
@@ -8104,6 +9100,89 @@ static inline int node_lv_type_eq(node_lv_type a, node_lv_type b)
     return 1;
 }
 
+typedef struct addr4_t
+{
+    uint64_t a[4];
+} addr4_t;
+typedef struct addr4_t_s
+{
+    vs_sig a[4];
+} addr4_t_s;
+
+static inline addr4_t addr4_t_zero(void)
+{
+    addr4_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline addr4_t addr4_t_fill(uint64_t e)
+{
+    size_t i;
+    addr4_t v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline addr4_t addr4_t_put(addr4_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline addr4_t addr4_t_get(const addr4_t_s *s)
+{
+    size_t i;
+    addr4_t v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void addr4_t_drive(addr4_t_s *s, addr4_t v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void addr4_t_register(vs_kernel *k, addr4_t_s *s, addr4_t v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t addr4_t_leaves(addr4_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int addr4_t_eq(addr4_t a, addr4_t b)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
 typedef struct std_logic_matrix_2
 {
     uint64_t a[1];
@@ -8264,6 +9343,255 @@ static inline int std_logic_matrix_3_eq(std_logic_matrix_3 a, std_logic_matrix_3
 {
     size_t i;
     for (i = 0; i < 1; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct sla_t
+{
+    uint64_t a[2];
+} sla_t;
+typedef struct sla_t_s
+{
+    vs_sig a[2];
+} sla_t_s;
+
+static inline sla_t sla_t_zero(void)
+{
+    sla_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline sla_t sla_t_fill(uint64_t e)
+{
+    size_t i;
+    sla_t v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline sla_t sla_t_put(sla_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline sla_t sla_t_get(const sla_t_s *s)
+{
+    size_t i;
+    sla_t v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void sla_t_drive(sla_t_s *s, sla_t v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void sla_t_register(vs_kernel *k, sla_t_s *s, sla_t v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t sla_t_leaves(sla_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 2; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int sla_t_eq(sla_t a, sla_t b)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct sd_t
+{
+    uint64_t a[2];
+} sd_t;
+typedef struct sd_t_s
+{
+    vs_sig a[2];
+} sd_t_s;
+
+static inline sd_t sd_t_zero(void)
+{
+    sd_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline sd_t sd_t_fill(uint64_t e)
+{
+    size_t i;
+    sd_t v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline sd_t sd_t_put(sd_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline sd_t sd_t_get(const sd_t_s *s)
+{
+    size_t i;
+    sd_t v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void sd_t_drive(sd_t_s *s, sd_t v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void sd_t_register(vs_kernel *k, sd_t_s *s, sd_t v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t sd_t_leaves(sd_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 2; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int sd_t_eq(sd_t a, sd_t b)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct anch_t
+{
+    uint64_t a[2];
+} anch_t;
+typedef struct anch_t_s
+{
+    vs_sig a[2];
+} anch_t_s;
+
+static inline anch_t anch_t_zero(void)
+{
+    anch_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline anch_t anch_t_fill(uint64_t e)
+{
+    size_t i;
+    anch_t v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline anch_t anch_t_put(anch_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline anch_t anch_t_get(const anch_t_s *s)
+{
+    size_t i;
+    anch_t v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void anch_t_drive(anch_t_s *s, anch_t v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void anch_t_register(vs_kernel *k, anch_t_s *s, anch_t v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t anch_t_leaves(anch_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 2; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int anch_t_eq(anch_t a, anch_t b)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
     {
         if (!(a.a[i] == b.a[i])) { return 0; }
     }
@@ -8604,11 +9932,11 @@ static inline int std_logic_matrix_6_eq(std_logic_matrix_6 a, std_logic_matrix_6
 
 typedef struct std_logic_matrix_7
 {
-    uint64_t a[4];
+    uint64_t a[3];
 } std_logic_matrix_7;
 typedef struct std_logic_matrix_7_s
 {
-    vs_sig a[4];
+    vs_sig a[3];
 } std_logic_matrix_7_s;
 
 static inline std_logic_matrix_7 std_logic_matrix_7_zero(void)
@@ -8622,7 +9950,7 @@ static inline std_logic_matrix_7 std_logic_matrix_7_fill(uint64_t e)
 {
     size_t i;
     std_logic_matrix_7 v;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < 3; i++)
     {
         v.a[i] = e;
     }
@@ -8639,7 +9967,7 @@ static inline std_logic_matrix_7 std_logic_matrix_7_get(const std_logic_matrix_7
 {
     size_t i;
     std_logic_matrix_7 v;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < 3; i++)
     {
         v.a[i] = s->a[i].cur;
     }
@@ -8649,7 +9977,7 @@ static inline std_logic_matrix_7 std_logic_matrix_7_get(const std_logic_matrix_7
 static inline void std_logic_matrix_7_drive(std_logic_matrix_7_s *s, std_logic_matrix_7 v)
 {
     size_t i;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < 3; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
@@ -8658,7 +9986,7 @@ static inline void std_logic_matrix_7_drive(std_logic_matrix_7_s *s, std_logic_m
 static inline void std_logic_matrix_7_register(vs_kernel *k, std_logic_matrix_7_s *s, std_logic_matrix_7 v)
 {
     size_t i;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < 3; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
@@ -8668,7 +9996,7 @@ static inline size_t std_logic_matrix_7_leaves(std_logic_matrix_7_s *s, vs_sig *
 {
     size_t i;
     size_t n = 0;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < 3; i++)
     {
         out[n++] = &s->a[i];
     }
@@ -8678,7 +10006,7 @@ static inline size_t std_logic_matrix_7_leaves(std_logic_matrix_7_s *s, vs_sig *
 static inline int std_logic_matrix_7_eq(std_logic_matrix_7 a, std_logic_matrix_7 b)
 {
     size_t i;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < 3; i++)
     {
         if (!(a.a[i] == b.a[i])) { return 0; }
     }
@@ -8770,11 +10098,11 @@ static inline int std_logic_matrix_8_eq(std_logic_matrix_8 a, std_logic_matrix_8
 
 typedef struct std_logic_matrix_9
 {
-    uint64_t a[5];
+    uint64_t a[4];
 } std_logic_matrix_9;
 typedef struct std_logic_matrix_9_s
 {
-    vs_sig a[5];
+    vs_sig a[4];
 } std_logic_matrix_9_s;
 
 static inline std_logic_matrix_9 std_logic_matrix_9_zero(void)
@@ -8788,7 +10116,7 @@ static inline std_logic_matrix_9 std_logic_matrix_9_fill(uint64_t e)
 {
     size_t i;
     std_logic_matrix_9 v;
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < 4; i++)
     {
         v.a[i] = e;
     }
@@ -8805,7 +10133,7 @@ static inline std_logic_matrix_9 std_logic_matrix_9_get(const std_logic_matrix_9
 {
     size_t i;
     std_logic_matrix_9 v;
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < 4; i++)
     {
         v.a[i] = s->a[i].cur;
     }
@@ -8815,7 +10143,7 @@ static inline std_logic_matrix_9 std_logic_matrix_9_get(const std_logic_matrix_9
 static inline void std_logic_matrix_9_drive(std_logic_matrix_9_s *s, std_logic_matrix_9 v)
 {
     size_t i;
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < 4; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
@@ -8824,7 +10152,7 @@ static inline void std_logic_matrix_9_drive(std_logic_matrix_9_s *s, std_logic_m
 static inline void std_logic_matrix_9_register(vs_kernel *k, std_logic_matrix_9_s *s, std_logic_matrix_9 v)
 {
     size_t i;
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < 4; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
@@ -8834,7 +10162,7 @@ static inline size_t std_logic_matrix_9_leaves(std_logic_matrix_9_s *s, vs_sig *
 {
     size_t i;
     size_t n = 0;
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < 4; i++)
     {
         out[n++] = &s->a[i];
     }
@@ -8844,7 +10172,7 @@ static inline size_t std_logic_matrix_9_leaves(std_logic_matrix_9_s *s, vs_sig *
 static inline int std_logic_matrix_9_eq(std_logic_matrix_9 a, std_logic_matrix_9 b)
 {
     size_t i;
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < 4; i++)
     {
         if (!(a.a[i] == b.a[i])) { return 0; }
     }
@@ -8936,11 +10264,11 @@ static inline int std_logic_matrix_10_eq(std_logic_matrix_10 a, std_logic_matrix
 
 typedef struct std_logic_matrix_11
 {
-    uint64_t a[6];
+    uint64_t a[5];
 } std_logic_matrix_11;
 typedef struct std_logic_matrix_11_s
 {
-    vs_sig a[6];
+    vs_sig a[5];
 } std_logic_matrix_11_s;
 
 static inline std_logic_matrix_11 std_logic_matrix_11_zero(void)
@@ -8954,7 +10282,7 @@ static inline std_logic_matrix_11 std_logic_matrix_11_fill(uint64_t e)
 {
     size_t i;
     std_logic_matrix_11 v;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < 5; i++)
     {
         v.a[i] = e;
     }
@@ -8971,7 +10299,7 @@ static inline std_logic_matrix_11 std_logic_matrix_11_get(const std_logic_matrix
 {
     size_t i;
     std_logic_matrix_11 v;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < 5; i++)
     {
         v.a[i] = s->a[i].cur;
     }
@@ -8981,7 +10309,7 @@ static inline std_logic_matrix_11 std_logic_matrix_11_get(const std_logic_matrix
 static inline void std_logic_matrix_11_drive(std_logic_matrix_11_s *s, std_logic_matrix_11 v)
 {
     size_t i;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < 5; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
@@ -8990,7 +10318,7 @@ static inline void std_logic_matrix_11_drive(std_logic_matrix_11_s *s, std_logic
 static inline void std_logic_matrix_11_register(vs_kernel *k, std_logic_matrix_11_s *s, std_logic_matrix_11 v)
 {
     size_t i;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < 5; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
@@ -9000,7 +10328,7 @@ static inline size_t std_logic_matrix_11_leaves(std_logic_matrix_11_s *s, vs_sig
 {
     size_t i;
     size_t n = 0;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < 5; i++)
     {
         out[n++] = &s->a[i];
     }
@@ -9010,7 +10338,7 @@ static inline size_t std_logic_matrix_11_leaves(std_logic_matrix_11_s *s, vs_sig
 static inline int std_logic_matrix_11_eq(std_logic_matrix_11 a, std_logic_matrix_11 b)
 {
     size_t i;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < 5; i++)
     {
         if (!(a.a[i] == b.a[i])) { return 0; }
     }
@@ -9102,11 +10430,11 @@ static inline int std_logic_matrix_12_eq(std_logic_matrix_12 a, std_logic_matrix
 
 typedef struct std_logic_matrix_13
 {
-    uint64_t a[7];
+    uint64_t a[6];
 } std_logic_matrix_13;
 typedef struct std_logic_matrix_13_s
 {
-    vs_sig a[7];
+    vs_sig a[6];
 } std_logic_matrix_13_s;
 
 static inline std_logic_matrix_13 std_logic_matrix_13_zero(void)
@@ -9120,7 +10448,7 @@ static inline std_logic_matrix_13 std_logic_matrix_13_fill(uint64_t e)
 {
     size_t i;
     std_logic_matrix_13 v;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         v.a[i] = e;
     }
@@ -9137,7 +10465,7 @@ static inline std_logic_matrix_13 std_logic_matrix_13_get(const std_logic_matrix
 {
     size_t i;
     std_logic_matrix_13 v;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         v.a[i] = s->a[i].cur;
     }
@@ -9147,7 +10475,7 @@ static inline std_logic_matrix_13 std_logic_matrix_13_get(const std_logic_matrix
 static inline void std_logic_matrix_13_drive(std_logic_matrix_13_s *s, std_logic_matrix_13 v)
 {
     size_t i;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
@@ -9156,7 +10484,7 @@ static inline void std_logic_matrix_13_drive(std_logic_matrix_13_s *s, std_logic
 static inline void std_logic_matrix_13_register(vs_kernel *k, std_logic_matrix_13_s *s, std_logic_matrix_13 v)
 {
     size_t i;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
@@ -9166,7 +10494,7 @@ static inline size_t std_logic_matrix_13_leaves(std_logic_matrix_13_s *s, vs_sig
 {
     size_t i;
     size_t n = 0;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         out[n++] = &s->a[i];
     }
@@ -9176,7 +10504,7 @@ static inline size_t std_logic_matrix_13_leaves(std_logic_matrix_13_s *s, vs_sig
 static inline int std_logic_matrix_13_eq(std_logic_matrix_13 a, std_logic_matrix_13 b)
 {
     size_t i;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         if (!(a.a[i] == b.a[i])) { return 0; }
     }
@@ -9185,11 +10513,11 @@ static inline int std_logic_matrix_13_eq(std_logic_matrix_13 a, std_logic_matrix
 
 typedef struct std_logic_matrix_14
 {
-    uint64_t a[7];
+    uint64_t a[6];
 } std_logic_matrix_14;
 typedef struct std_logic_matrix_14_s
 {
-    vs_sig a[7];
+    vs_sig a[6];
 } std_logic_matrix_14_s;
 
 static inline std_logic_matrix_14 std_logic_matrix_14_zero(void)
@@ -9203,7 +10531,7 @@ static inline std_logic_matrix_14 std_logic_matrix_14_fill(uint64_t e)
 {
     size_t i;
     std_logic_matrix_14 v;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         v.a[i] = e;
     }
@@ -9220,7 +10548,7 @@ static inline std_logic_matrix_14 std_logic_matrix_14_get(const std_logic_matrix
 {
     size_t i;
     std_logic_matrix_14 v;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         v.a[i] = s->a[i].cur;
     }
@@ -9230,7 +10558,7 @@ static inline std_logic_matrix_14 std_logic_matrix_14_get(const std_logic_matrix
 static inline void std_logic_matrix_14_drive(std_logic_matrix_14_s *s, std_logic_matrix_14 v)
 {
     size_t i;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
@@ -9239,7 +10567,7 @@ static inline void std_logic_matrix_14_drive(std_logic_matrix_14_s *s, std_logic
 static inline void std_logic_matrix_14_register(vs_kernel *k, std_logic_matrix_14_s *s, std_logic_matrix_14 v)
 {
     size_t i;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
@@ -9249,7 +10577,7 @@ static inline size_t std_logic_matrix_14_leaves(std_logic_matrix_14_s *s, vs_sig
 {
     size_t i;
     size_t n = 0;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         out[n++] = &s->a[i];
     }
@@ -9259,7 +10587,7 @@ static inline size_t std_logic_matrix_14_leaves(std_logic_matrix_14_s *s, vs_sig
 static inline int std_logic_matrix_14_eq(std_logic_matrix_14 a, std_logic_matrix_14 b)
 {
     size_t i;
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < 6; i++)
     {
         if (!(a.a[i] == b.a[i])) { return 0; }
     }
@@ -9268,11 +10596,11 @@ static inline int std_logic_matrix_14_eq(std_logic_matrix_14 a, std_logic_matrix
 
 typedef struct std_logic_matrix_15
 {
-    uint64_t a[8];
+    uint64_t a[7];
 } std_logic_matrix_15;
 typedef struct std_logic_matrix_15_s
 {
-    vs_sig a[8];
+    vs_sig a[7];
 } std_logic_matrix_15_s;
 
 static inline std_logic_matrix_15 std_logic_matrix_15_zero(void)
@@ -9286,7 +10614,7 @@ static inline std_logic_matrix_15 std_logic_matrix_15_fill(uint64_t e)
 {
     size_t i;
     std_logic_matrix_15 v;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 7; i++)
     {
         v.a[i] = e;
     }
@@ -9303,7 +10631,7 @@ static inline std_logic_matrix_15 std_logic_matrix_15_get(const std_logic_matrix
 {
     size_t i;
     std_logic_matrix_15 v;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 7; i++)
     {
         v.a[i] = s->a[i].cur;
     }
@@ -9313,7 +10641,7 @@ static inline std_logic_matrix_15 std_logic_matrix_15_get(const std_logic_matrix
 static inline void std_logic_matrix_15_drive(std_logic_matrix_15_s *s, std_logic_matrix_15 v)
 {
     size_t i;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 7; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
@@ -9322,7 +10650,7 @@ static inline void std_logic_matrix_15_drive(std_logic_matrix_15_s *s, std_logic
 static inline void std_logic_matrix_15_register(vs_kernel *k, std_logic_matrix_15_s *s, std_logic_matrix_15 v)
 {
     size_t i;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 7; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
@@ -9332,7 +10660,7 @@ static inline size_t std_logic_matrix_15_leaves(std_logic_matrix_15_s *s, vs_sig
 {
     size_t i;
     size_t n = 0;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 7; i++)
     {
         out[n++] = &s->a[i];
     }
@@ -9342,7 +10670,7 @@ static inline size_t std_logic_matrix_15_leaves(std_logic_matrix_15_s *s, vs_sig
 static inline int std_logic_matrix_15_eq(std_logic_matrix_15 a, std_logic_matrix_15 b)
 {
     size_t i;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 7; i++)
     {
         if (!(a.a[i] == b.a[i])) { return 0; }
     }
@@ -9351,11 +10679,11 @@ static inline int std_logic_matrix_15_eq(std_logic_matrix_15 a, std_logic_matrix
 
 typedef struct std_logic_matrix_16
 {
-    uint64_t a[8];
+    uint64_t a[7];
 } std_logic_matrix_16;
 typedef struct std_logic_matrix_16_s
 {
-    vs_sig a[8];
+    vs_sig a[7];
 } std_logic_matrix_16_s;
 
 static inline std_logic_matrix_16 std_logic_matrix_16_zero(void)
@@ -9369,7 +10697,7 @@ static inline std_logic_matrix_16 std_logic_matrix_16_fill(uint64_t e)
 {
     size_t i;
     std_logic_matrix_16 v;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 7; i++)
     {
         v.a[i] = e;
     }
@@ -9386,7 +10714,7 @@ static inline std_logic_matrix_16 std_logic_matrix_16_get(const std_logic_matrix
 {
     size_t i;
     std_logic_matrix_16 v;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 7; i++)
     {
         v.a[i] = s->a[i].cur;
     }
@@ -9396,7 +10724,7 @@ static inline std_logic_matrix_16 std_logic_matrix_16_get(const std_logic_matrix
 static inline void std_logic_matrix_16_drive(std_logic_matrix_16_s *s, std_logic_matrix_16 v)
 {
     size_t i;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 7; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
@@ -9405,13 +10733,179 @@ static inline void std_logic_matrix_16_drive(std_logic_matrix_16_s *s, std_logic
 static inline void std_logic_matrix_16_register(vs_kernel *k, std_logic_matrix_16_s *s, std_logic_matrix_16 v)
 {
     size_t i;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < 7; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
 }
 
 static inline size_t std_logic_matrix_16_leaves(std_logic_matrix_16_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 7; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_16_eq(std_logic_matrix_16 a, std_logic_matrix_16 b)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct std_logic_matrix_17
+{
+    uint64_t a[7];
+} std_logic_matrix_17;
+typedef struct std_logic_matrix_17_s
+{
+    vs_sig a[7];
+} std_logic_matrix_17_s;
+
+static inline std_logic_matrix_17 std_logic_matrix_17_zero(void)
+{
+    std_logic_matrix_17 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_17 std_logic_matrix_17_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_17 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_17 std_logic_matrix_17_put(std_logic_matrix_17 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_17 std_logic_matrix_17_get(const std_logic_matrix_17_s *s)
+{
+    size_t i;
+    std_logic_matrix_17 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_17_drive(std_logic_matrix_17_s *s, std_logic_matrix_17 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_17_register(vs_kernel *k, std_logic_matrix_17_s *s, std_logic_matrix_17 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_17_leaves(std_logic_matrix_17_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 7; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_17_eq(std_logic_matrix_17 a, std_logic_matrix_17 b)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct std_logic_matrix_18
+{
+    uint64_t a[8];
+} std_logic_matrix_18;
+typedef struct std_logic_matrix_18_s
+{
+    vs_sig a[8];
+} std_logic_matrix_18_s;
+
+static inline std_logic_matrix_18 std_logic_matrix_18_zero(void)
+{
+    std_logic_matrix_18 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_18 std_logic_matrix_18_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_18 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_18 std_logic_matrix_18_put(std_logic_matrix_18 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_18 std_logic_matrix_18_get(const std_logic_matrix_18_s *s)
+{
+    size_t i;
+    std_logic_matrix_18 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_18_drive(std_logic_matrix_18_s *s, std_logic_matrix_18 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_18_register(vs_kernel *k, std_logic_matrix_18_s *s, std_logic_matrix_18 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_18_leaves(std_logic_matrix_18_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -9422,7 +10916,3325 @@ static inline size_t std_logic_matrix_16_leaves(std_logic_matrix_16_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_16_eq(std_logic_matrix_16 a, std_logic_matrix_16 b)
+static inline int std_logic_matrix_18_eq(std_logic_matrix_18 a, std_logic_matrix_18 b)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct std_logic_matrix_19
+{
+    uint64_t a[8];
+} std_logic_matrix_19;
+typedef struct std_logic_matrix_19_s
+{
+    vs_sig a[8];
+} std_logic_matrix_19_s;
+
+static inline std_logic_matrix_19 std_logic_matrix_19_zero(void)
+{
+    std_logic_matrix_19 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_19 std_logic_matrix_19_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_19 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_19 std_logic_matrix_19_put(std_logic_matrix_19 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_19 std_logic_matrix_19_get(const std_logic_matrix_19_s *s)
+{
+    size_t i;
+    std_logic_matrix_19 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_19_drive(std_logic_matrix_19_s *s, std_logic_matrix_19 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_19_register(vs_kernel *k, std_logic_matrix_19_s *s, std_logic_matrix_19 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_19_leaves(std_logic_matrix_19_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 8; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_19_eq(std_logic_matrix_19 a, std_logic_matrix_19 b)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct std_logic_matrix_20
+{
+    uint64_t a[8];
+} std_logic_matrix_20;
+typedef struct std_logic_matrix_20_s
+{
+    vs_sig a[8];
+} std_logic_matrix_20_s;
+
+static inline std_logic_matrix_20 std_logic_matrix_20_zero(void)
+{
+    std_logic_matrix_20 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_20 std_logic_matrix_20_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_20 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_20 std_logic_matrix_20_put(std_logic_matrix_20 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_20 std_logic_matrix_20_get(const std_logic_matrix_20_s *s)
+{
+    size_t i;
+    std_logic_matrix_20 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_20_drive(std_logic_matrix_20_s *s, std_logic_matrix_20 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_20_register(vs_kernel *k, std_logic_matrix_20_s *s, std_logic_matrix_20 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_20_leaves(std_logic_matrix_20_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 8; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_20_eq(std_logic_matrix_20 a, std_logic_matrix_20 b)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ch_t
+{
+    uint64_t f_src;
+    uint64_t f_dst;
+    uint64_t f_cnt;
+    uint64_t f_ctl;
+    uint64_t f_nsrc;
+    uint64_t f_ndst;
+    uint64_t f_ncnt;
+    uint64_t f_busy;
+    uint64_t f_vpend;
+    uint64_t f_run;
+    uint64_t f_link;
+    uint64_t f_notify;
+    uint64_t f_smem;
+    uint64_t f_dend;
+    uint64_t f_err;
+    uint64_t f_cause;
+} ch_t;
+typedef struct ch_t_s
+{
+    vs_sig f_src;
+    vs_sig f_dst;
+    vs_sig f_cnt;
+    vs_sig f_ctl;
+    vs_sig f_nsrc;
+    vs_sig f_ndst;
+    vs_sig f_ncnt;
+    vs_sig f_busy;
+    vs_sig f_vpend;
+    vs_sig f_run;
+    vs_sig f_link;
+    vs_sig f_notify;
+    vs_sig f_smem;
+    vs_sig f_dend;
+    vs_sig f_err;
+    vs_sig f_cause;
+} ch_t_s;
+
+static inline ch_t ch_t_zero(void)
+{
+    ch_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ch_t ch_t_with_f_src(ch_t v, uint64_t e)
+{
+    v.f_src = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_dst(ch_t v, uint64_t e)
+{
+    v.f_dst = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_cnt(ch_t v, uint64_t e)
+{
+    v.f_cnt = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_ctl(ch_t v, uint64_t e)
+{
+    v.f_ctl = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_nsrc(ch_t v, uint64_t e)
+{
+    v.f_nsrc = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_ndst(ch_t v, uint64_t e)
+{
+    v.f_ndst = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_ncnt(ch_t v, uint64_t e)
+{
+    v.f_ncnt = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_busy(ch_t v, uint64_t e)
+{
+    v.f_busy = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_vpend(ch_t v, uint64_t e)
+{
+    v.f_vpend = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_run(ch_t v, uint64_t e)
+{
+    v.f_run = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_link(ch_t v, uint64_t e)
+{
+    v.f_link = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_notify(ch_t v, uint64_t e)
+{
+    v.f_notify = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_smem(ch_t v, uint64_t e)
+{
+    v.f_smem = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_dend(ch_t v, uint64_t e)
+{
+    v.f_dend = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_err(ch_t v, uint64_t e)
+{
+    v.f_err = e;
+    return v;
+}
+
+static inline ch_t ch_t_with_f_cause(ch_t v, uint64_t e)
+{
+    v.f_cause = e;
+    return v;
+}
+
+static inline ch_t ch_t_get(const ch_t_s *s)
+{
+    ch_t v;
+    v.f_src = s->f_src.cur;
+    v.f_dst = s->f_dst.cur;
+    v.f_cnt = s->f_cnt.cur;
+    v.f_ctl = s->f_ctl.cur;
+    v.f_nsrc = s->f_nsrc.cur;
+    v.f_ndst = s->f_ndst.cur;
+    v.f_ncnt = s->f_ncnt.cur;
+    v.f_busy = s->f_busy.cur;
+    v.f_vpend = s->f_vpend.cur;
+    v.f_run = s->f_run.cur;
+    v.f_link = s->f_link.cur;
+    v.f_notify = s->f_notify.cur;
+    v.f_smem = s->f_smem.cur;
+    v.f_dend = s->f_dend.cur;
+    v.f_err = s->f_err.cur;
+    v.f_cause = s->f_cause.cur;
+    return v;
+}
+
+static inline void ch_t_drive(ch_t_s *s, ch_t v)
+{
+    vs_drive(&s->f_src, (uint64_t) (v.f_src));
+    vs_drive(&s->f_dst, (uint64_t) (v.f_dst));
+    vs_drive(&s->f_cnt, (uint64_t) (v.f_cnt));
+    vs_drive(&s->f_ctl, (uint64_t) (v.f_ctl));
+    vs_drive(&s->f_nsrc, (uint64_t) (v.f_nsrc));
+    vs_drive(&s->f_ndst, (uint64_t) (v.f_ndst));
+    vs_drive(&s->f_ncnt, (uint64_t) (v.f_ncnt));
+    vs_drive(&s->f_busy, (uint64_t) (v.f_busy));
+    vs_drive(&s->f_vpend, (uint64_t) (v.f_vpend));
+    vs_drive(&s->f_run, (uint64_t) (v.f_run));
+    vs_drive(&s->f_link, (uint64_t) (v.f_link));
+    vs_drive(&s->f_notify, (uint64_t) (v.f_notify));
+    vs_drive(&s->f_smem, (uint64_t) (v.f_smem));
+    vs_drive(&s->f_dend, (uint64_t) (v.f_dend));
+    vs_drive(&s->f_err, (uint64_t) (v.f_err));
+    vs_drive(&s->f_cause, (uint64_t) (v.f_cause));
+}
+
+static inline void ch_t_register(vs_kernel *k, ch_t_s *s, ch_t v)
+{
+    vs_register_signal(k, &s->f_src, (uint64_t) (v.f_src));
+    vs_register_signal(k, &s->f_dst, (uint64_t) (v.f_dst));
+    vs_register_signal(k, &s->f_cnt, (uint64_t) (v.f_cnt));
+    vs_register_signal(k, &s->f_ctl, (uint64_t) (v.f_ctl));
+    vs_register_signal(k, &s->f_nsrc, (uint64_t) (v.f_nsrc));
+    vs_register_signal(k, &s->f_ndst, (uint64_t) (v.f_ndst));
+    vs_register_signal(k, &s->f_ncnt, (uint64_t) (v.f_ncnt));
+    vs_register_signal(k, &s->f_busy, (uint64_t) (v.f_busy));
+    vs_register_signal(k, &s->f_vpend, (uint64_t) (v.f_vpend));
+    vs_register_signal(k, &s->f_run, (uint64_t) (v.f_run));
+    vs_register_signal(k, &s->f_link, (uint64_t) (v.f_link));
+    vs_register_signal(k, &s->f_notify, (uint64_t) (v.f_notify));
+    vs_register_signal(k, &s->f_smem, (uint64_t) (v.f_smem));
+    vs_register_signal(k, &s->f_dend, (uint64_t) (v.f_dend));
+    vs_register_signal(k, &s->f_err, (uint64_t) (v.f_err));
+    vs_register_signal(k, &s->f_cause, (uint64_t) (v.f_cause));
+}
+
+static inline size_t ch_t_leaves(ch_t_s *s, vs_sig **out)
+{
+    size_t n = 0;
+    out[n++] = &s->f_src;
+    out[n++] = &s->f_dst;
+    out[n++] = &s->f_cnt;
+    out[n++] = &s->f_ctl;
+    out[n++] = &s->f_nsrc;
+    out[n++] = &s->f_ndst;
+    out[n++] = &s->f_ncnt;
+    out[n++] = &s->f_busy;
+    out[n++] = &s->f_vpend;
+    out[n++] = &s->f_run;
+    out[n++] = &s->f_link;
+    out[n++] = &s->f_notify;
+    out[n++] = &s->f_smem;
+    out[n++] = &s->f_dend;
+    out[n++] = &s->f_err;
+    out[n++] = &s->f_cause;
+    return n;
+}
+
+static inline int ch_t_eq(ch_t a, ch_t b)
+{
+    if (!(a.f_src == b.f_src)) { return 0; }
+    if (!(a.f_dst == b.f_dst)) { return 0; }
+    if (!(a.f_cnt == b.f_cnt)) { return 0; }
+    if (!(a.f_ctl == b.f_ctl)) { return 0; }
+    if (!(a.f_nsrc == b.f_nsrc)) { return 0; }
+    if (!(a.f_ndst == b.f_ndst)) { return 0; }
+    if (!(a.f_ncnt == b.f_ncnt)) { return 0; }
+    if (!(a.f_busy == b.f_busy)) { return 0; }
+    if (!(a.f_vpend == b.f_vpend)) { return 0; }
+    if (!(a.f_run == b.f_run)) { return 0; }
+    if (!(a.f_link == b.f_link)) { return 0; }
+    if (!(a.f_notify == b.f_notify)) { return 0; }
+    if (!(a.f_smem == b.f_smem)) { return 0; }
+    if (!(a.f_dend == b.f_dend)) { return 0; }
+    if (!(a.f_err == b.f_err)) { return 0; }
+    if (!(a.f_cause == b.f_cause)) { return 0; }
+    return 1;
+}
+
+typedef struct ch_array_t
+{
+    ch_t a[8];
+} ch_array_t;
+typedef struct ch_array_t_s
+{
+    ch_t_s a[8];
+} ch_array_t_s;
+
+static inline ch_array_t ch_array_t_zero(void)
+{
+    ch_array_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ch_array_t ch_array_t_fill(ch_t e)
+{
+    size_t i;
+    ch_array_t v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ch_array_t ch_array_t_put(ch_array_t v, size_t pos, ch_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ch_array_t ch_array_t_get(const ch_array_t_s *s)
+{
+    size_t i;
+    ch_array_t v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = ch_t_get(&s->a[i]);
+    }
+    return v;
+}
+
+static inline void ch_array_t_drive(ch_array_t_s *s, ch_array_t v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        ch_t_drive(&s->a[i], v.a[i]);
+    }
+}
+
+static inline void ch_array_t_register(vs_kernel *k, ch_array_t_s *s, ch_array_t v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        ch_t_register(k, &s->a[i], v.a[i]);
+    }
+}
+
+static inline size_t ch_array_t_leaves(ch_array_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 8; i++)
+    {
+        n += ch_t_leaves(&s->a[i], out + n);
+    }
+    return n;
+}
+
+static inline int ch_array_t_eq(ch_array_t a, ch_array_t b)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        if (!ch_t_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lko_t
+{
+    vs_w a[1];
+} ctx_lko_t;
+typedef struct ctx_lko_t_s
+{
+    vs_sigw3 a[1];
+} ctx_lko_t_s;
+
+static inline ctx_lko_t ctx_lko_t_zero(void)
+{
+    ctx_lko_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lko_t ctx_lko_t_fill(vs_w e)
+{
+    size_t i;
+    ctx_lko_t v;
+    for (i = 0; i < 1; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lko_t ctx_lko_t_put(ctx_lko_t v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lko_t ctx_lko_t_get(const ctx_lko_t_s *s)
+{
+    size_t i;
+    ctx_lko_t v;
+    for (i = 0; i < 1; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 3);
+    }
+    return v;
+}
+
+static inline void ctx_lko_t_drive(ctx_lko_t_s *s, ctx_lko_t v)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        vs_w_drive(s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline void ctx_lko_t_register(vs_kernel *k, ctx_lko_t_s *s, ctx_lko_t v)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        vs_w_register(k, s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lko_t_leaves(ctx_lko_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 1; i++)
+    {
+        { size_t j; for (j = 0; j < 3; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lko_t_eq(ctx_lko_t a, ctx_lko_t b)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lki_t
+{
+    vs_w a[1];
+} ctx_lki_t;
+typedef struct ctx_lki_t_s
+{
+    vs_sigw2 a[1];
+} ctx_lki_t_s;
+
+static inline ctx_lki_t ctx_lki_t_zero(void)
+{
+    ctx_lki_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lki_t ctx_lki_t_fill(vs_w e)
+{
+    size_t i;
+    ctx_lki_t v;
+    for (i = 0; i < 1; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lki_t ctx_lki_t_put(ctx_lki_t v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lki_t ctx_lki_t_get(const ctx_lki_t_s *s)
+{
+    size_t i;
+    ctx_lki_t v;
+    for (i = 0; i < 1; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 2);
+    }
+    return v;
+}
+
+static inline void ctx_lki_t_drive(ctx_lki_t_s *s, ctx_lki_t v)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        vs_w_drive(s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline void ctx_lki_t_register(vs_kernel *k, ctx_lki_t_s *s, ctx_lki_t v)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        vs_w_register(k, s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lki_t_leaves(ctx_lki_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 1; i++)
+    {
+        { size_t j; for (j = 0; j < 2; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lki_t_eq(ctx_lki_t a, ctx_lki_t b)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct tags_t
+{
+    uint64_t a[256];
+} tags_t;
+typedef struct tags_t_s
+{
+    vs_sig a[256];
+} tags_t_s;
+
+static inline tags_t tags_t_zero(void)
+{
+    tags_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline tags_t tags_t_fill(uint64_t e)
+{
+    size_t i;
+    tags_t v;
+    for (i = 0; i < 256; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline tags_t tags_t_put(tags_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline tags_t tags_t_get(const tags_t_s *s)
+{
+    size_t i;
+    tags_t v;
+    for (i = 0; i < 256; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void tags_t_drive(tags_t_s *s, tags_t v)
+{
+    size_t i;
+    for (i = 0; i < 256; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void tags_t_register(vs_kernel *k, tags_t_s *s, tags_t v)
+{
+    size_t i;
+    for (i = 0; i < 256; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t tags_t_leaves(tags_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 256; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int tags_t_eq(tags_t a, tags_t b)
+{
+    size_t i;
+    for (i = 0; i < 256; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct bank_t
+{
+    uint64_t a[16384];
+} bank_t;
+typedef struct bank_t_s
+{
+    vs_sig a[16384];
+} bank_t_s;
+
+static inline bank_t bank_t_zero(void)
+{
+    bank_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline bank_t bank_t_fill(uint64_t e)
+{
+    size_t i;
+    bank_t v;
+    for (i = 0; i < 16384; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline bank_t bank_t_put(bank_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline bank_t bank_t_get(const bank_t_s *s)
+{
+    size_t i;
+    bank_t v;
+    for (i = 0; i < 16384; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void bank_t_drive(bank_t_s *s, bank_t v)
+{
+    size_t i;
+    for (i = 0; i < 16384; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void bank_t_register(vs_kernel *k, bank_t_s *s, bank_t v)
+{
+    size_t i;
+    for (i = 0; i < 16384; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t bank_t_leaves(bank_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 16384; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int bank_t_eq(bank_t a, bank_t b)
+{
+    size_t i;
+    for (i = 0; i < 16384; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct statb_t
+{
+    uint64_t a[1];
+} statb_t;
+typedef struct statb_t_s
+{
+    vs_sig a[1];
+} statb_t_s;
+
+static inline statb_t statb_t_zero(void)
+{
+    statb_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline statb_t statb_t_fill(uint64_t e)
+{
+    size_t i;
+    statb_t v;
+    for (i = 0; i < 1; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline statb_t statb_t_put(statb_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline statb_t statb_t_get(const statb_t_s *s)
+{
+    size_t i;
+    statb_t v;
+    for (i = 0; i < 1; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void statb_t_drive(statb_t_s *s, statb_t v)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void statb_t_register(vs_kernel *k, statb_t_s *s, statb_t v)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t statb_t_leaves(statb_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 1; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int statb_t_eq(statb_t a, statb_t b)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct info_t
+{
+    uint64_t a[1];
+} info_t;
+typedef struct info_t_s
+{
+    vs_sig a[1];
+} info_t_s;
+
+static inline info_t info_t_zero(void)
+{
+    info_t v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline info_t info_t_fill(uint64_t e)
+{
+    size_t i;
+    info_t v;
+    for (i = 0; i < 1; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline info_t info_t_put(info_t v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline info_t info_t_get(const info_t_s *s)
+{
+    size_t i;
+    info_t v;
+    for (i = 0; i < 1; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void info_t_drive(info_t_s *s, info_t v)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void info_t_register(vs_kernel *k, info_t_s *s, info_t v)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t info_t_leaves(info_t_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 1; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int info_t_eq(info_t a, info_t b)
+{
+    size_t i;
+    for (i = 0; i < 1; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lko_t_2
+{
+    vs_w a[2];
+} ctx_lko_t_2;
+typedef struct ctx_lko_t_2_s
+{
+    vs_sigw3 a[2];
+} ctx_lko_t_2_s;
+
+static inline ctx_lko_t_2 ctx_lko_t_2_zero(void)
+{
+    ctx_lko_t_2 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lko_t_2 ctx_lko_t_2_fill(vs_w e)
+{
+    size_t i;
+    ctx_lko_t_2 v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lko_t_2 ctx_lko_t_2_put(ctx_lko_t_2 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lko_t_2 ctx_lko_t_2_get(const ctx_lko_t_2_s *s)
+{
+    size_t i;
+    ctx_lko_t_2 v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 3);
+    }
+    return v;
+}
+
+static inline void ctx_lko_t_2_drive(ctx_lko_t_2_s *s, ctx_lko_t_2 v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_w_drive(s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline void ctx_lko_t_2_register(vs_kernel *k, ctx_lko_t_2_s *s, ctx_lko_t_2 v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_w_register(k, s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lko_t_2_leaves(ctx_lko_t_2_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 2; i++)
+    {
+        { size_t j; for (j = 0; j < 3; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lko_t_2_eq(ctx_lko_t_2 a, ctx_lko_t_2 b)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lki_t_2
+{
+    vs_w a[2];
+} ctx_lki_t_2;
+typedef struct ctx_lki_t_2_s
+{
+    vs_sigw2 a[2];
+} ctx_lki_t_2_s;
+
+static inline ctx_lki_t_2 ctx_lki_t_2_zero(void)
+{
+    ctx_lki_t_2 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lki_t_2 ctx_lki_t_2_fill(vs_w e)
+{
+    size_t i;
+    ctx_lki_t_2 v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lki_t_2 ctx_lki_t_2_put(ctx_lki_t_2 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lki_t_2 ctx_lki_t_2_get(const ctx_lki_t_2_s *s)
+{
+    size_t i;
+    ctx_lki_t_2 v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 2);
+    }
+    return v;
+}
+
+static inline void ctx_lki_t_2_drive(ctx_lki_t_2_s *s, ctx_lki_t_2 v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_w_drive(s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline void ctx_lki_t_2_register(vs_kernel *k, ctx_lki_t_2_s *s, ctx_lki_t_2 v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_w_register(k, s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lki_t_2_leaves(ctx_lki_t_2_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 2; i++)
+    {
+        { size_t j; for (j = 0; j < 2; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lki_t_2_eq(ctx_lki_t_2 a, ctx_lki_t_2 b)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct statb_t_2
+{
+    uint64_t a[2];
+} statb_t_2;
+typedef struct statb_t_2_s
+{
+    vs_sig a[2];
+} statb_t_2_s;
+
+static inline statb_t_2 statb_t_2_zero(void)
+{
+    statb_t_2 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline statb_t_2 statb_t_2_fill(uint64_t e)
+{
+    size_t i;
+    statb_t_2 v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline statb_t_2 statb_t_2_put(statb_t_2 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline statb_t_2 statb_t_2_get(const statb_t_2_s *s)
+{
+    size_t i;
+    statb_t_2 v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void statb_t_2_drive(statb_t_2_s *s, statb_t_2 v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void statb_t_2_register(vs_kernel *k, statb_t_2_s *s, statb_t_2 v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t statb_t_2_leaves(statb_t_2_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 2; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int statb_t_2_eq(statb_t_2 a, statb_t_2 b)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct info_t_2
+{
+    uint64_t a[2];
+} info_t_2;
+typedef struct info_t_2_s
+{
+    vs_sig a[2];
+} info_t_2_s;
+
+static inline info_t_2 info_t_2_zero(void)
+{
+    info_t_2 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline info_t_2 info_t_2_fill(uint64_t e)
+{
+    size_t i;
+    info_t_2 v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline info_t_2 info_t_2_put(info_t_2 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline info_t_2 info_t_2_get(const info_t_2_s *s)
+{
+    size_t i;
+    info_t_2 v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void info_t_2_drive(info_t_2_s *s, info_t_2 v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void info_t_2_register(vs_kernel *k, info_t_2_s *s, info_t_2 v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t info_t_2_leaves(info_t_2_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 2; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int info_t_2_eq(info_t_2 a, info_t_2 b)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lko_t_3
+{
+    vs_w a[3];
+} ctx_lko_t_3;
+typedef struct ctx_lko_t_3_s
+{
+    vs_sigw3 a[3];
+} ctx_lko_t_3_s;
+
+static inline ctx_lko_t_3 ctx_lko_t_3_zero(void)
+{
+    ctx_lko_t_3 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lko_t_3 ctx_lko_t_3_fill(vs_w e)
+{
+    size_t i;
+    ctx_lko_t_3 v;
+    for (i = 0; i < 3; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lko_t_3 ctx_lko_t_3_put(ctx_lko_t_3 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lko_t_3 ctx_lko_t_3_get(const ctx_lko_t_3_s *s)
+{
+    size_t i;
+    ctx_lko_t_3 v;
+    for (i = 0; i < 3; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 3);
+    }
+    return v;
+}
+
+static inline void ctx_lko_t_3_drive(ctx_lko_t_3_s *s, ctx_lko_t_3 v)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        vs_w_drive(s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline void ctx_lko_t_3_register(vs_kernel *k, ctx_lko_t_3_s *s, ctx_lko_t_3 v)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        vs_w_register(k, s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lko_t_3_leaves(ctx_lko_t_3_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 3; i++)
+    {
+        { size_t j; for (j = 0; j < 3; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lko_t_3_eq(ctx_lko_t_3 a, ctx_lko_t_3 b)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lki_t_3
+{
+    vs_w a[3];
+} ctx_lki_t_3;
+typedef struct ctx_lki_t_3_s
+{
+    vs_sigw2 a[3];
+} ctx_lki_t_3_s;
+
+static inline ctx_lki_t_3 ctx_lki_t_3_zero(void)
+{
+    ctx_lki_t_3 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lki_t_3 ctx_lki_t_3_fill(vs_w e)
+{
+    size_t i;
+    ctx_lki_t_3 v;
+    for (i = 0; i < 3; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lki_t_3 ctx_lki_t_3_put(ctx_lki_t_3 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lki_t_3 ctx_lki_t_3_get(const ctx_lki_t_3_s *s)
+{
+    size_t i;
+    ctx_lki_t_3 v;
+    for (i = 0; i < 3; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 2);
+    }
+    return v;
+}
+
+static inline void ctx_lki_t_3_drive(ctx_lki_t_3_s *s, ctx_lki_t_3 v)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        vs_w_drive(s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline void ctx_lki_t_3_register(vs_kernel *k, ctx_lki_t_3_s *s, ctx_lki_t_3 v)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        vs_w_register(k, s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lki_t_3_leaves(ctx_lki_t_3_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 3; i++)
+    {
+        { size_t j; for (j = 0; j < 2; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lki_t_3_eq(ctx_lki_t_3 a, ctx_lki_t_3 b)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct statb_t_3
+{
+    uint64_t a[3];
+} statb_t_3;
+typedef struct statb_t_3_s
+{
+    vs_sig a[3];
+} statb_t_3_s;
+
+static inline statb_t_3 statb_t_3_zero(void)
+{
+    statb_t_3 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline statb_t_3 statb_t_3_fill(uint64_t e)
+{
+    size_t i;
+    statb_t_3 v;
+    for (i = 0; i < 3; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline statb_t_3 statb_t_3_put(statb_t_3 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline statb_t_3 statb_t_3_get(const statb_t_3_s *s)
+{
+    size_t i;
+    statb_t_3 v;
+    for (i = 0; i < 3; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void statb_t_3_drive(statb_t_3_s *s, statb_t_3 v)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void statb_t_3_register(vs_kernel *k, statb_t_3_s *s, statb_t_3 v)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t statb_t_3_leaves(statb_t_3_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 3; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int statb_t_3_eq(statb_t_3 a, statb_t_3 b)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct info_t_3
+{
+    uint64_t a[3];
+} info_t_3;
+typedef struct info_t_3_s
+{
+    vs_sig a[3];
+} info_t_3_s;
+
+static inline info_t_3 info_t_3_zero(void)
+{
+    info_t_3 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline info_t_3 info_t_3_fill(uint64_t e)
+{
+    size_t i;
+    info_t_3 v;
+    for (i = 0; i < 3; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline info_t_3 info_t_3_put(info_t_3 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline info_t_3 info_t_3_get(const info_t_3_s *s)
+{
+    size_t i;
+    info_t_3 v;
+    for (i = 0; i < 3; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void info_t_3_drive(info_t_3_s *s, info_t_3 v)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void info_t_3_register(vs_kernel *k, info_t_3_s *s, info_t_3 v)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t info_t_3_leaves(info_t_3_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 3; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int info_t_3_eq(info_t_3 a, info_t_3 b)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lko_t_4
+{
+    vs_w a[4];
+} ctx_lko_t_4;
+typedef struct ctx_lko_t_4_s
+{
+    vs_sigw3 a[4];
+} ctx_lko_t_4_s;
+
+static inline ctx_lko_t_4 ctx_lko_t_4_zero(void)
+{
+    ctx_lko_t_4 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lko_t_4 ctx_lko_t_4_fill(vs_w e)
+{
+    size_t i;
+    ctx_lko_t_4 v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lko_t_4 ctx_lko_t_4_put(ctx_lko_t_4 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lko_t_4 ctx_lko_t_4_get(const ctx_lko_t_4_s *s)
+{
+    size_t i;
+    ctx_lko_t_4 v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 3);
+    }
+    return v;
+}
+
+static inline void ctx_lko_t_4_drive(ctx_lko_t_4_s *s, ctx_lko_t_4 v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_w_drive(s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline void ctx_lko_t_4_register(vs_kernel *k, ctx_lko_t_4_s *s, ctx_lko_t_4 v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_w_register(k, s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lko_t_4_leaves(ctx_lko_t_4_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4; i++)
+    {
+        { size_t j; for (j = 0; j < 3; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lko_t_4_eq(ctx_lko_t_4 a, ctx_lko_t_4 b)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lki_t_4
+{
+    vs_w a[4];
+} ctx_lki_t_4;
+typedef struct ctx_lki_t_4_s
+{
+    vs_sigw2 a[4];
+} ctx_lki_t_4_s;
+
+static inline ctx_lki_t_4 ctx_lki_t_4_zero(void)
+{
+    ctx_lki_t_4 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lki_t_4 ctx_lki_t_4_fill(vs_w e)
+{
+    size_t i;
+    ctx_lki_t_4 v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lki_t_4 ctx_lki_t_4_put(ctx_lki_t_4 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lki_t_4 ctx_lki_t_4_get(const ctx_lki_t_4_s *s)
+{
+    size_t i;
+    ctx_lki_t_4 v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 2);
+    }
+    return v;
+}
+
+static inline void ctx_lki_t_4_drive(ctx_lki_t_4_s *s, ctx_lki_t_4 v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_w_drive(s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline void ctx_lki_t_4_register(vs_kernel *k, ctx_lki_t_4_s *s, ctx_lki_t_4 v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_w_register(k, s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lki_t_4_leaves(ctx_lki_t_4_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4; i++)
+    {
+        { size_t j; for (j = 0; j < 2; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lki_t_4_eq(ctx_lki_t_4 a, ctx_lki_t_4 b)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct statb_t_4
+{
+    uint64_t a[4];
+} statb_t_4;
+typedef struct statb_t_4_s
+{
+    vs_sig a[4];
+} statb_t_4_s;
+
+static inline statb_t_4 statb_t_4_zero(void)
+{
+    statb_t_4 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline statb_t_4 statb_t_4_fill(uint64_t e)
+{
+    size_t i;
+    statb_t_4 v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline statb_t_4 statb_t_4_put(statb_t_4 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline statb_t_4 statb_t_4_get(const statb_t_4_s *s)
+{
+    size_t i;
+    statb_t_4 v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void statb_t_4_drive(statb_t_4_s *s, statb_t_4 v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void statb_t_4_register(vs_kernel *k, statb_t_4_s *s, statb_t_4 v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t statb_t_4_leaves(statb_t_4_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int statb_t_4_eq(statb_t_4 a, statb_t_4 b)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct info_t_4
+{
+    uint64_t a[4];
+} info_t_4;
+typedef struct info_t_4_s
+{
+    vs_sig a[4];
+} info_t_4_s;
+
+static inline info_t_4 info_t_4_zero(void)
+{
+    info_t_4 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline info_t_4 info_t_4_fill(uint64_t e)
+{
+    size_t i;
+    info_t_4 v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline info_t_4 info_t_4_put(info_t_4 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline info_t_4 info_t_4_get(const info_t_4_s *s)
+{
+    size_t i;
+    info_t_4 v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void info_t_4_drive(info_t_4_s *s, info_t_4 v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void info_t_4_register(vs_kernel *k, info_t_4_s *s, info_t_4 v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t info_t_4_leaves(info_t_4_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int info_t_4_eq(info_t_4 a, info_t_4 b)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lko_t_5
+{
+    vs_w a[5];
+} ctx_lko_t_5;
+typedef struct ctx_lko_t_5_s
+{
+    vs_sigw3 a[5];
+} ctx_lko_t_5_s;
+
+static inline ctx_lko_t_5 ctx_lko_t_5_zero(void)
+{
+    ctx_lko_t_5 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lko_t_5 ctx_lko_t_5_fill(vs_w e)
+{
+    size_t i;
+    ctx_lko_t_5 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lko_t_5 ctx_lko_t_5_put(ctx_lko_t_5 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lko_t_5 ctx_lko_t_5_get(const ctx_lko_t_5_s *s)
+{
+    size_t i;
+    ctx_lko_t_5 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 3);
+    }
+    return v;
+}
+
+static inline void ctx_lko_t_5_drive(ctx_lko_t_5_s *s, ctx_lko_t_5 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_w_drive(s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline void ctx_lko_t_5_register(vs_kernel *k, ctx_lko_t_5_s *s, ctx_lko_t_5 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_w_register(k, s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lko_t_5_leaves(ctx_lko_t_5_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 5; i++)
+    {
+        { size_t j; for (j = 0; j < 3; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lko_t_5_eq(ctx_lko_t_5 a, ctx_lko_t_5 b)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lki_t_5
+{
+    vs_w a[5];
+} ctx_lki_t_5;
+typedef struct ctx_lki_t_5_s
+{
+    vs_sigw2 a[5];
+} ctx_lki_t_5_s;
+
+static inline ctx_lki_t_5 ctx_lki_t_5_zero(void)
+{
+    ctx_lki_t_5 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lki_t_5 ctx_lki_t_5_fill(vs_w e)
+{
+    size_t i;
+    ctx_lki_t_5 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lki_t_5 ctx_lki_t_5_put(ctx_lki_t_5 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lki_t_5 ctx_lki_t_5_get(const ctx_lki_t_5_s *s)
+{
+    size_t i;
+    ctx_lki_t_5 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 2);
+    }
+    return v;
+}
+
+static inline void ctx_lki_t_5_drive(ctx_lki_t_5_s *s, ctx_lki_t_5 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_w_drive(s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline void ctx_lki_t_5_register(vs_kernel *k, ctx_lki_t_5_s *s, ctx_lki_t_5 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_w_register(k, s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lki_t_5_leaves(ctx_lki_t_5_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 5; i++)
+    {
+        { size_t j; for (j = 0; j < 2; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lki_t_5_eq(ctx_lki_t_5 a, ctx_lki_t_5 b)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct statb_t_5
+{
+    uint64_t a[5];
+} statb_t_5;
+typedef struct statb_t_5_s
+{
+    vs_sig a[5];
+} statb_t_5_s;
+
+static inline statb_t_5 statb_t_5_zero(void)
+{
+    statb_t_5 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline statb_t_5 statb_t_5_fill(uint64_t e)
+{
+    size_t i;
+    statb_t_5 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline statb_t_5 statb_t_5_put(statb_t_5 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline statb_t_5 statb_t_5_get(const statb_t_5_s *s)
+{
+    size_t i;
+    statb_t_5 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void statb_t_5_drive(statb_t_5_s *s, statb_t_5 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void statb_t_5_register(vs_kernel *k, statb_t_5_s *s, statb_t_5 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t statb_t_5_leaves(statb_t_5_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 5; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int statb_t_5_eq(statb_t_5 a, statb_t_5 b)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct info_t_5
+{
+    uint64_t a[5];
+} info_t_5;
+typedef struct info_t_5_s
+{
+    vs_sig a[5];
+} info_t_5_s;
+
+static inline info_t_5 info_t_5_zero(void)
+{
+    info_t_5 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline info_t_5 info_t_5_fill(uint64_t e)
+{
+    size_t i;
+    info_t_5 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline info_t_5 info_t_5_put(info_t_5 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline info_t_5 info_t_5_get(const info_t_5_s *s)
+{
+    size_t i;
+    info_t_5 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void info_t_5_drive(info_t_5_s *s, info_t_5 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void info_t_5_register(vs_kernel *k, info_t_5_s *s, info_t_5 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t info_t_5_leaves(info_t_5_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 5; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int info_t_5_eq(info_t_5 a, info_t_5 b)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lko_t_6
+{
+    vs_w a[6];
+} ctx_lko_t_6;
+typedef struct ctx_lko_t_6_s
+{
+    vs_sigw3 a[6];
+} ctx_lko_t_6_s;
+
+static inline ctx_lko_t_6 ctx_lko_t_6_zero(void)
+{
+    ctx_lko_t_6 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lko_t_6 ctx_lko_t_6_fill(vs_w e)
+{
+    size_t i;
+    ctx_lko_t_6 v;
+    for (i = 0; i < 6; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lko_t_6 ctx_lko_t_6_put(ctx_lko_t_6 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lko_t_6 ctx_lko_t_6_get(const ctx_lko_t_6_s *s)
+{
+    size_t i;
+    ctx_lko_t_6 v;
+    for (i = 0; i < 6; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 3);
+    }
+    return v;
+}
+
+static inline void ctx_lko_t_6_drive(ctx_lko_t_6_s *s, ctx_lko_t_6 v)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        vs_w_drive(s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline void ctx_lko_t_6_register(vs_kernel *k, ctx_lko_t_6_s *s, ctx_lko_t_6 v)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        vs_w_register(k, s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lko_t_6_leaves(ctx_lko_t_6_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 6; i++)
+    {
+        { size_t j; for (j = 0; j < 3; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lko_t_6_eq(ctx_lko_t_6 a, ctx_lko_t_6 b)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lki_t_6
+{
+    vs_w a[6];
+} ctx_lki_t_6;
+typedef struct ctx_lki_t_6_s
+{
+    vs_sigw2 a[6];
+} ctx_lki_t_6_s;
+
+static inline ctx_lki_t_6 ctx_lki_t_6_zero(void)
+{
+    ctx_lki_t_6 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lki_t_6 ctx_lki_t_6_fill(vs_w e)
+{
+    size_t i;
+    ctx_lki_t_6 v;
+    for (i = 0; i < 6; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lki_t_6 ctx_lki_t_6_put(ctx_lki_t_6 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lki_t_6 ctx_lki_t_6_get(const ctx_lki_t_6_s *s)
+{
+    size_t i;
+    ctx_lki_t_6 v;
+    for (i = 0; i < 6; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 2);
+    }
+    return v;
+}
+
+static inline void ctx_lki_t_6_drive(ctx_lki_t_6_s *s, ctx_lki_t_6 v)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        vs_w_drive(s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline void ctx_lki_t_6_register(vs_kernel *k, ctx_lki_t_6_s *s, ctx_lki_t_6 v)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        vs_w_register(k, s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lki_t_6_leaves(ctx_lki_t_6_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 6; i++)
+    {
+        { size_t j; for (j = 0; j < 2; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lki_t_6_eq(ctx_lki_t_6 a, ctx_lki_t_6 b)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct statb_t_6
+{
+    uint64_t a[6];
+} statb_t_6;
+typedef struct statb_t_6_s
+{
+    vs_sig a[6];
+} statb_t_6_s;
+
+static inline statb_t_6 statb_t_6_zero(void)
+{
+    statb_t_6 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline statb_t_6 statb_t_6_fill(uint64_t e)
+{
+    size_t i;
+    statb_t_6 v;
+    for (i = 0; i < 6; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline statb_t_6 statb_t_6_put(statb_t_6 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline statb_t_6 statb_t_6_get(const statb_t_6_s *s)
+{
+    size_t i;
+    statb_t_6 v;
+    for (i = 0; i < 6; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void statb_t_6_drive(statb_t_6_s *s, statb_t_6 v)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void statb_t_6_register(vs_kernel *k, statb_t_6_s *s, statb_t_6 v)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t statb_t_6_leaves(statb_t_6_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 6; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int statb_t_6_eq(statb_t_6 a, statb_t_6 b)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct info_t_6
+{
+    uint64_t a[6];
+} info_t_6;
+typedef struct info_t_6_s
+{
+    vs_sig a[6];
+} info_t_6_s;
+
+static inline info_t_6 info_t_6_zero(void)
+{
+    info_t_6 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline info_t_6 info_t_6_fill(uint64_t e)
+{
+    size_t i;
+    info_t_6 v;
+    for (i = 0; i < 6; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline info_t_6 info_t_6_put(info_t_6 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline info_t_6 info_t_6_get(const info_t_6_s *s)
+{
+    size_t i;
+    info_t_6 v;
+    for (i = 0; i < 6; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void info_t_6_drive(info_t_6_s *s, info_t_6 v)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void info_t_6_register(vs_kernel *k, info_t_6_s *s, info_t_6 v)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t info_t_6_leaves(info_t_6_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 6; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int info_t_6_eq(info_t_6 a, info_t_6 b)
+{
+    size_t i;
+    for (i = 0; i < 6; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lko_t_7
+{
+    vs_w a[7];
+} ctx_lko_t_7;
+typedef struct ctx_lko_t_7_s
+{
+    vs_sigw3 a[7];
+} ctx_lko_t_7_s;
+
+static inline ctx_lko_t_7 ctx_lko_t_7_zero(void)
+{
+    ctx_lko_t_7 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lko_t_7 ctx_lko_t_7_fill(vs_w e)
+{
+    size_t i;
+    ctx_lko_t_7 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lko_t_7 ctx_lko_t_7_put(ctx_lko_t_7 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lko_t_7 ctx_lko_t_7_get(const ctx_lko_t_7_s *s)
+{
+    size_t i;
+    ctx_lko_t_7 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 3);
+    }
+    return v;
+}
+
+static inline void ctx_lko_t_7_drive(ctx_lko_t_7_s *s, ctx_lko_t_7 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_w_drive(s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline void ctx_lko_t_7_register(vs_kernel *k, ctx_lko_t_7_s *s, ctx_lko_t_7 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_w_register(k, s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lko_t_7_leaves(ctx_lko_t_7_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 7; i++)
+    {
+        { size_t j; for (j = 0; j < 3; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lko_t_7_eq(ctx_lko_t_7 a, ctx_lko_t_7 b)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lki_t_7
+{
+    vs_w a[7];
+} ctx_lki_t_7;
+typedef struct ctx_lki_t_7_s
+{
+    vs_sigw2 a[7];
+} ctx_lki_t_7_s;
+
+static inline ctx_lki_t_7 ctx_lki_t_7_zero(void)
+{
+    ctx_lki_t_7 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lki_t_7 ctx_lki_t_7_fill(vs_w e)
+{
+    size_t i;
+    ctx_lki_t_7 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lki_t_7 ctx_lki_t_7_put(ctx_lki_t_7 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lki_t_7 ctx_lki_t_7_get(const ctx_lki_t_7_s *s)
+{
+    size_t i;
+    ctx_lki_t_7 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 2);
+    }
+    return v;
+}
+
+static inline void ctx_lki_t_7_drive(ctx_lki_t_7_s *s, ctx_lki_t_7 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_w_drive(s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline void ctx_lki_t_7_register(vs_kernel *k, ctx_lki_t_7_s *s, ctx_lki_t_7 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_w_register(k, s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lki_t_7_leaves(ctx_lki_t_7_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 7; i++)
+    {
+        { size_t j; for (j = 0; j < 2; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lki_t_7_eq(ctx_lki_t_7 a, ctx_lki_t_7 b)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct statb_t_7
+{
+    uint64_t a[7];
+} statb_t_7;
+typedef struct statb_t_7_s
+{
+    vs_sig a[7];
+} statb_t_7_s;
+
+static inline statb_t_7 statb_t_7_zero(void)
+{
+    statb_t_7 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline statb_t_7 statb_t_7_fill(uint64_t e)
+{
+    size_t i;
+    statb_t_7 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline statb_t_7 statb_t_7_put(statb_t_7 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline statb_t_7 statb_t_7_get(const statb_t_7_s *s)
+{
+    size_t i;
+    statb_t_7 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void statb_t_7_drive(statb_t_7_s *s, statb_t_7 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void statb_t_7_register(vs_kernel *k, statb_t_7_s *s, statb_t_7 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t statb_t_7_leaves(statb_t_7_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 7; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int statb_t_7_eq(statb_t_7 a, statb_t_7 b)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct info_t_7
+{
+    uint64_t a[7];
+} info_t_7;
+typedef struct info_t_7_s
+{
+    vs_sig a[7];
+} info_t_7_s;
+
+static inline info_t_7 info_t_7_zero(void)
+{
+    info_t_7 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline info_t_7 info_t_7_fill(uint64_t e)
+{
+    size_t i;
+    info_t_7 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline info_t_7 info_t_7_put(info_t_7 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline info_t_7 info_t_7_get(const info_t_7_s *s)
+{
+    size_t i;
+    info_t_7 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void info_t_7_drive(info_t_7_s *s, info_t_7 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void info_t_7_register(vs_kernel *k, info_t_7_s *s, info_t_7 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t info_t_7_leaves(info_t_7_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 7; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int info_t_7_eq(info_t_7 a, info_t_7 b)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lko_t_8
+{
+    vs_w a[8];
+} ctx_lko_t_8;
+typedef struct ctx_lko_t_8_s
+{
+    vs_sigw3 a[8];
+} ctx_lko_t_8_s;
+
+static inline ctx_lko_t_8 ctx_lko_t_8_zero(void)
+{
+    ctx_lko_t_8 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lko_t_8 ctx_lko_t_8_fill(vs_w e)
+{
+    size_t i;
+    ctx_lko_t_8 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lko_t_8 ctx_lko_t_8_put(ctx_lko_t_8 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lko_t_8 ctx_lko_t_8_get(const ctx_lko_t_8_s *s)
+{
+    size_t i;
+    ctx_lko_t_8 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 3);
+    }
+    return v;
+}
+
+static inline void ctx_lko_t_8_drive(ctx_lko_t_8_s *s, ctx_lko_t_8 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_w_drive(s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline void ctx_lko_t_8_register(vs_kernel *k, ctx_lko_t_8_s *s, ctx_lko_t_8 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_w_register(k, s->a[i].w, 3, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lko_t_8_leaves(ctx_lko_t_8_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 8; i++)
+    {
+        { size_t j; for (j = 0; j < 3; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lko_t_8_eq(ctx_lko_t_8 a, ctx_lko_t_8 b)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ctx_lki_t_8
+{
+    vs_w a[8];
+} ctx_lki_t_8;
+typedef struct ctx_lki_t_8_s
+{
+    vs_sigw2 a[8];
+} ctx_lki_t_8_s;
+
+static inline ctx_lki_t_8 ctx_lki_t_8_zero(void)
+{
+    ctx_lki_t_8 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ctx_lki_t_8 ctx_lki_t_8_fill(vs_w e)
+{
+    size_t i;
+    ctx_lki_t_8 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ctx_lki_t_8 ctx_lki_t_8_put(ctx_lki_t_8 v, size_t pos, vs_w e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ctx_lki_t_8 ctx_lki_t_8_get(const ctx_lki_t_8_s *s)
+{
+    size_t i;
+    ctx_lki_t_8 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = vs_w_get(s->a[i].w, 2);
+    }
+    return v;
+}
+
+static inline void ctx_lki_t_8_drive(ctx_lki_t_8_s *s, ctx_lki_t_8 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_w_drive(s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline void ctx_lki_t_8_register(vs_kernel *k, ctx_lki_t_8_s *s, ctx_lki_t_8 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_w_register(k, s->a[i].w, 2, v.a[i]);
+    }
+}
+
+static inline size_t ctx_lki_t_8_leaves(ctx_lki_t_8_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 8; i++)
+    {
+        { size_t j; for (j = 0; j < 2; j++) { out[n++] = &s->a[i].w[j]; } }
+    }
+    return n;
+}
+
+static inline int ctx_lki_t_8_eq(ctx_lki_t_8 a, ctx_lki_t_8 b)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        if (!vs_w_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct statb_t_8
+{
+    uint64_t a[8];
+} statb_t_8;
+typedef struct statb_t_8_s
+{
+    vs_sig a[8];
+} statb_t_8_s;
+
+static inline statb_t_8 statb_t_8_zero(void)
+{
+    statb_t_8 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline statb_t_8 statb_t_8_fill(uint64_t e)
+{
+    size_t i;
+    statb_t_8 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline statb_t_8 statb_t_8_put(statb_t_8 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline statb_t_8 statb_t_8_get(const statb_t_8_s *s)
+{
+    size_t i;
+    statb_t_8 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void statb_t_8_drive(statb_t_8_s *s, statb_t_8 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void statb_t_8_register(vs_kernel *k, statb_t_8_s *s, statb_t_8 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t statb_t_8_leaves(statb_t_8_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 8; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int statb_t_8_eq(statb_t_8 a, statb_t_8 b)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct info_t_8
+{
+    uint64_t a[8];
+} info_t_8;
+typedef struct info_t_8_s
+{
+    vs_sig a[8];
+} info_t_8_s;
+
+static inline info_t_8 info_t_8_zero(void)
+{
+    info_t_8 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline info_t_8 info_t_8_fill(uint64_t e)
+{
+    size_t i;
+    info_t_8 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline info_t_8 info_t_8_put(info_t_8 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline info_t_8 info_t_8_get(const info_t_8_s *s)
+{
+    size_t i;
+    info_t_8 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void info_t_8_drive(info_t_8_s *s, info_t_8 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void info_t_8_register(vs_kernel *k, info_t_8_s *s, info_t_8 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t info_t_8_leaves(info_t_8_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 8; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int info_t_8_eq(info_t_8 a, info_t_8 b)
 {
     size_t i;
     for (i = 0; i < 8; i++)
@@ -9598,26 +14410,26 @@ static inline int fp_unit_in_vector_type_2_eq(fp_unit_in_vector_type_2 a, fp_uni
     return 1;
 }
 
-typedef struct std_logic_matrix_17
+typedef struct std_logic_matrix_21
 {
     uint64_t a[2];
-} std_logic_matrix_17;
-typedef struct std_logic_matrix_17_s
+} std_logic_matrix_21;
+typedef struct std_logic_matrix_21_s
 {
     vs_sig a[2];
-} std_logic_matrix_17_s;
+} std_logic_matrix_21_s;
 
-static inline std_logic_matrix_17 std_logic_matrix_17_zero(void)
+static inline std_logic_matrix_21 std_logic_matrix_21_zero(void)
 {
-    std_logic_matrix_17 v;
+    std_logic_matrix_21 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_17 std_logic_matrix_17_fill(uint64_t e)
+static inline std_logic_matrix_21 std_logic_matrix_21_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_17 v;
+    std_logic_matrix_21 v;
     for (i = 0; i < 2; i++)
     {
         v.a[i] = e;
@@ -9625,16 +14437,16 @@ static inline std_logic_matrix_17 std_logic_matrix_17_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_17 std_logic_matrix_17_put(std_logic_matrix_17 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_21 std_logic_matrix_21_put(std_logic_matrix_21 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_17 std_logic_matrix_17_get(const std_logic_matrix_17_s *s)
+static inline std_logic_matrix_21 std_logic_matrix_21_get(const std_logic_matrix_21_s *s)
 {
     size_t i;
-    std_logic_matrix_17 v;
+    std_logic_matrix_21 v;
     for (i = 0; i < 2; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -9642,7 +14454,7 @@ static inline std_logic_matrix_17 std_logic_matrix_17_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_17_drive(std_logic_matrix_17_s *s, std_logic_matrix_17 v)
+static inline void std_logic_matrix_21_drive(std_logic_matrix_21_s *s, std_logic_matrix_21 v)
 {
     size_t i;
     for (i = 0; i < 2; i++)
@@ -9651,7 +14463,7 @@ static inline void std_logic_matrix_17_drive(std_logic_matrix_17_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_17_register(vs_kernel *k, std_logic_matrix_17_s *s, std_logic_matrix_17 v)
+static inline void std_logic_matrix_21_register(vs_kernel *k, std_logic_matrix_21_s *s, std_logic_matrix_21 v)
 {
     size_t i;
     for (i = 0; i < 2; i++)
@@ -9660,7 +14472,7 @@ static inline void std_logic_matrix_17_register(vs_kernel *k, std_logic_matrix_1
     }
 }
 
-static inline size_t std_logic_matrix_17_leaves(std_logic_matrix_17_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_21_leaves(std_logic_matrix_21_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -9671,7 +14483,7 @@ static inline size_t std_logic_matrix_17_leaves(std_logic_matrix_17_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_17_eq(std_logic_matrix_17 a, std_logic_matrix_17 b)
+static inline int std_logic_matrix_21_eq(std_logic_matrix_21 a, std_logic_matrix_21 b)
 {
     size_t i;
     for (i = 0; i < 2; i++)
@@ -9681,83 +14493,83 @@ static inline int std_logic_matrix_17_eq(std_logic_matrix_17 a, std_logic_matrix
     return 1;
 }
 
-typedef struct std_logic_matrix_18
+typedef struct slac_ab_t
 {
-    uint64_t a[2];
-} std_logic_matrix_18;
-typedef struct std_logic_matrix_18_s
+    int64_t a[12];
+} slac_ab_t;
+typedef struct slac_ab_t_s
 {
-    vs_sig a[2];
-} std_logic_matrix_18_s;
+    vs_sig a[12];
+} slac_ab_t_s;
 
-static inline std_logic_matrix_18 std_logic_matrix_18_zero(void)
+static inline slac_ab_t slac_ab_t_zero(void)
 {
-    std_logic_matrix_18 v;
+    slac_ab_t v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_18 std_logic_matrix_18_fill(uint64_t e)
+static inline slac_ab_t slac_ab_t_fill(int64_t e)
 {
     size_t i;
-    std_logic_matrix_18 v;
-    for (i = 0; i < 2; i++)
+    slac_ab_t v;
+    for (i = 0; i < 12; i++)
     {
         v.a[i] = e;
     }
     return v;
 }
 
-static inline std_logic_matrix_18 std_logic_matrix_18_put(std_logic_matrix_18 v, size_t pos, uint64_t e)
+static inline slac_ab_t slac_ab_t_put(slac_ab_t v, size_t pos, int64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_18 std_logic_matrix_18_get(const std_logic_matrix_18_s *s)
+static inline slac_ab_t slac_ab_t_get(const slac_ab_t_s *s)
 {
     size_t i;
-    std_logic_matrix_18 v;
-    for (i = 0; i < 2; i++)
+    slac_ab_t v;
+    for (i = 0; i < 12; i++)
     {
-        v.a[i] = s->a[i].cur;
+        v.a[i] = (int64_t) s->a[i].cur;
     }
     return v;
 }
 
-static inline void std_logic_matrix_18_drive(std_logic_matrix_18_s *s, std_logic_matrix_18 v)
+static inline void slac_ab_t_drive(slac_ab_t_s *s, slac_ab_t v)
 {
     size_t i;
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < 12; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
 }
 
-static inline void std_logic_matrix_18_register(vs_kernel *k, std_logic_matrix_18_s *s, std_logic_matrix_18 v)
+static inline void slac_ab_t_register(vs_kernel *k, slac_ab_t_s *s, slac_ab_t v)
 {
     size_t i;
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < 12; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
 }
 
-static inline size_t std_logic_matrix_18_leaves(std_logic_matrix_18_s *s, vs_sig **out)
+static inline size_t slac_ab_t_leaves(slac_ab_t_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < 12; i++)
     {
         out[n++] = &s->a[i];
     }
     return n;
 }
 
-static inline int std_logic_matrix_18_eq(std_logic_matrix_18 a, std_logic_matrix_18 b)
+static inline int slac_ab_t_eq(slac_ab_t a, slac_ab_t b)
 {
     size_t i;
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < 12; i++)
     {
         if (!(a.a[i] == b.a[i])) { return 0; }
     }
@@ -9930,26 +14742,26 @@ static inline int commutation_matrix_eq(commutation_matrix a, commutation_matrix
     return 1;
 }
 
-typedef struct std_logic_matrix_19
+typedef struct std_logic_matrix_22
 {
     uint64_t a[2];
-} std_logic_matrix_19;
-typedef struct std_logic_matrix_19_s
+} std_logic_matrix_22;
+typedef struct std_logic_matrix_22_s
 {
     vs_sig a[2];
-} std_logic_matrix_19_s;
+} std_logic_matrix_22_s;
 
-static inline std_logic_matrix_19 std_logic_matrix_19_zero(void)
+static inline std_logic_matrix_22 std_logic_matrix_22_zero(void)
 {
-    std_logic_matrix_19 v;
+    std_logic_matrix_22 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_19 std_logic_matrix_19_fill(uint64_t e)
+static inline std_logic_matrix_22 std_logic_matrix_22_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_19 v;
+    std_logic_matrix_22 v;
     for (i = 0; i < 2; i++)
     {
         v.a[i] = e;
@@ -9957,16 +14769,16 @@ static inline std_logic_matrix_19 std_logic_matrix_19_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_19 std_logic_matrix_19_put(std_logic_matrix_19 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_22 std_logic_matrix_22_put(std_logic_matrix_22 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_19 std_logic_matrix_19_get(const std_logic_matrix_19_s *s)
+static inline std_logic_matrix_22 std_logic_matrix_22_get(const std_logic_matrix_22_s *s)
 {
     size_t i;
-    std_logic_matrix_19 v;
+    std_logic_matrix_22 v;
     for (i = 0; i < 2; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -9974,7 +14786,7 @@ static inline std_logic_matrix_19 std_logic_matrix_19_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_19_drive(std_logic_matrix_19_s *s, std_logic_matrix_19 v)
+static inline void std_logic_matrix_22_drive(std_logic_matrix_22_s *s, std_logic_matrix_22 v)
 {
     size_t i;
     for (i = 0; i < 2; i++)
@@ -9983,7 +14795,7 @@ static inline void std_logic_matrix_19_drive(std_logic_matrix_19_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_19_register(vs_kernel *k, std_logic_matrix_19_s *s, std_logic_matrix_19 v)
+static inline void std_logic_matrix_22_register(vs_kernel *k, std_logic_matrix_22_s *s, std_logic_matrix_22 v)
 {
     size_t i;
     for (i = 0; i < 2; i++)
@@ -9992,7 +14804,7 @@ static inline void std_logic_matrix_19_register(vs_kernel *k, std_logic_matrix_1
     }
 }
 
-static inline size_t std_logic_matrix_19_leaves(std_logic_matrix_19_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_22_leaves(std_logic_matrix_22_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -10003,7 +14815,7 @@ static inline size_t std_logic_matrix_19_leaves(std_logic_matrix_19_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_19_eq(std_logic_matrix_19 a, std_logic_matrix_19 b)
+static inline int std_logic_matrix_22_eq(std_logic_matrix_22 a, std_logic_matrix_22 b)
 {
     size_t i;
     for (i = 0; i < 2; i++)
@@ -10013,26 +14825,26 @@ static inline int std_logic_matrix_19_eq(std_logic_matrix_19 a, std_logic_matrix
     return 1;
 }
 
-typedef struct std_logic_matrix_20
+typedef struct std_logic_matrix_23
 {
     uint64_t a[27];
-} std_logic_matrix_20;
-typedef struct std_logic_matrix_20_s
+} std_logic_matrix_23;
+typedef struct std_logic_matrix_23_s
 {
     vs_sig a[27];
-} std_logic_matrix_20_s;
+} std_logic_matrix_23_s;
 
-static inline std_logic_matrix_20 std_logic_matrix_20_zero(void)
+static inline std_logic_matrix_23 std_logic_matrix_23_zero(void)
 {
-    std_logic_matrix_20 v;
+    std_logic_matrix_23 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_20 std_logic_matrix_20_fill(uint64_t e)
+static inline std_logic_matrix_23 std_logic_matrix_23_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_20 v;
+    std_logic_matrix_23 v;
     for (i = 0; i < 27; i++)
     {
         v.a[i] = e;
@@ -10040,16 +14852,16 @@ static inline std_logic_matrix_20 std_logic_matrix_20_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_20 std_logic_matrix_20_put(std_logic_matrix_20 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_23 std_logic_matrix_23_put(std_logic_matrix_23 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_20 std_logic_matrix_20_get(const std_logic_matrix_20_s *s)
+static inline std_logic_matrix_23 std_logic_matrix_23_get(const std_logic_matrix_23_s *s)
 {
     size_t i;
-    std_logic_matrix_20 v;
+    std_logic_matrix_23 v;
     for (i = 0; i < 27; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -10057,7 +14869,7 @@ static inline std_logic_matrix_20 std_logic_matrix_20_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_20_drive(std_logic_matrix_20_s *s, std_logic_matrix_20 v)
+static inline void std_logic_matrix_23_drive(std_logic_matrix_23_s *s, std_logic_matrix_23 v)
 {
     size_t i;
     for (i = 0; i < 27; i++)
@@ -10066,7 +14878,7 @@ static inline void std_logic_matrix_20_drive(std_logic_matrix_20_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_20_register(vs_kernel *k, std_logic_matrix_20_s *s, std_logic_matrix_20 v)
+static inline void std_logic_matrix_23_register(vs_kernel *k, std_logic_matrix_23_s *s, std_logic_matrix_23 v)
 {
     size_t i;
     for (i = 0; i < 27; i++)
@@ -10075,7 +14887,7 @@ static inline void std_logic_matrix_20_register(vs_kernel *k, std_logic_matrix_2
     }
 }
 
-static inline size_t std_logic_matrix_20_leaves(std_logic_matrix_20_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_23_leaves(std_logic_matrix_23_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -10086,7 +14898,7 @@ static inline size_t std_logic_matrix_20_leaves(std_logic_matrix_20_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_20_eq(std_logic_matrix_20 a, std_logic_matrix_20 b)
+static inline int std_logic_matrix_23_eq(std_logic_matrix_23 a, std_logic_matrix_23 b)
 {
     size_t i;
     for (i = 0; i < 27; i++)
@@ -10179,26 +14991,26 @@ static inline int fp_unit_in_vector_type_3_eq(fp_unit_in_vector_type_3 a, fp_uni
     return 1;
 }
 
-typedef struct std_logic_matrix_21
+typedef struct std_logic_matrix_24
 {
     uint64_t a[3];
-} std_logic_matrix_21;
-typedef struct std_logic_matrix_21_s
+} std_logic_matrix_24;
+typedef struct std_logic_matrix_24_s
 {
     vs_sig a[3];
-} std_logic_matrix_21_s;
+} std_logic_matrix_24_s;
 
-static inline std_logic_matrix_21 std_logic_matrix_21_zero(void)
+static inline std_logic_matrix_24 std_logic_matrix_24_zero(void)
 {
-    std_logic_matrix_21 v;
+    std_logic_matrix_24 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_21 std_logic_matrix_21_fill(uint64_t e)
+static inline std_logic_matrix_24 std_logic_matrix_24_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_21 v;
+    std_logic_matrix_24 v;
     for (i = 0; i < 3; i++)
     {
         v.a[i] = e;
@@ -10206,16 +15018,16 @@ static inline std_logic_matrix_21 std_logic_matrix_21_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_21 std_logic_matrix_21_put(std_logic_matrix_21 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_24 std_logic_matrix_24_put(std_logic_matrix_24 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_21 std_logic_matrix_21_get(const std_logic_matrix_21_s *s)
+static inline std_logic_matrix_24 std_logic_matrix_24_get(const std_logic_matrix_24_s *s)
 {
     size_t i;
-    std_logic_matrix_21 v;
+    std_logic_matrix_24 v;
     for (i = 0; i < 3; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -10223,7 +15035,7 @@ static inline std_logic_matrix_21 std_logic_matrix_21_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_21_drive(std_logic_matrix_21_s *s, std_logic_matrix_21 v)
+static inline void std_logic_matrix_24_drive(std_logic_matrix_24_s *s, std_logic_matrix_24 v)
 {
     size_t i;
     for (i = 0; i < 3; i++)
@@ -10232,7 +15044,7 @@ static inline void std_logic_matrix_21_drive(std_logic_matrix_21_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_21_register(vs_kernel *k, std_logic_matrix_21_s *s, std_logic_matrix_21 v)
+static inline void std_logic_matrix_24_register(vs_kernel *k, std_logic_matrix_24_s *s, std_logic_matrix_24 v)
 {
     size_t i;
     for (i = 0; i < 3; i++)
@@ -10241,7 +15053,7 @@ static inline void std_logic_matrix_21_register(vs_kernel *k, std_logic_matrix_2
     }
 }
 
-static inline size_t std_logic_matrix_21_leaves(std_logic_matrix_21_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_24_leaves(std_logic_matrix_24_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -10252,7 +15064,7 @@ static inline size_t std_logic_matrix_21_leaves(std_logic_matrix_21_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_21_eq(std_logic_matrix_21 a, std_logic_matrix_21 b)
+static inline int std_logic_matrix_24_eq(std_logic_matrix_24 a, std_logic_matrix_24 b)
 {
     size_t i;
     for (i = 0; i < 3; i++)
@@ -10262,26 +15074,26 @@ static inline int std_logic_matrix_21_eq(std_logic_matrix_21 a, std_logic_matrix
     return 1;
 }
 
-typedef struct std_logic_matrix_22
+typedef struct std_logic_matrix_25
 {
     uint64_t a[3];
-} std_logic_matrix_22;
-typedef struct std_logic_matrix_22_s
+} std_logic_matrix_25;
+typedef struct std_logic_matrix_25_s
 {
     vs_sig a[3];
-} std_logic_matrix_22_s;
+} std_logic_matrix_25_s;
 
-static inline std_logic_matrix_22 std_logic_matrix_22_zero(void)
+static inline std_logic_matrix_25 std_logic_matrix_25_zero(void)
 {
-    std_logic_matrix_22 v;
+    std_logic_matrix_25 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_22 std_logic_matrix_22_fill(uint64_t e)
+static inline std_logic_matrix_25 std_logic_matrix_25_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_22 v;
+    std_logic_matrix_25 v;
     for (i = 0; i < 3; i++)
     {
         v.a[i] = e;
@@ -10289,16 +15101,16 @@ static inline std_logic_matrix_22 std_logic_matrix_22_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_22 std_logic_matrix_22_put(std_logic_matrix_22 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_25 std_logic_matrix_25_put(std_logic_matrix_25 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_22 std_logic_matrix_22_get(const std_logic_matrix_22_s *s)
+static inline std_logic_matrix_25 std_logic_matrix_25_get(const std_logic_matrix_25_s *s)
 {
     size_t i;
-    std_logic_matrix_22 v;
+    std_logic_matrix_25 v;
     for (i = 0; i < 3; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -10306,7 +15118,7 @@ static inline std_logic_matrix_22 std_logic_matrix_22_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_22_drive(std_logic_matrix_22_s *s, std_logic_matrix_22 v)
+static inline void std_logic_matrix_25_drive(std_logic_matrix_25_s *s, std_logic_matrix_25 v)
 {
     size_t i;
     for (i = 0; i < 3; i++)
@@ -10315,7 +15127,7 @@ static inline void std_logic_matrix_22_drive(std_logic_matrix_22_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_22_register(vs_kernel *k, std_logic_matrix_22_s *s, std_logic_matrix_22 v)
+static inline void std_logic_matrix_25_register(vs_kernel *k, std_logic_matrix_25_s *s, std_logic_matrix_25 v)
 {
     size_t i;
     for (i = 0; i < 3; i++)
@@ -10324,7 +15136,7 @@ static inline void std_logic_matrix_22_register(vs_kernel *k, std_logic_matrix_2
     }
 }
 
-static inline size_t std_logic_matrix_22_leaves(std_logic_matrix_22_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_25_leaves(std_logic_matrix_25_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -10335,7 +15147,7 @@ static inline size_t std_logic_matrix_22_leaves(std_logic_matrix_22_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_22_eq(std_logic_matrix_22 a, std_logic_matrix_22 b)
+static inline int std_logic_matrix_25_eq(std_logic_matrix_25 a, std_logic_matrix_25 b)
 {
     size_t i;
     for (i = 0; i < 3; i++)
@@ -10428,89 +15240,6 @@ static inline int commutation_matrix_2_eq(commutation_matrix_2 a, commutation_ma
     return 1;
 }
 
-typedef struct std_logic_matrix_23
-{
-    uint64_t a[3];
-} std_logic_matrix_23;
-typedef struct std_logic_matrix_23_s
-{
-    vs_sig a[3];
-} std_logic_matrix_23_s;
-
-static inline std_logic_matrix_23 std_logic_matrix_23_zero(void)
-{
-    std_logic_matrix_23 v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline std_logic_matrix_23 std_logic_matrix_23_fill(uint64_t e)
-{
-    size_t i;
-    std_logic_matrix_23 v;
-    for (i = 0; i < 3; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline std_logic_matrix_23 std_logic_matrix_23_put(std_logic_matrix_23 v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline std_logic_matrix_23 std_logic_matrix_23_get(const std_logic_matrix_23_s *s)
-{
-    size_t i;
-    std_logic_matrix_23 v;
-    for (i = 0; i < 3; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void std_logic_matrix_23_drive(std_logic_matrix_23_s *s, std_logic_matrix_23 v)
-{
-    size_t i;
-    for (i = 0; i < 3; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void std_logic_matrix_23_register(vs_kernel *k, std_logic_matrix_23_s *s, std_logic_matrix_23 v)
-{
-    size_t i;
-    for (i = 0; i < 3; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t std_logic_matrix_23_leaves(std_logic_matrix_23_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 3; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int std_logic_matrix_23_eq(std_logic_matrix_23 a, std_logic_matrix_23 b)
-{
-    size_t i;
-    for (i = 0; i < 3; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
 typedef struct fp_unit_in_vector_type_4
 {
     fp_unit_in_type a[4];
@@ -10594,96 +15323,13 @@ static inline int fp_unit_in_vector_type_4_eq(fp_unit_in_vector_type_4 a, fp_uni
     return 1;
 }
 
-typedef struct std_logic_matrix_24
-{
-    uint64_t a[4];
-} std_logic_matrix_24;
-typedef struct std_logic_matrix_24_s
-{
-    vs_sig a[4];
-} std_logic_matrix_24_s;
-
-static inline std_logic_matrix_24 std_logic_matrix_24_zero(void)
-{
-    std_logic_matrix_24 v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline std_logic_matrix_24 std_logic_matrix_24_fill(uint64_t e)
-{
-    size_t i;
-    std_logic_matrix_24 v;
-    for (i = 0; i < 4; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline std_logic_matrix_24 std_logic_matrix_24_put(std_logic_matrix_24 v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline std_logic_matrix_24 std_logic_matrix_24_get(const std_logic_matrix_24_s *s)
-{
-    size_t i;
-    std_logic_matrix_24 v;
-    for (i = 0; i < 4; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void std_logic_matrix_24_drive(std_logic_matrix_24_s *s, std_logic_matrix_24 v)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void std_logic_matrix_24_register(vs_kernel *k, std_logic_matrix_24_s *s, std_logic_matrix_24 v)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t std_logic_matrix_24_leaves(std_logic_matrix_24_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 4; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int std_logic_matrix_24_eq(std_logic_matrix_24 a, std_logic_matrix_24 b)
-{
-    size_t i;
-    for (i = 0; i < 4; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
 typedef struct commutation_matrix_3
 {
-    std_logic_matrix_7 a[4];
+    std_logic_matrix_8 a[4];
 } commutation_matrix_3;
 typedef struct commutation_matrix_3_s
 {
-    std_logic_matrix_7_s a[4];
+    std_logic_matrix_8_s a[4];
 } commutation_matrix_3_s;
 
 static inline commutation_matrix_3 commutation_matrix_3_zero(void)
@@ -10693,7 +15339,7 @@ static inline commutation_matrix_3 commutation_matrix_3_zero(void)
     return v;
 }
 
-static inline commutation_matrix_3 commutation_matrix_3_fill(std_logic_matrix_7 e)
+static inline commutation_matrix_3 commutation_matrix_3_fill(std_logic_matrix_8 e)
 {
     size_t i;
     commutation_matrix_3 v;
@@ -10704,7 +15350,7 @@ static inline commutation_matrix_3 commutation_matrix_3_fill(std_logic_matrix_7 
     return v;
 }
 
-static inline commutation_matrix_3 commutation_matrix_3_put(commutation_matrix_3 v, size_t pos, std_logic_matrix_7 e)
+static inline commutation_matrix_3 commutation_matrix_3_put(commutation_matrix_3 v, size_t pos, std_logic_matrix_8 e)
 {
     v.a[pos] = e;
     return v;
@@ -10716,7 +15362,7 @@ static inline commutation_matrix_3 commutation_matrix_3_get(const commutation_ma
     commutation_matrix_3 v;
     for (i = 0; i < 4; i++)
     {
-        v.a[i] = std_logic_matrix_7_get(&s->a[i]);
+        v.a[i] = std_logic_matrix_8_get(&s->a[i]);
     }
     return v;
 }
@@ -10726,7 +15372,7 @@ static inline void commutation_matrix_3_drive(commutation_matrix_3_s *s, commuta
     size_t i;
     for (i = 0; i < 4; i++)
     {
-        std_logic_matrix_7_drive(&s->a[i], v.a[i]);
+        std_logic_matrix_8_drive(&s->a[i], v.a[i]);
     }
 }
 
@@ -10735,7 +15381,7 @@ static inline void commutation_matrix_3_register(vs_kernel *k, commutation_matri
     size_t i;
     for (i = 0; i < 4; i++)
     {
-        std_logic_matrix_7_register(k, &s->a[i], v.a[i]);
+        std_logic_matrix_8_register(k, &s->a[i], v.a[i]);
     }
 }
 
@@ -10745,7 +15391,7 @@ static inline size_t commutation_matrix_3_leaves(commutation_matrix_3_s *s, vs_s
     size_t n = 0;
     for (i = 0; i < 4; i++)
     {
-        n += std_logic_matrix_7_leaves(&s->a[i], out + n);
+        n += std_logic_matrix_8_leaves(&s->a[i], out + n);
     }
     return n;
 }
@@ -10755,31 +15401,31 @@ static inline int commutation_matrix_3_eq(commutation_matrix_3 a, commutation_ma
     size_t i;
     for (i = 0; i < 4; i++)
     {
-        if (!std_logic_matrix_7_eq(a.a[i], b.a[i])) { return 0; }
+        if (!std_logic_matrix_8_eq(a.a[i], b.a[i])) { return 0; }
     }
     return 1;
 }
 
-typedef struct std_logic_matrix_25
+typedef struct std_logic_matrix_26
 {
     uint64_t a[4];
-} std_logic_matrix_25;
-typedef struct std_logic_matrix_25_s
+} std_logic_matrix_26;
+typedef struct std_logic_matrix_26_s
 {
     vs_sig a[4];
-} std_logic_matrix_25_s;
+} std_logic_matrix_26_s;
 
-static inline std_logic_matrix_25 std_logic_matrix_25_zero(void)
+static inline std_logic_matrix_26 std_logic_matrix_26_zero(void)
 {
-    std_logic_matrix_25 v;
+    std_logic_matrix_26 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_25 std_logic_matrix_25_fill(uint64_t e)
+static inline std_logic_matrix_26 std_logic_matrix_26_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_25 v;
+    std_logic_matrix_26 v;
     for (i = 0; i < 4; i++)
     {
         v.a[i] = e;
@@ -10787,16 +15433,16 @@ static inline std_logic_matrix_25 std_logic_matrix_25_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_25 std_logic_matrix_25_put(std_logic_matrix_25 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_26 std_logic_matrix_26_put(std_logic_matrix_26 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_25 std_logic_matrix_25_get(const std_logic_matrix_25_s *s)
+static inline std_logic_matrix_26 std_logic_matrix_26_get(const std_logic_matrix_26_s *s)
 {
     size_t i;
-    std_logic_matrix_25 v;
+    std_logic_matrix_26 v;
     for (i = 0; i < 4; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -10804,7 +15450,7 @@ static inline std_logic_matrix_25 std_logic_matrix_25_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_25_drive(std_logic_matrix_25_s *s, std_logic_matrix_25 v)
+static inline void std_logic_matrix_26_drive(std_logic_matrix_26_s *s, std_logic_matrix_26 v)
 {
     size_t i;
     for (i = 0; i < 4; i++)
@@ -10813,7 +15459,7 @@ static inline void std_logic_matrix_25_drive(std_logic_matrix_25_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_25_register(vs_kernel *k, std_logic_matrix_25_s *s, std_logic_matrix_25 v)
+static inline void std_logic_matrix_26_register(vs_kernel *k, std_logic_matrix_26_s *s, std_logic_matrix_26 v)
 {
     size_t i;
     for (i = 0; i < 4; i++)
@@ -10822,7 +15468,7 @@ static inline void std_logic_matrix_25_register(vs_kernel *k, std_logic_matrix_2
     }
 }
 
-static inline size_t std_logic_matrix_25_leaves(std_logic_matrix_25_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_26_leaves(std_logic_matrix_26_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -10833,7 +15479,7 @@ static inline size_t std_logic_matrix_25_leaves(std_logic_matrix_25_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_25_eq(std_logic_matrix_25 a, std_logic_matrix_25 b)
+static inline int std_logic_matrix_26_eq(std_logic_matrix_26 a, std_logic_matrix_26 b)
 {
     size_t i;
     for (i = 0; i < 4; i++)
@@ -10926,89 +15572,6 @@ static inline int fp_unit_in_vector_type_5_eq(fp_unit_in_vector_type_5 a, fp_uni
     return 1;
 }
 
-typedef struct std_logic_matrix_26
-{
-    uint64_t a[5];
-} std_logic_matrix_26;
-typedef struct std_logic_matrix_26_s
-{
-    vs_sig a[5];
-} std_logic_matrix_26_s;
-
-static inline std_logic_matrix_26 std_logic_matrix_26_zero(void)
-{
-    std_logic_matrix_26 v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline std_logic_matrix_26 std_logic_matrix_26_fill(uint64_t e)
-{
-    size_t i;
-    std_logic_matrix_26 v;
-    for (i = 0; i < 5; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline std_logic_matrix_26 std_logic_matrix_26_put(std_logic_matrix_26 v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline std_logic_matrix_26 std_logic_matrix_26_get(const std_logic_matrix_26_s *s)
-{
-    size_t i;
-    std_logic_matrix_26 v;
-    for (i = 0; i < 5; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void std_logic_matrix_26_drive(std_logic_matrix_26_s *s, std_logic_matrix_26 v)
-{
-    size_t i;
-    for (i = 0; i < 5; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void std_logic_matrix_26_register(vs_kernel *k, std_logic_matrix_26_s *s, std_logic_matrix_26 v)
-{
-    size_t i;
-    for (i = 0; i < 5; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t std_logic_matrix_26_leaves(std_logic_matrix_26_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 5; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int std_logic_matrix_26_eq(std_logic_matrix_26 a, std_logic_matrix_26 b)
-{
-    size_t i;
-    for (i = 0; i < 5; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
 typedef struct std_logic_matrix_27
 {
     uint64_t a[5];
@@ -11092,89 +15655,6 @@ static inline int std_logic_matrix_27_eq(std_logic_matrix_27 a, std_logic_matrix
     return 1;
 }
 
-typedef struct commutation_matrix_4
-{
-    std_logic_matrix_9 a[5];
-} commutation_matrix_4;
-typedef struct commutation_matrix_4_s
-{
-    std_logic_matrix_9_s a[5];
-} commutation_matrix_4_s;
-
-static inline commutation_matrix_4 commutation_matrix_4_zero(void)
-{
-    commutation_matrix_4 v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline commutation_matrix_4 commutation_matrix_4_fill(std_logic_matrix_9 e)
-{
-    size_t i;
-    commutation_matrix_4 v;
-    for (i = 0; i < 5; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline commutation_matrix_4 commutation_matrix_4_put(commutation_matrix_4 v, size_t pos, std_logic_matrix_9 e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline commutation_matrix_4 commutation_matrix_4_get(const commutation_matrix_4_s *s)
-{
-    size_t i;
-    commutation_matrix_4 v;
-    for (i = 0; i < 5; i++)
-    {
-        v.a[i] = std_logic_matrix_9_get(&s->a[i]);
-    }
-    return v;
-}
-
-static inline void commutation_matrix_4_drive(commutation_matrix_4_s *s, commutation_matrix_4 v)
-{
-    size_t i;
-    for (i = 0; i < 5; i++)
-    {
-        std_logic_matrix_9_drive(&s->a[i], v.a[i]);
-    }
-}
-
-static inline void commutation_matrix_4_register(vs_kernel *k, commutation_matrix_4_s *s, commutation_matrix_4 v)
-{
-    size_t i;
-    for (i = 0; i < 5; i++)
-    {
-        std_logic_matrix_9_register(k, &s->a[i], v.a[i]);
-    }
-}
-
-static inline size_t commutation_matrix_4_leaves(commutation_matrix_4_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 5; i++)
-    {
-        n += std_logic_matrix_9_leaves(&s->a[i], out + n);
-    }
-    return n;
-}
-
-static inline int commutation_matrix_4_eq(commutation_matrix_4 a, commutation_matrix_4 b)
-{
-    size_t i;
-    for (i = 0; i < 5; i++)
-    {
-        if (!std_logic_matrix_9_eq(a.a[i], b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
 typedef struct std_logic_matrix_28
 {
     uint64_t a[5];
@@ -11249,6 +15729,172 @@ static inline size_t std_logic_matrix_28_leaves(std_logic_matrix_28_s *s, vs_sig
 }
 
 static inline int std_logic_matrix_28_eq(std_logic_matrix_28 a, std_logic_matrix_28 b)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct commutation_matrix_4
+{
+    std_logic_matrix_10 a[5];
+} commutation_matrix_4;
+typedef struct commutation_matrix_4_s
+{
+    std_logic_matrix_10_s a[5];
+} commutation_matrix_4_s;
+
+static inline commutation_matrix_4 commutation_matrix_4_zero(void)
+{
+    commutation_matrix_4 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline commutation_matrix_4 commutation_matrix_4_fill(std_logic_matrix_10 e)
+{
+    size_t i;
+    commutation_matrix_4 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline commutation_matrix_4 commutation_matrix_4_put(commutation_matrix_4 v, size_t pos, std_logic_matrix_10 e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline commutation_matrix_4 commutation_matrix_4_get(const commutation_matrix_4_s *s)
+{
+    size_t i;
+    commutation_matrix_4 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = std_logic_matrix_10_get(&s->a[i]);
+    }
+    return v;
+}
+
+static inline void commutation_matrix_4_drive(commutation_matrix_4_s *s, commutation_matrix_4 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        std_logic_matrix_10_drive(&s->a[i], v.a[i]);
+    }
+}
+
+static inline void commutation_matrix_4_register(vs_kernel *k, commutation_matrix_4_s *s, commutation_matrix_4 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        std_logic_matrix_10_register(k, &s->a[i], v.a[i]);
+    }
+}
+
+static inline size_t commutation_matrix_4_leaves(commutation_matrix_4_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 5; i++)
+    {
+        n += std_logic_matrix_10_leaves(&s->a[i], out + n);
+    }
+    return n;
+}
+
+static inline int commutation_matrix_4_eq(commutation_matrix_4 a, commutation_matrix_4 b)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        if (!std_logic_matrix_10_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct std_logic_matrix_29
+{
+    uint64_t a[5];
+} std_logic_matrix_29;
+typedef struct std_logic_matrix_29_s
+{
+    vs_sig a[5];
+} std_logic_matrix_29_s;
+
+static inline std_logic_matrix_29 std_logic_matrix_29_zero(void)
+{
+    std_logic_matrix_29 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_29 std_logic_matrix_29_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_29 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_29 std_logic_matrix_29_put(std_logic_matrix_29 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_29 std_logic_matrix_29_get(const std_logic_matrix_29_s *s)
+{
+    size_t i;
+    std_logic_matrix_29 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_29_drive(std_logic_matrix_29_s *s, std_logic_matrix_29 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_29_register(vs_kernel *k, std_logic_matrix_29_s *s, std_logic_matrix_29 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_29_leaves(std_logic_matrix_29_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 5; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_29_eq(std_logic_matrix_29 a, std_logic_matrix_29 b)
 {
     size_t i;
     for (i = 0; i < 5; i++)
@@ -11341,89 +15987,6 @@ static inline int fp_unit_in_vector_type_6_eq(fp_unit_in_vector_type_6 a, fp_uni
     return 1;
 }
 
-typedef struct std_logic_matrix_29
-{
-    uint64_t a[6];
-} std_logic_matrix_29;
-typedef struct std_logic_matrix_29_s
-{
-    vs_sig a[6];
-} std_logic_matrix_29_s;
-
-static inline std_logic_matrix_29 std_logic_matrix_29_zero(void)
-{
-    std_logic_matrix_29 v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline std_logic_matrix_29 std_logic_matrix_29_fill(uint64_t e)
-{
-    size_t i;
-    std_logic_matrix_29 v;
-    for (i = 0; i < 6; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline std_logic_matrix_29 std_logic_matrix_29_put(std_logic_matrix_29 v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline std_logic_matrix_29 std_logic_matrix_29_get(const std_logic_matrix_29_s *s)
-{
-    size_t i;
-    std_logic_matrix_29 v;
-    for (i = 0; i < 6; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void std_logic_matrix_29_drive(std_logic_matrix_29_s *s, std_logic_matrix_29 v)
-{
-    size_t i;
-    for (i = 0; i < 6; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void std_logic_matrix_29_register(vs_kernel *k, std_logic_matrix_29_s *s, std_logic_matrix_29 v)
-{
-    size_t i;
-    for (i = 0; i < 6; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t std_logic_matrix_29_leaves(std_logic_matrix_29_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 6; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int std_logic_matrix_29_eq(std_logic_matrix_29 a, std_logic_matrix_29 b)
-{
-    size_t i;
-    for (i = 0; i < 6; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
 typedef struct std_logic_matrix_30
 {
     uint64_t a[6];
@@ -11509,11 +16072,11 @@ static inline int std_logic_matrix_30_eq(std_logic_matrix_30 a, std_logic_matrix
 
 typedef struct commutation_matrix_5
 {
-    std_logic_matrix_11 a[6];
+    std_logic_matrix_12 a[6];
 } commutation_matrix_5;
 typedef struct commutation_matrix_5_s
 {
-    std_logic_matrix_11_s a[6];
+    std_logic_matrix_12_s a[6];
 } commutation_matrix_5_s;
 
 static inline commutation_matrix_5 commutation_matrix_5_zero(void)
@@ -11523,7 +16086,7 @@ static inline commutation_matrix_5 commutation_matrix_5_zero(void)
     return v;
 }
 
-static inline commutation_matrix_5 commutation_matrix_5_fill(std_logic_matrix_11 e)
+static inline commutation_matrix_5 commutation_matrix_5_fill(std_logic_matrix_12 e)
 {
     size_t i;
     commutation_matrix_5 v;
@@ -11534,7 +16097,7 @@ static inline commutation_matrix_5 commutation_matrix_5_fill(std_logic_matrix_11
     return v;
 }
 
-static inline commutation_matrix_5 commutation_matrix_5_put(commutation_matrix_5 v, size_t pos, std_logic_matrix_11 e)
+static inline commutation_matrix_5 commutation_matrix_5_put(commutation_matrix_5 v, size_t pos, std_logic_matrix_12 e)
 {
     v.a[pos] = e;
     return v;
@@ -11546,7 +16109,7 @@ static inline commutation_matrix_5 commutation_matrix_5_get(const commutation_ma
     commutation_matrix_5 v;
     for (i = 0; i < 6; i++)
     {
-        v.a[i] = std_logic_matrix_11_get(&s->a[i]);
+        v.a[i] = std_logic_matrix_12_get(&s->a[i]);
     }
     return v;
 }
@@ -11556,7 +16119,7 @@ static inline void commutation_matrix_5_drive(commutation_matrix_5_s *s, commuta
     size_t i;
     for (i = 0; i < 6; i++)
     {
-        std_logic_matrix_11_drive(&s->a[i], v.a[i]);
+        std_logic_matrix_12_drive(&s->a[i], v.a[i]);
     }
 }
 
@@ -11565,7 +16128,7 @@ static inline void commutation_matrix_5_register(vs_kernel *k, commutation_matri
     size_t i;
     for (i = 0; i < 6; i++)
     {
-        std_logic_matrix_11_register(k, &s->a[i], v.a[i]);
+        std_logic_matrix_12_register(k, &s->a[i], v.a[i]);
     }
 }
 
@@ -11575,7 +16138,7 @@ static inline size_t commutation_matrix_5_leaves(commutation_matrix_5_s *s, vs_s
     size_t n = 0;
     for (i = 0; i < 6; i++)
     {
-        n += std_logic_matrix_11_leaves(&s->a[i], out + n);
+        n += std_logic_matrix_12_leaves(&s->a[i], out + n);
     }
     return n;
 }
@@ -11585,7 +16148,7 @@ static inline int commutation_matrix_5_eq(commutation_matrix_5 a, commutation_ma
     size_t i;
     for (i = 0; i < 6; i++)
     {
-        if (!std_logic_matrix_11_eq(a.a[i], b.a[i])) { return 0; }
+        if (!std_logic_matrix_12_eq(a.a[i], b.a[i])) { return 0; }
     }
     return 1;
 }
@@ -11924,11 +16487,11 @@ static inline int std_logic_matrix_33_eq(std_logic_matrix_33 a, std_logic_matrix
 
 typedef struct commutation_matrix_6
 {
-    std_logic_matrix_13 a[7];
+    std_logic_matrix_15 a[7];
 } commutation_matrix_6;
 typedef struct commutation_matrix_6_s
 {
-    std_logic_matrix_13_s a[7];
+    std_logic_matrix_15_s a[7];
 } commutation_matrix_6_s;
 
 static inline commutation_matrix_6 commutation_matrix_6_zero(void)
@@ -11938,7 +16501,7 @@ static inline commutation_matrix_6 commutation_matrix_6_zero(void)
     return v;
 }
 
-static inline commutation_matrix_6 commutation_matrix_6_fill(std_logic_matrix_13 e)
+static inline commutation_matrix_6 commutation_matrix_6_fill(std_logic_matrix_15 e)
 {
     size_t i;
     commutation_matrix_6 v;
@@ -11949,7 +16512,7 @@ static inline commutation_matrix_6 commutation_matrix_6_fill(std_logic_matrix_13
     return v;
 }
 
-static inline commutation_matrix_6 commutation_matrix_6_put(commutation_matrix_6 v, size_t pos, std_logic_matrix_13 e)
+static inline commutation_matrix_6 commutation_matrix_6_put(commutation_matrix_6 v, size_t pos, std_logic_matrix_15 e)
 {
     v.a[pos] = e;
     return v;
@@ -11961,7 +16524,7 @@ static inline commutation_matrix_6 commutation_matrix_6_get(const commutation_ma
     commutation_matrix_6 v;
     for (i = 0; i < 7; i++)
     {
-        v.a[i] = std_logic_matrix_13_get(&s->a[i]);
+        v.a[i] = std_logic_matrix_15_get(&s->a[i]);
     }
     return v;
 }
@@ -11971,7 +16534,7 @@ static inline void commutation_matrix_6_drive(commutation_matrix_6_s *s, commuta
     size_t i;
     for (i = 0; i < 7; i++)
     {
-        std_logic_matrix_13_drive(&s->a[i], v.a[i]);
+        std_logic_matrix_15_drive(&s->a[i], v.a[i]);
     }
 }
 
@@ -11980,7 +16543,7 @@ static inline void commutation_matrix_6_register(vs_kernel *k, commutation_matri
     size_t i;
     for (i = 0; i < 7; i++)
     {
-        std_logic_matrix_13_register(k, &s->a[i], v.a[i]);
+        std_logic_matrix_15_register(k, &s->a[i], v.a[i]);
     }
 }
 
@@ -11990,7 +16553,7 @@ static inline size_t commutation_matrix_6_leaves(commutation_matrix_6_s *s, vs_s
     size_t n = 0;
     for (i = 0; i < 7; i++)
     {
-        n += std_logic_matrix_13_leaves(&s->a[i], out + n);
+        n += std_logic_matrix_15_leaves(&s->a[i], out + n);
     }
     return n;
 }
@@ -12000,7 +16563,7 @@ static inline int commutation_matrix_6_eq(commutation_matrix_6 a, commutation_ma
     size_t i;
     for (i = 0; i < 7; i++)
     {
-        if (!std_logic_matrix_13_eq(a.a[i], b.a[i])) { return 0; }
+        if (!std_logic_matrix_15_eq(a.a[i], b.a[i])) { return 0; }
     }
     return 1;
 }
@@ -12339,11 +16902,11 @@ static inline int std_logic_matrix_36_eq(std_logic_matrix_36 a, std_logic_matrix
 
 typedef struct commutation_matrix_7
 {
-    std_logic_matrix_15 a[8];
+    std_logic_matrix_18 a[8];
 } commutation_matrix_7;
 typedef struct commutation_matrix_7_s
 {
-    std_logic_matrix_15_s a[8];
+    std_logic_matrix_18_s a[8];
 } commutation_matrix_7_s;
 
 static inline commutation_matrix_7 commutation_matrix_7_zero(void)
@@ -12353,7 +16916,7 @@ static inline commutation_matrix_7 commutation_matrix_7_zero(void)
     return v;
 }
 
-static inline commutation_matrix_7 commutation_matrix_7_fill(std_logic_matrix_15 e)
+static inline commutation_matrix_7 commutation_matrix_7_fill(std_logic_matrix_18 e)
 {
     size_t i;
     commutation_matrix_7 v;
@@ -12364,7 +16927,7 @@ static inline commutation_matrix_7 commutation_matrix_7_fill(std_logic_matrix_15
     return v;
 }
 
-static inline commutation_matrix_7 commutation_matrix_7_put(commutation_matrix_7 v, size_t pos, std_logic_matrix_15 e)
+static inline commutation_matrix_7 commutation_matrix_7_put(commutation_matrix_7 v, size_t pos, std_logic_matrix_18 e)
 {
     v.a[pos] = e;
     return v;
@@ -12376,7 +16939,7 @@ static inline commutation_matrix_7 commutation_matrix_7_get(const commutation_ma
     commutation_matrix_7 v;
     for (i = 0; i < 8; i++)
     {
-        v.a[i] = std_logic_matrix_15_get(&s->a[i]);
+        v.a[i] = std_logic_matrix_18_get(&s->a[i]);
     }
     return v;
 }
@@ -12386,7 +16949,7 @@ static inline void commutation_matrix_7_drive(commutation_matrix_7_s *s, commuta
     size_t i;
     for (i = 0; i < 8; i++)
     {
-        std_logic_matrix_15_drive(&s->a[i], v.a[i]);
+        std_logic_matrix_18_drive(&s->a[i], v.a[i]);
     }
 }
 
@@ -12395,7 +16958,7 @@ static inline void commutation_matrix_7_register(vs_kernel *k, commutation_matri
     size_t i;
     for (i = 0; i < 8; i++)
     {
-        std_logic_matrix_15_register(k, &s->a[i], v.a[i]);
+        std_logic_matrix_18_register(k, &s->a[i], v.a[i]);
     }
 }
 
@@ -12405,7 +16968,7 @@ static inline size_t commutation_matrix_7_leaves(commutation_matrix_7_s *s, vs_s
     size_t n = 0;
     for (i = 0; i < 8; i++)
     {
-        n += std_logic_matrix_15_leaves(&s->a[i], out + n);
+        n += std_logic_matrix_18_leaves(&s->a[i], out + n);
     }
     return n;
 }
@@ -12415,90 +16978,7 @@ static inline int commutation_matrix_7_eq(commutation_matrix_7 a, commutation_ma
     size_t i;
     for (i = 0; i < 8; i++)
     {
-        if (!std_logic_matrix_15_eq(a.a[i], b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
-typedef struct std_logic_matrix_37
-{
-    uint64_t a[2];
-} std_logic_matrix_37;
-typedef struct std_logic_matrix_37_s
-{
-    vs_sig a[2];
-} std_logic_matrix_37_s;
-
-static inline std_logic_matrix_37 std_logic_matrix_37_zero(void)
-{
-    std_logic_matrix_37 v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline std_logic_matrix_37 std_logic_matrix_37_fill(uint64_t e)
-{
-    size_t i;
-    std_logic_matrix_37 v;
-    for (i = 0; i < 2; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline std_logic_matrix_37 std_logic_matrix_37_put(std_logic_matrix_37 v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline std_logic_matrix_37 std_logic_matrix_37_get(const std_logic_matrix_37_s *s)
-{
-    size_t i;
-    std_logic_matrix_37 v;
-    for (i = 0; i < 2; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void std_logic_matrix_37_drive(std_logic_matrix_37_s *s, std_logic_matrix_37 v)
-{
-    size_t i;
-    for (i = 0; i < 2; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void std_logic_matrix_37_register(vs_kernel *k, std_logic_matrix_37_s *s, std_logic_matrix_37 v)
-{
-    size_t i;
-    for (i = 0; i < 2; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t std_logic_matrix_37_leaves(std_logic_matrix_37_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 2; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int std_logic_matrix_37_eq(std_logic_matrix_37 a, std_logic_matrix_37 b)
-{
-    size_t i;
-    for (i = 0; i < 2; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
+        if (!std_logic_matrix_18_eq(a.a[i], b.a[i])) { return 0; }
     }
     return 1;
 }

@@ -74,6 +74,18 @@ static void acia_63f50_p5(void *inst)
 static void acia_63f50_p6(void *inst)
 {
     acia_63f50 *self = inst;
+    vs_drive(&self->s_ne, (((*self->p_e).cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+}
+
+static void acia_63f50_p7(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive(&self->s_sckn, (((*self->p_sysclk).cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+}
+
+static void acia_63f50_p8(void *inst)
+{
+    acia_63f50 *self = inst;
     if (((*self->p_rst_n).cur == 0))
     {
         vs_drive_bits(&self->s_control_reg, 0, UINT64_C(0x3), UINT64_C(0x3));
@@ -85,10 +97,56 @@ static void acia_63f50_p6(void *inst)
         vs_drive(&self->s_clkm_tog, 0);
         vs_drive(&self->s_clkl_tog, 0);
         vs_drive(&self->s_rxr_ack, 0);
+        vs_drive(&self->s_fctl, UINT64_C(0x0));
+        vs_drive(&self->s_rxtrig, UINT64_C(0x1));
+        vs_drive(&self->s_txtrig, UINT64_C(0x0));
+        vs_drive(&self->s_rtsmark, UINT64_C(0x18));
+        vs_drive(&self->s_rxfl_r, 0);
+        vs_drive(&self->s_txfl_tog, 0);
     }
     else if (vs_falling(&(*self->p_e)))
     {
-        if (((*self->p_cs).cur == 1))
+        vs_drive(&self->s_rxfl_r, 0);
+        if ((((*self->p_cs).cur == 1) & ((*self->p_xsel).cur == 1)))
+        {
+            if (((*self->p_rw_n).cur == 0))
+            {
+                switch ((*self->p_xaddr).cur)
+                {
+                    case UINT64_C(0x0):
+                    {
+                        vs_drive(&self->s_fctl, ((*self->p_d_in).cur & UINT64_C(0x7)));
+                        vs_drive(&self->s_rxfl_r, (((*self->p_d_in).cur >> 3) & 1));
+                        if (((((*self->p_d_in).cur >> 4) & 1) == 1))
+                        {
+                            vs_drive(&self->s_txfl_tog, ((self->s_txfl_tog.cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+                        }
+                        break;
+                    }
+                    case UINT64_C(0x1):
+                    {
+                        vs_drive(&self->s_rxtrig, ((*self->p_d_in).cur & UINT64_C(0x3F)));
+                        break;
+                    }
+                    case UINT64_C(0x2):
+                    {
+                        vs_drive(&self->s_txtrig, ((*self->p_d_in).cur & UINT64_C(0x3F)));
+                        break;
+                    }
+                    case UINT64_C(0x3):
+                    {
+                        vs_drive(&self->s_rtsmark, ((*self->p_d_in).cur & UINT64_C(0x3F)));
+                        break;
+                    }
+                    default:
+                    {
+                        ;
+                        break;
+                    }
+                }
+            }
+        }
+        else if (((*self->p_cs).cur == 1))
         {
             switch ((*self->p_addr).cur)
             {
@@ -108,8 +166,11 @@ static void acia_63f50_p6(void *inst)
                 {
                     if (((*self->p_rw_n).cur == 0))
                     {
-                        vs_drive(&self->s_tx_data_reg, (*self->p_d_in).cur);
-                        vs_drive(&self->s_txw_tog, ((self->s_txw_tog.cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+                        if ((((self->s_fctl.cur >> 0) & 1) == 0))
+                        {
+                            vs_drive(&self->s_tx_data_reg, (*self->p_d_in).cur);
+                            vs_drive(&self->s_txw_tog, ((self->s_txw_tog.cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+                        }
                     }
                     else
                     {
@@ -135,7 +196,7 @@ static void acia_63f50_p6(void *inst)
     }
 }
 
-static void acia_63f50_p7(void *inst)
+static void acia_63f50_p9(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_e)))
@@ -147,7 +208,7 @@ static void acia_63f50_p7(void *inst)
     }
 }
 
-static void acia_63f50_p8(void *inst)
+static void acia_63f50_p10(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -176,80 +237,262 @@ static void acia_63f50_p8(void *inst)
         vs_drive(&self->s_dcd_i, self->s_dcd_s1.cur);
         vs_drive(&self->s_cts_s1, (*self->p_cts_n).cur);
         vs_drive(&self->s_cts_i, self->s_cts_s1.cur);
+        vs_drive(&self->s_fen_s1, ((self->s_fctl.cur >> 0) & 1));
+        vs_drive(&self->s_fen_s, self->s_fen_s1.cur);
+        vs_drive(&self->s_afe_s1, ((self->s_fctl.cur >> 1) & 1));
+        vs_drive(&self->s_afe_s, self->s_afe_s1.cur);
+        vs_drive(&self->s_toen_s1, ((self->s_fctl.cur >> 2) & 1));
+        vs_drive(&self->s_toen_s, self->s_toen_s1.cur);
+        vs_drive(&self->s_rxtrig_s1, self->s_rxtrig.cur);
+        vs_drive(&self->s_rxtrig_s, self->s_rxtrig_s1.cur);
+        vs_drive(&self->s_rtsmark_s1, self->s_rtsmark.cur);
+        vs_drive(&self->s_rtsmark_s, self->s_rtsmark_s1.cur);
+        vs_drive(&self->s_txfl_s1, self->s_txfl_tog.cur);
+        vs_drive(&self->s_txfl_s2, self->s_txfl_s1.cur);
+        vs_drive(&self->s_txfl_s3, self->s_txfl_s2.cur);
     }
-}
-
-static void acia_63f50_p9(void *inst)
-{
-    acia_63f50 *self = inst;
-    vs_drive(&self->s_rx_data_read_s, (self->s_rdev_s2.cur ^ self->s_rdev_s3.cur));
-}
-
-static void acia_63f50_p10(void *inst)
-{
-    acia_63f50 *self = inst;
-    vs_drive(&self->s_status_read_s, (self->s_srd_s2.cur ^ self->s_srd_s3.cur));
 }
 
 static void acia_63f50_p11(void *inst)
 {
     acia_63f50 *self = inst;
-    vs_drive(&self->s_clockrst, ((self->s_clkm_s2.cur ^ self->s_clkm_s3.cur) | (self->s_clkl_s2.cur ^ self->s_clkl_s3.cur)));
+    vs_drive(&self->s_rx_data_read_s, (self->s_rdev_s2.cur ^ self->s_rdev_s3.cur));
 }
 
 static void acia_63f50_p12(void *inst)
 {
     acia_63f50 *self = inst;
-    vs_drive(&self->s_rxrdy, (self->s_rxs_tog.cur ^ self->s_rxr_ack.cur));
+    vs_drive(&self->s_status_read_s, (self->s_srd_s2.cur ^ self->s_srd_s3.cur));
 }
 
 static void acia_63f50_p13(void *inst)
 {
     acia_63f50 *self = inst;
-    vs_drive(&self->s_txrdy, (((self->s_txw_tog.cur ^ self->s_ld_tog.cur) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+    vs_drive(&self->s_clockrst, ((self->s_clkm_s2.cur ^ self->s_clkm_s3.cur) | (self->s_clkl_s2.cur ^ self->s_clkl_s3.cur)));
 }
 
 static void acia_63f50_p14(void *inst)
 {
     acia_63f50 *self = inst;
-    vs_drive(&self->s_rxrdy_s, (self->s_rxs_tog.cur ^ self->s_rack_s2.cur));
+    vs_drive(&self->s_rxrdy, (self->s_rxs_tog.cur ^ self->s_rxr_ack.cur));
 }
 
 static void acia_63f50_p15(void *inst)
 {
     acia_63f50 *self = inst;
-    vs_drive(&self->s_txrdy_s, (((self->s_txw_s2.cur ^ self->s_ld_tog.cur) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+    vs_drive(&self->s_txrdy, (((self->s_txw_tog.cur ^ self->s_ld_tog.cur) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
 }
 
 static void acia_63f50_p16(void *inst)
 {
     acia_63f50 *self = inst;
-    vs_drive(&self->s_rxrdy_e, (self->s_rxs_e2.cur ^ self->s_rxr_ack.cur));
+    vs_drive(&self->s_rxrdy_s, (self->s_rxs_tog.cur ^ self->s_rack_s2.cur));
 }
 
 static void acia_63f50_p17(void *inst)
 {
     acia_63f50 *self = inst;
-    vs_drive(&self->s_txrdy_e, (((self->s_txw_tog.cur ^ self->s_ld_e2.cur) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+    vs_drive(&self->s_txrdy_s, (((self->s_txw_s2.cur ^ self->s_ld_tog.cur) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
 }
 
 static void acia_63f50_p18(void *inst)
 {
     acia_63f50 *self = inst;
-    vs_drive(&self->s_txie, (((((self->s_cr_s.cur >> 6) & 1) ^ UINT64_C(0x1)) & UINT64_C(0x1)) & ((self->s_cr_s.cur >> 5) & 1)));
-    vs_drive(&self->s_rxie, ((self->s_cr_s.cur >> 7) & 1));
-    vs_drive_bits(&self->s_status_reg, 0, UINT64_C(0x1), self->s_rxrdy_e.cur);
-    vs_drive_bits(&self->s_status_reg, 1, UINT64_C(0x1), (self->s_txrdy_e.cur & ((self->s_cts_i.cur ^ UINT64_C(0x1)) & UINT64_C(0x1))));
-    vs_drive_bits(&self->s_status_reg, 2, UINT64_C(0x1), self->s_dcdint.cur);
-    vs_drive_bits(&self->s_status_reg, 3, UINT64_C(0x1), self->s_cts_i.cur);
-    vs_drive_bits(&self->s_status_reg, 4, UINT64_C(0x1), self->s_ferr.cur);
-    vs_drive_bits(&self->s_status_reg, 5, UINT64_C(0x1), self->s_oerr.cur);
-    vs_drive_bits(&self->s_status_reg, 6, UINT64_C(0x1), self->s_perr.cur);
-    vs_drive_bits(&self->s_status_reg, 7, UINT64_C(0x1), (((self->s_rxie.cur & self->s_rxrdy.cur) | (self->s_rxie.cur & self->s_dcdint.cur)) | (self->s_txie.cur & self->s_txrdy.cur)));
-    vs_drive(&self->s_irq, (((self->s_rxie.cur & self->s_rxrdy.cur) | (self->s_rxie.cur & self->s_dcdint.cur)) | (self->s_txie.cur & self->s_txrdy.cur)));
+    vs_drive(&self->s_rxrdy_e, (self->s_rxs_e2.cur ^ self->s_rxr_ack.cur));
 }
 
 static void acia_63f50_p19(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive(&self->s_txrdy_e, (((self->s_txw_tog.cur ^ self->s_ld_e2.cur) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+}
+
+static void acia_63f50_p20(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive(&self->s_txie, (((((self->s_cr_s.cur >> 6) & 1) ^ UINT64_C(0x1)) & UINT64_C(0x1)) & ((self->s_cr_s.cur >> 5) & 1)));
+}
+
+static void acia_63f50_p21(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive(&self->s_rxie, ((self->s_cr_s.cur >> 7) & 1));
+}
+
+static void acia_63f50_p22(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive(&self->s_status_fifo, ((self->s_fctl.cur >> 0) & 1));
+}
+
+static void acia_63f50_p23(void *inst)
+{
+    acia_63f50 *self = inst;
+    if ((self->s_rxtrig.cur != UINT64_C(0x0)))
+    {
+        vs_drive(&self->s_rxtrig_use, self->s_rxtrig.cur);
+    }
+    else
+    {
+        vs_drive(&self->s_rxtrig_use, UINT64_C(0x1));
+    }
+}
+
+static void acia_63f50_p24(void *inst)
+{
+    acia_63f50 *self = inst;
+    if (((self->s_rxf_empty.cur == 0) & (self->s_rxf_level.cur >= self->s_rxtrig_use.cur)))
+    {
+        vs_drive(&self->s_rxhit, 1);
+    }
+    else
+    {
+        vs_drive(&self->s_rxhit, 0);
+    }
+}
+
+static void acia_63f50_p25(void *inst)
+{
+    acia_63f50 *self = inst;
+    if ((self->s_txf_wlevel.cur <= self->s_txtrig.cur))
+    {
+        vs_drive(&self->s_txlow, 1);
+    }
+    else
+    {
+        vs_drive(&self->s_txlow, 0);
+    }
+}
+
+static void acia_63f50_p26(void *inst)
+{
+    acia_63f50 *self = inst;
+    if (((((self->s_cr_s.cur >> 4) & 1) == 1) & (((self->s_cr_s.cur >> 3) & 1) == 0)))
+    {
+        vs_drive(&self->s_pe_used, 0);
+    }
+    else
+    {
+        vs_drive(&self->s_pe_used, 1);
+    }
+}
+
+static void acia_63f50_p27(void *inst)
+{
+    acia_63f50 *self = inst;
+    if ((self->s_status_fifo.cur == 1))
+    {
+        vs_drive_bits(&self->s_status_reg, 0, UINT64_C(0x1), ((self->s_rxf_empty.cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+    }
+    else
+    {
+        vs_drive_bits(&self->s_status_reg, 0, UINT64_C(0x1), self->s_rxrdy_e.cur);
+    }
+}
+
+static void acia_63f50_p28(void *inst)
+{
+    acia_63f50 *self = inst;
+    if ((self->s_status_fifo.cur == 1))
+    {
+        vs_drive_bits(&self->s_status_reg, 1, UINT64_C(0x1), ((((self->s_txf_wlevel.cur >> 5) & 1) ^ UINT64_C(0x1)) & UINT64_C(0x1)));
+    }
+    else
+    {
+        vs_drive_bits(&self->s_status_reg, 1, UINT64_C(0x1), (self->s_txrdy_e.cur & ((self->s_cts_i.cur ^ UINT64_C(0x1)) & UINT64_C(0x1))));
+    }
+}
+
+static void acia_63f50_p29(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive_bits(&self->s_status_reg, 2, UINT64_C(0x1), self->s_dcdint.cur);
+}
+
+static void acia_63f50_p30(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive_bits(&self->s_status_reg, 3, UINT64_C(0x1), self->s_cts_i.cur);
+}
+
+static void acia_63f50_p31(void *inst)
+{
+    acia_63f50 *self = inst;
+    if ((self->s_status_fifo.cur == 1))
+    {
+        vs_drive_bits(&self->s_status_reg, 4, UINT64_C(0x1), (((self->s_rxf_rdata.cur >> 8) & 1) & ((self->s_rxf_empty.cur ^ UINT64_C(0x1)) & UINT64_C(0x1))));
+    }
+    else
+    {
+        vs_drive_bits(&self->s_status_reg, 4, UINT64_C(0x1), self->s_ferr.cur);
+    }
+}
+
+static void acia_63f50_p32(void *inst)
+{
+    acia_63f50 *self = inst;
+    if ((self->s_status_fifo.cur == 1))
+    {
+        vs_drive_bits(&self->s_status_reg, 5, UINT64_C(0x1), self->s_fovr.cur);
+    }
+    else
+    {
+        vs_drive_bits(&self->s_status_reg, 5, UINT64_C(0x1), self->s_oerr.cur);
+    }
+}
+
+static void acia_63f50_p33(void *inst)
+{
+    acia_63f50 *self = inst;
+    if ((self->s_status_fifo.cur == 1))
+    {
+        vs_drive_bits(&self->s_status_reg, 6, UINT64_C(0x1), (((self->s_rxf_rdata.cur >> 9) & 1) & ((self->s_rxf_empty.cur ^ UINT64_C(0x1)) & UINT64_C(0x1))));
+    }
+    else
+    {
+        vs_drive_bits(&self->s_status_reg, 6, UINT64_C(0x1), self->s_perr.cur);
+    }
+}
+
+static void acia_63f50_p34(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive(&self->s_irq_leg, (((self->s_rxie.cur & self->s_rxrdy.cur) | (self->s_rxie.cur & self->s_dcdint.cur)) | (self->s_txie.cur & self->s_txrdy.cur)));
+}
+
+static void acia_63f50_p35(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive(&self->s_irq_fifo, ((self->s_rxie.cur & ((self->s_rxhit.cur | (((self->s_fctl.cur >> 2) & 1) & self->s_rxtimeout.cur)) | self->s_dcdint.cur)) | (self->s_txie.cur & self->s_txlow.cur)));
+}
+
+static void acia_63f50_p36(void *inst)
+{
+    acia_63f50 *self = inst;
+    if ((self->s_status_fifo.cur == 1))
+    {
+        vs_drive(&self->s_irq, self->s_irq_fifo.cur);
+    }
+    else
+    {
+        vs_drive(&self->s_irq, self->s_irq_leg.cur);
+    }
+}
+
+static void acia_63f50_p37(void *inst)
+{
+    acia_63f50 *self = inst;
+    if ((self->s_status_fifo.cur == 1))
+    {
+        vs_drive_bits(&self->s_status_reg, 7, UINT64_C(0x1), self->s_irq_fifo.cur);
+    }
+    else
+    {
+        vs_drive_bits(&self->s_status_reg, 7, UINT64_C(0x1), self->s_irq_leg.cur);
+    }
+}
+
+static void acia_63f50_p38(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -268,7 +511,7 @@ static void acia_63f50_p19(void *inst)
     }
 }
 
-static void acia_63f50_p20(void *inst)
+static void acia_63f50_p39(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -284,7 +527,7 @@ static void acia_63f50_p20(void *inst)
     }
 }
 
-static void acia_63f50_p21(void *inst)
+static void acia_63f50_p40(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -307,7 +550,7 @@ static void acia_63f50_p21(void *inst)
     }
 }
 
-static void acia_63f50_p22(void *inst)
+static void acia_63f50_p41(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -330,7 +573,7 @@ static void acia_63f50_p22(void *inst)
     }
 }
 
-static void acia_63f50_p23(void *inst)
+static void acia_63f50_p42(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -354,35 +597,117 @@ static void acia_63f50_p23(void *inst)
     }
 }
 
-static void acia_63f50_p24(void *inst)
+static void acia_63f50_p43(void *inst)
 {
     acia_63f50 *self = inst;
-    switch ((*self->p_addr).cur)
+    if (((self->s_txf_empty.cur == 1) & ((uint32_t) self->s_tx_current_state.cur == 4)))
     {
-        case UINT64_C(0x0):
+        vs_drive(&self->s_txall, 1);
+    }
+    else
+    {
+        vs_drive(&self->s_txall, 0);
+    }
+}
+
+static void acia_63f50_p44(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive(&self->s_fstat, (((uint64_t)((((uint64_t)((((uint64_t)((((uint64_t)((((uint64_t)((((uint64_t)((((uint64_t)(0) << 1) | self->s_rts_auto.cur)) << 1) | ((self->s_txf_wlevel.cur >> 5) & 1))) << 1) | ((self->s_rxf_level.cur >> 5) & 1))) << 1) | self->s_txall.cur)) << 1) | self->s_txlow.cur)) << 1) | self->s_rxtimeout.cur)) << 1) | self->s_rxhit.cur));
+}
+
+static void acia_63f50_p45(void *inst)
+{
+    acia_63f50 *self = inst;
+    if (((*self->p_xsel).cur == 1))
+    {
+        switch ((*self->p_xaddr).cur)
         {
-            vs_drive(&(*self->p_d_out), self->s_status_reg.cur);
-            break;
+            case UINT64_C(0x0):
+            {
+                vs_drive(&(*self->p_d_out), (((uint64_t)(UINT64_C(0x0)) << 3) | self->s_fctl.cur));
+                break;
+            }
+            case UINT64_C(0x1):
+            {
+                vs_drive(&(*self->p_d_out), (((uint64_t)(UINT64_C(0x0)) << 6) | self->s_rxtrig.cur));
+                break;
+            }
+            case UINT64_C(0x2):
+            {
+                vs_drive(&(*self->p_d_out), (((uint64_t)(UINT64_C(0x0)) << 6) | self->s_txtrig.cur));
+                break;
+            }
+            case UINT64_C(0x3):
+            {
+                vs_drive(&(*self->p_d_out), (((uint64_t)(UINT64_C(0x0)) << 6) | self->s_rtsmark.cur));
+                break;
+            }
+            case UINT64_C(0x4):
+            {
+                vs_drive(&(*self->p_d_out), (((uint64_t)(UINT64_C(0x0)) << 6) | self->s_rxf_level.cur));
+                break;
+            }
+            case UINT64_C(0x5):
+            {
+                vs_drive(&(*self->p_d_out), (((uint64_t)(UINT64_C(0x0)) << 6) | self->s_txf_wlevel.cur));
+                break;
+            }
+            case UINT64_C(0x6):
+            {
+                vs_drive(&(*self->p_d_out), self->s_fstat.cur);
+                break;
+            }
+            default:
+            {
+                vs_drive(&(*self->p_d_out), UINT64_C(0x0));
+                break;
+            }
         }
-        case UINT64_C(0x1):
+    }
+    else
+    {
+        switch ((*self->p_addr).cur)
         {
-            vs_drive(&(*self->p_d_out), self->s_rx_data_reg.cur);
-            break;
-        }
-        case UINT64_C(0x2):
-        {
-            vs_drive(&(*self->p_d_out), ((self->s_clockdiv.cur >> (8)) & UINT64_C(0xFF)));
-            break;
-        }
-        default:
-        {
-            vs_drive(&(*self->p_d_out), (self->s_clockdiv.cur & UINT64_C(0xFF)));
-            break;
+            case UINT64_C(0x0):
+            {
+                vs_drive(&(*self->p_d_out), self->s_status_reg.cur);
+                break;
+            }
+            case UINT64_C(0x1):
+            {
+                if ((((self->s_fctl.cur >> 0) & 1) == 1))
+                {
+                    if ((self->s_rxf_empty.cur == 1))
+                    {
+                        vs_drive(&(*self->p_d_out), UINT64_C(0x0));
+                    }
+                    else
+                    {
+                        vs_drive(&(*self->p_d_out), (self->s_rxf_rdata.cur & UINT64_C(0xFF)));
+                    }
+                }
+                else
+                {
+                    vs_drive(&(*self->p_d_out), self->s_rx_data_reg.cur);
+                }
+                break;
+            }
+            case UINT64_C(0x2):
+            {
+                vs_drive(&(*self->p_d_out), ((self->s_clockdiv.cur >> (8)) & UINT64_C(0xFF)));
+                break;
+            }
+            default:
+            {
+                vs_drive(&(*self->p_d_out), (self->s_clockdiv.cur & UINT64_C(0xFF)));
+                break;
+            }
         }
     }
 }
 
-static void acia_63f50_p25(void *inst)
+static void acia_63f50_p46(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -400,7 +725,7 @@ static void acia_63f50_p25(void *inst)
     }
 }
 
-static void acia_63f50_p26(void *inst)
+static void acia_63f50_p47(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -450,7 +775,7 @@ static void acia_63f50_p26(void *inst)
     }
 }
 
-static void acia_63f50_p27(void *inst)
+static void acia_63f50_p48(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -469,7 +794,7 @@ static void acia_63f50_p27(void *inst)
     }
 }
 
-static void acia_63f50_p28(void *inst)
+static void acia_63f50_p49(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -487,7 +812,7 @@ static void acia_63f50_p28(void *inst)
     }
 }
 
-static void acia_63f50_p29(void *inst)
+static void acia_63f50_p50(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -503,7 +828,7 @@ static void acia_63f50_p29(void *inst)
     }
 }
 
-static void acia_63f50_p30(void *inst)
+static void acia_63f50_p51(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -534,7 +859,7 @@ static void acia_63f50_p30(void *inst)
     }
 }
 
-static void acia_63f50_p31(void *inst)
+static void acia_63f50_p52(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -554,7 +879,7 @@ static void acia_63f50_p31(void *inst)
     }
 }
 
-static void acia_63f50_p32(void *inst)
+static void acia_63f50_p53(void *inst)
 {
     acia_63f50 *self = inst;
     vs_drive(&self->s_rx_data_ctrl, 2);
@@ -656,7 +981,7 @@ static void acia_63f50_p32(void *inst)
     }
 }
 
-static void acia_63f50_p33(void *inst)
+static void acia_63f50_p54(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -675,7 +1000,7 @@ static void acia_63f50_p33(void *inst)
     }
 }
 
-static void acia_63f50_p34(void *inst)
+static void acia_63f50_p55(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -723,7 +1048,7 @@ static void acia_63f50_p34(void *inst)
     }
 }
 
-static void acia_63f50_p35(void *inst)
+static void acia_63f50_p56(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -756,7 +1081,7 @@ static void acia_63f50_p35(void *inst)
     }
 }
 
-static void acia_63f50_p36(void *inst)
+static void acia_63f50_p57(void *inst)
 {
     acia_63f50 *self = inst;
     switch (((self->s_cr_s.cur >> (5)) & UINT64_C(0x3)))
@@ -764,25 +1089,25 @@ static void acia_63f50_p36(void *inst)
         case UINT64_C(0x0):
         {
             vs_drive(&(*self->p_txd), self->s_txdat.cur);
-            vs_drive(&(*self->p_rts_n), 0);
+            vs_drive(&self->s_rts_leg, 0);
             break;
         }
         case UINT64_C(0x1):
         {
             vs_drive(&(*self->p_txd), self->s_txdat.cur);
-            vs_drive(&(*self->p_rts_n), 0);
+            vs_drive(&self->s_rts_leg, 0);
             break;
         }
         case UINT64_C(0x2):
         {
             vs_drive(&(*self->p_txd), self->s_txdat.cur);
-            vs_drive(&(*self->p_rts_n), 1);
+            vs_drive(&self->s_rts_leg, 1);
             break;
         }
         case UINT64_C(0x3):
         {
             vs_drive(&(*self->p_txd), 0);
-            vs_drive(&(*self->p_rts_n), 0);
+            vs_drive(&self->s_rts_leg, 0);
             break;
         }
         default:
@@ -793,7 +1118,20 @@ static void acia_63f50_p36(void *inst)
     }
 }
 
-static void acia_63f50_p37(void *inst)
+static void acia_63f50_p58(void *inst)
+{
+    acia_63f50 *self = inst;
+    if (((self->s_fen_s.cur == 1) & (self->s_afe_s.cur == 1)))
+    {
+        vs_drive(&(*self->p_rts_n), self->s_rts_auto.cur);
+    }
+    else
+    {
+        vs_drive(&(*self->p_rts_n), self->s_rts_leg.cur);
+    }
+}
+
+static void acia_63f50_p59(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -811,7 +1149,7 @@ static void acia_63f50_p37(void *inst)
     }
 }
 
-static void acia_63f50_p38(void *inst)
+static void acia_63f50_p60(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -827,7 +1165,7 @@ static void acia_63f50_p38(void *inst)
     }
 }
 
-static void acia_63f50_p39(void *inst)
+static void acia_63f50_p61(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -858,7 +1196,7 @@ static void acia_63f50_p39(void *inst)
     }
 }
 
-static void acia_63f50_p40(void *inst)
+static void acia_63f50_p62(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -878,7 +1216,7 @@ static void acia_63f50_p40(void *inst)
     }
 }
 
-static void acia_63f50_p41(void *inst)
+static void acia_63f50_p63(void *inst)
 {
     acia_63f50 *self = inst;
     vs_drive(&self->s_status_txr_set, 0);
@@ -953,7 +1291,7 @@ static void acia_63f50_p41(void *inst)
             vs_drive(&self->s_txout, 1);
             vs_drive(&self->s_status_txr_set, 1);
             vs_drive(&self->s_tx_shift_ctrl, 3);
-            if ((self->s_txrdy_s.cur == 0))
+            if ((self->s_tx_pend.cur == 1))
             {
                 vs_drive(&self->s_tx_next_state, 0);
             }
@@ -966,7 +1304,7 @@ static void acia_63f50_p41(void *inst)
     }
 }
 
-static void acia_63f50_p42(void *inst)
+static void acia_63f50_p64(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -985,7 +1323,7 @@ static void acia_63f50_p42(void *inst)
     }
 }
 
-static void acia_63f50_p43(void *inst)
+static void acia_63f50_p65(void *inst)
 {
     acia_63f50 *self = inst;
     if (vs_falling(&(*self->p_sysclk)))
@@ -1012,7 +1350,14 @@ static void acia_63f50_p43(void *inst)
                     {
                         vs_drive(&self->s_tx_bit_count, UINT64_C(0x8));
                     }
-                    vs_drive(&self->s_tx_shift_reg, self->s_tx_data_reg.cur);
+                    if ((self->s_fen_s.cur == 1))
+                    {
+                        vs_drive(&self->s_tx_shift_reg, self->s_txf_head.cur);
+                    }
+                    else
+                    {
+                        vs_drive(&self->s_tx_shift_reg, self->s_tx_data_reg.cur);
+                    }
                     vs_drive(&self->s_tx_parity, 0);
                     break;
                 }
@@ -1033,7 +1378,145 @@ static void acia_63f50_p43(void *inst)
     }
 }
 
-void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig *e, vs_sig *sysclk, vs_sig *rst_n, vs_sig *cs, vs_sig *mrdy, vs_sig *addr, vs_sig *rw_n, vs_sig *d_in, vs_sig *d_out, vs_sig *irq_n, vs_sig *rxd, vs_sig *txd, vs_sig *dcd_n, vs_sig *cts_n, vs_sig *rts_n)
+static void acia_63f50_p66(void *inst)
+{
+    acia_63f50 *self = inst;
+    if (((((self->s_rxbdedgefall.cur == 1) & ((uint32_t) self->s_rx_data_ctrl.cur == 1)) & (self->s_fen_s.cur == 1)) & (self->s_rx_rst.cur == 0)))
+    {
+        vs_drive(&self->s_rxf_we, 1);
+    }
+    else
+    {
+        vs_drive(&self->s_rxf_we, 0);
+    }
+}
+
+static void acia_63f50_p67(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive(&self->s_rxf_wdata, (((uint64_t)((((uint64_t)((self->s_perr.cur & self->s_pe_used.cur)) << 1) | ((self->s_rxdat.cur ^ UINT64_C(0x1)) & UINT64_C(0x1)))) << 8) | self->s_rx_shift_reg.cur));
+}
+
+static void acia_63f50_p68(void *inst)
+{
+    acia_63f50 *self = inst;
+    if (((((((*self->p_cs).cur == 1) & ((*self->p_xsel).cur == 0)) & ((*self->p_rw_n).cur == 1)) & ((*self->p_addr).cur == UINT64_C(0x1))) & (((self->s_fctl.cur >> 0) & 1) == 1)))
+    {
+        vs_drive(&self->s_rxf_re, 1);
+    }
+    else
+    {
+        vs_drive(&self->s_rxf_re, 0);
+    }
+}
+
+static void acia_63f50_p69(void *inst)
+{
+    acia_63f50 *self = inst;
+    if (((((((*self->p_cs).cur == 1) & ((*self->p_xsel).cur == 0)) & ((*self->p_rw_n).cur == 0)) & ((*self->p_addr).cur == UINT64_C(0x1))) & (((self->s_fctl.cur >> 0) & 1) == 1)))
+    {
+        vs_drive(&self->s_txf_we, 1);
+    }
+    else
+    {
+        vs_drive(&self->s_txf_we, 0);
+    }
+}
+
+static void acia_63f50_p70(void *inst)
+{
+    acia_63f50 *self = inst;
+    if (((((self->s_txbdedgefall.cur == 1) & ((uint32_t) self->s_tx_shift_ctrl.cur == 1)) & (self->s_fen_s.cur == 1)) & (self->s_tx_rst.cur == 0)))
+    {
+        vs_drive(&self->s_txf_re, 1);
+    }
+    else
+    {
+        vs_drive(&self->s_txf_re, 0);
+    }
+}
+
+static void acia_63f50_p71(void *inst)
+{
+    acia_63f50 *self = inst;
+    vs_drive(&self->s_txf_flush, (self->s_txfl_s2.cur ^ self->s_txfl_s3.cur));
+}
+
+static void acia_63f50_p72(void *inst)
+{
+    acia_63f50 *self = inst;
+    if ((self->s_txf_rlevel.cur == (uint64_t)(INT64_C(0))))
+    {
+        vs_drive(&self->s_txf_empty, 1);
+    }
+    else
+    {
+        vs_drive(&self->s_txf_empty, 0);
+    }
+}
+
+static void acia_63f50_p73(void *inst)
+{
+    acia_63f50 *self = inst;
+    if (((((self->s_fen_s.cur == 1) & (self->s_txf_empty.cur == 0)) & ((self->s_afe_s.cur == 0) | (self->s_cts_i.cur == 0))) | ((self->s_fen_s.cur == 0) & (self->s_txrdy_s.cur == 0))))
+    {
+        vs_drive(&self->s_tx_pend, 1);
+    }
+    else
+    {
+        vs_drive(&self->s_tx_pend, 0);
+    }
+}
+
+static void acia_63f50_p74(void *inst)
+{
+    acia_63f50 *self = inst;
+    if (vs_falling(&(*self->p_sysclk)))
+    {
+        if (((self->s_rx_rst.cur == 1) | (self->s_fen_s.cur == 0)))
+        {
+            vs_drive(&self->s_fovr, 0);
+        }
+        else if ((self->s_rxf_drop.cur == 1))
+        {
+            vs_drive(&self->s_fovr, 1);
+        }
+        else if ((self->s_rx_data_read_s.cur == 1))
+        {
+            vs_drive(&self->s_fovr, 0);
+        }
+        if ((((((self->s_rx_rst.cur == 1) | (self->s_fen_s.cur == 0)) | (self->s_rxf_empty.cur == 1)) | (self->s_rx_data_read_s.cur == 1)) | (self->s_rxf_we.cur == 1)))
+        {
+            vs_drive(&self->s_tocnt, (uint64_t)(INT64_C(0)));
+            vs_drive(&self->s_rxtimeout, 0);
+        }
+        else if ((self->s_rxbdedgefall.cur == 1))
+        {
+            if (((int64_t) self->s_tocnt.cur == INT64_C(47)))
+            {
+                vs_drive(&self->s_rxtimeout, 1);
+            }
+            else
+            {
+                vs_drive(&self->s_tocnt, (uint64_t)(((int64_t) self->s_tocnt.cur + INT64_C(1))));
+            }
+        }
+        if ((((self->s_fen_s.cur == 0) | (self->s_afe_s.cur == 0)) | (self->s_rx_rst.cur == 1)))
+        {
+            vs_drive(&self->s_rts_auto, 0);
+        }
+        else if (((self->s_rtsmark_s.cur != UINT64_C(0x0)) & (self->s_rxf_level.cur >= self->s_rtsmark_s.cur)))
+        {
+            vs_drive(&self->s_rts_auto, 1);
+        }
+        else if (((self->s_rxf_empty.cur == 1) | (((self->s_rxf_level.cur + (uint64_t)(INT64_C(8))) & UINT64_C(0x3F)) <= self->s_rtsmark_s.cur)))
+        {
+            vs_drive(&self->s_rts_auto, 0);
+        }
+    }
+}
+
+void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig *e, vs_sig *sysclk, vs_sig *rst_n, vs_sig *cs, vs_sig *mrdy, vs_sig *addr, vs_sig *rw_n, vs_sig *d_in, vs_sig *d_out, vs_sig *irq_n, vs_sig *rxd, vs_sig *txd, vs_sig *dcd_n, vs_sig *cts_n, vs_sig *rts_n, vs_sig *xsel, vs_sig *xaddr)
 {
     (void) path;
     self->p_e = e;
@@ -1051,6 +1534,8 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
     self->p_dcd_n = dcd_n;
     self->p_cts_n = cts_n;
     self->p_rts_n = rts_n;
+    self->p_xsel = xsel;
+    self->p_xaddr = xaddr;
     vs_register_signal(k, &self->s_ac_rst, (uint64_t) (0));
     vs_name(k, &self->s_ac_rst, path, "ac_rst", 1);
     vs_register_signal(k, &self->s_rx_rst, (uint64_t) (0));
@@ -1267,6 +1752,112 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
     vs_name(k, &self->s_clockrst, path, "clockrst", 1);
     vs_register_signal(k, &self->s_irq, (uint64_t) (0));
     vs_name(k, &self->s_irq, path, "irq", 1);
+    vs_register_signal(k, &self->s_fctl, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_fctl, path, "fctl", 3);
+    vs_register_signal(k, &self->s_rxtrig, (uint64_t) (UINT64_C(0x1)));
+    vs_name(k, &self->s_rxtrig, path, "rxtrig", 6);
+    vs_register_signal(k, &self->s_txtrig, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_txtrig, path, "txtrig", 6);
+    vs_register_signal(k, &self->s_rtsmark, (uint64_t) (UINT64_C(0x18)));
+    vs_name(k, &self->s_rtsmark, path, "rtsmark", 6);
+    vs_register_signal(k, &self->s_rxfl_r, (uint64_t) (0));
+    vs_name(k, &self->s_rxfl_r, path, "rxfl_r", 1);
+    vs_register_signal(k, &self->s_txfl_tog, (uint64_t) (0));
+    vs_name(k, &self->s_txfl_tog, path, "txfl_tog", 1);
+    vs_register_signal(k, &self->s_txfl_s1, (uint64_t) (0));
+    vs_name(k, &self->s_txfl_s1, path, "txfl_s1", 1);
+    vs_register_signal(k, &self->s_txfl_s2, (uint64_t) (0));
+    vs_name(k, &self->s_txfl_s2, path, "txfl_s2", 1);
+    vs_register_signal(k, &self->s_txfl_s3, (uint64_t) (0));
+    vs_name(k, &self->s_txfl_s3, path, "txfl_s3", 1);
+    vs_register_signal(k, &self->s_fen_s1, (uint64_t) (0));
+    vs_name(k, &self->s_fen_s1, path, "fen_s1", 1);
+    vs_register_signal(k, &self->s_fen_s, (uint64_t) (0));
+    vs_name(k, &self->s_fen_s, path, "fen_s", 1);
+    vs_register_signal(k, &self->s_afe_s1, (uint64_t) (0));
+    vs_name(k, &self->s_afe_s1, path, "afe_s1", 1);
+    vs_register_signal(k, &self->s_afe_s, (uint64_t) (0));
+    vs_name(k, &self->s_afe_s, path, "afe_s", 1);
+    vs_register_signal(k, &self->s_toen_s1, (uint64_t) (0));
+    vs_name(k, &self->s_toen_s1, path, "toen_s1", 1);
+    vs_register_signal(k, &self->s_toen_s, (uint64_t) (0));
+    vs_name(k, &self->s_toen_s, path, "toen_s", 1);
+    vs_register_signal(k, &self->s_rxtrig_s1, (uint64_t) (UINT64_C(0x1)));
+    vs_name(k, &self->s_rxtrig_s1, path, "rxtrig_s1", 6);
+    vs_register_signal(k, &self->s_rxtrig_s, (uint64_t) (UINT64_C(0x1)));
+    vs_name(k, &self->s_rxtrig_s, path, "rxtrig_s", 6);
+    vs_register_signal(k, &self->s_rtsmark_s1, (uint64_t) (UINT64_C(0x18)));
+    vs_name(k, &self->s_rtsmark_s1, path, "rtsmark_s1", 6);
+    vs_register_signal(k, &self->s_rtsmark_s, (uint64_t) (UINT64_C(0x18)));
+    vs_name(k, &self->s_rtsmark_s, path, "rtsmark_s", 6);
+    vs_register_signal(k, &self->s_ne, (uint64_t) (0));
+    vs_name(k, &self->s_ne, path, "ne", 1);
+    vs_register_signal(k, &self->s_sckn, (uint64_t) (0));
+    vs_name(k, &self->s_sckn, path, "sckn", 1);
+    vs_register_signal(k, &self->s_rxf_we, (uint64_t) (0));
+    vs_name(k, &self->s_rxf_we, path, "rxf_we", 1);
+    vs_register_signal(k, &self->s_rxf_drop, (uint64_t) (0));
+    vs_name(k, &self->s_rxf_drop, path, "rxf_drop", 1);
+    vs_register_signal(k, &self->s_rxf_re, (uint64_t) (0));
+    vs_name(k, &self->s_rxf_re, path, "rxf_re", 1);
+    vs_register_signal(k, &self->s_rxf_empty, (uint64_t) (0));
+    vs_name(k, &self->s_rxf_empty, path, "rxf_empty", 1);
+    vs_register_signal(k, &self->s_rxf_wdata, (uint64_t) (0));
+    vs_name(k, &self->s_rxf_wdata, path, "rxf_wdata", 10);
+    vs_register_signal(k, &self->s_rxf_rdata, (uint64_t) (0));
+    vs_name(k, &self->s_rxf_rdata, path, "rxf_rdata", 10);
+    vs_register_signal(k, &self->s_rxf_level, (uint64_t) (0));
+    vs_name(k, &self->s_rxf_level, path, "rxf_level", 6);
+    vs_register_signal(k, &self->s_txf_we, (uint64_t) (0));
+    vs_name(k, &self->s_txf_we, path, "txf_we", 1);
+    vs_register_signal(k, &self->s_txf_re, (uint64_t) (0));
+    vs_name(k, &self->s_txf_re, path, "txf_re", 1);
+    vs_register_signal(k, &self->s_txf_empty, (uint64_t) (0));
+    vs_name(k, &self->s_txf_empty, path, "txf_empty", 1);
+    vs_register_signal(k, &self->s_txf_flush, (uint64_t) (0));
+    vs_name(k, &self->s_txf_flush, path, "txf_flush", 1);
+    vs_register_signal(k, &self->s_txf_head, (uint64_t) (0));
+    vs_name(k, &self->s_txf_head, path, "txf_head", 8);
+    vs_register_signal(k, &self->s_txf_wlevel, (uint64_t) (0));
+    vs_name(k, &self->s_txf_wlevel, path, "txf_wlevel", 6);
+    vs_register_signal(k, &self->s_txf_rlevel, (uint64_t) (0));
+    vs_name(k, &self->s_txf_rlevel, path, "txf_rlevel", 6);
+    vs_register_signal(k, &self->s_tx_pend, (uint64_t) (0));
+    vs_name(k, &self->s_tx_pend, path, "tx_pend", 1);
+    vs_register_signal(k, &self->s_fovr, (uint64_t) (0));
+    vs_name(k, &self->s_fovr, path, "fovr", 1);
+    vs_register_signal(k, &self->s_tocnt, (uint64_t) (INT64_C(0)));
+    vs_name(k, &self->s_tocnt, path, "tocnt", 64);
+    vs_register_signal(k, &self->s_rxtimeout, (uint64_t) (0));
+    vs_name(k, &self->s_rxtimeout, path, "rxtimeout", 1);
+    vs_register_signal(k, &self->s_rts_auto, (uint64_t) (0));
+    vs_name(k, &self->s_rts_auto, path, "rts_auto", 1);
+    vs_register_signal(k, &self->s_rts_leg, (uint64_t) (0));
+    vs_name(k, &self->s_rts_leg, path, "rts_leg", 1);
+    vs_register_signal(k, &self->s_rxtrig_use, (uint64_t) (0));
+    vs_name(k, &self->s_rxtrig_use, path, "rxtrig_use", 6);
+    vs_register_signal(k, &self->s_rxhit, (uint64_t) (0));
+    vs_name(k, &self->s_rxhit, path, "rxhit", 1);
+    vs_register_signal(k, &self->s_txlow, (uint64_t) (0));
+    vs_name(k, &self->s_txlow, path, "txlow", 1);
+    vs_register_signal(k, &self->s_txall, (uint64_t) (0));
+    vs_name(k, &self->s_txall, path, "txall", 1);
+    vs_register_signal(k, &self->s_fstat, (uint64_t) (0));
+    vs_name(k, &self->s_fstat, path, "fstat", 8);
+    vs_register_signal(k, &self->s_status_fifo, (uint64_t) (0));
+    vs_name(k, &self->s_status_fifo, path, "status_fifo", 1);
+    vs_register_signal(k, &self->s_pe_used, (uint64_t) (0));
+    vs_name(k, &self->s_pe_used, path, "pe_used", 1);
+    vs_register_signal(k, &self->s_irq_fifo, (uint64_t) (0));
+    vs_name(k, &self->s_irq_fifo, path, "irq_fifo", 1);
+    vs_register_signal(k, &self->s_irq_leg, (uint64_t) (0));
+    vs_name(k, &self->s_irq_leg, path, "irq_leg", 1);
+    fifo_63f50_rx_create(k, &self->c_rxf_0, vs_join(k, path, "rxf"), self->p_rst_n, &self->s_sckn, &self->s_rxf_we, &self->s_rxf_wdata, &self->s_rxf_drop, &self->s_ne, &self->s_sckn, &self->s_rxf_re, &self->s_rxfl_r, &self->s_rxf_rdata, &self->s_rxf_empty, &self->s_rxf_level);
+    vs_register_signal(k, &self->x2_open_rsclk, (uint64_t) (0));
+    vs_name(k, &self->x2_open_rsclk, path, "open_rsclk", 1);
+    vs_register_signal(k, &self->x3_open_rempty, (uint64_t) (0));
+    vs_name(k, &self->x3_open_rempty, path, "open_rempty", 1);
+    fifo_63f35_create(k, &self->c_txf_1, vs_join(k, path, "txf"), INT64_C(5), 1, 0, 0, self->p_rst_n, &self->s_ne, &self->s_sckn, &self->s_txf_we, self->p_d_in, &self->s_txf_wlevel, &self->s_sckn, &self->x2_open_rsclk, &self->s_txf_re, &self->s_txf_flush, &self->s_txf_head, &self->x3_open_rempty, &self->s_txf_rlevel);
 
     {
         vs_sig *sens[1];
@@ -1312,6 +1903,20 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
     }
 
     {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &(*self->p_e);
+        vs_register_process(k, acia_63f50_p6, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &(*self->p_sysclk);
+        vs_register_process(k, acia_63f50_p7, self, sens, n);
+    }
+
+    {
         vs_sig *sens[2];
         uint8_t edges[2];
         memset(edges, 0, sizeof(edges));
@@ -1319,7 +1924,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         edges[n] = 2;
         sens[n++] = &(*self->p_e);
         sens[n++] = &(*self->p_rst_n);
-        vs_register_process_edges(k, acia_63f50_p6, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p8, self, sens, NULL, edges, n);
     }
 
     {
@@ -1329,7 +1934,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         size_t n = 0;
         edges[n] = 2;
         sens[n++] = &(*self->p_e);
-        vs_register_process_edges(k, acia_63f50_p7, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p9, self, sens, NULL, edges, n);
     }
 
     {
@@ -1339,7 +1944,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         size_t n = 0;
         edges[n] = 2;
         sens[n++] = &(*self->p_sysclk);
-        vs_register_process_edges(k, acia_63f50_p8, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p10, self, sens, NULL, edges, n);
     }
 
     {
@@ -1347,7 +1952,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         size_t n = 0;
         sens[n++] = &self->s_rdev_s2;
         sens[n++] = &self->s_rdev_s3;
-        vs_register_process(k, acia_63f50_p9, self, sens, n);
+        vs_register_process(k, acia_63f50_p11, self, sens, n);
     }
 
     {
@@ -1355,7 +1960,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         size_t n = 0;
         sens[n++] = &self->s_srd_s2;
         sens[n++] = &self->s_srd_s3;
-        vs_register_process(k, acia_63f50_p10, self, sens, n);
+        vs_register_process(k, acia_63f50_p12, self, sens, n);
     }
 
     {
@@ -1365,22 +1970,6 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &self->s_clkm_s3;
         sens[n++] = &self->s_clkl_s2;
         sens[n++] = &self->s_clkl_s3;
-        vs_register_process(k, acia_63f50_p11, self, sens, n);
-    }
-
-    {
-        vs_sig *sens[2];
-        size_t n = 0;
-        sens[n++] = &self->s_rxs_tog;
-        sens[n++] = &self->s_rxr_ack;
-        vs_register_process(k, acia_63f50_p12, self, sens, n);
-    }
-
-    {
-        vs_sig *sens[2];
-        size_t n = 0;
-        sens[n++] = &self->s_txw_tog;
-        sens[n++] = &self->s_ld_tog;
         vs_register_process(k, acia_63f50_p13, self, sens, n);
     }
 
@@ -1388,14 +1977,14 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         vs_sig *sens[2];
         size_t n = 0;
         sens[n++] = &self->s_rxs_tog;
-        sens[n++] = &self->s_rack_s2;
+        sens[n++] = &self->s_rxr_ack;
         vs_register_process(k, acia_63f50_p14, self, sens, n);
     }
 
     {
         vs_sig *sens[2];
         size_t n = 0;
-        sens[n++] = &self->s_txw_s2;
+        sens[n++] = &self->s_txw_tog;
         sens[n++] = &self->s_ld_tog;
         vs_register_process(k, acia_63f50_p15, self, sens, n);
     }
@@ -1403,9 +1992,25 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
     {
         vs_sig *sens[2];
         size_t n = 0;
+        sens[n++] = &self->s_rxs_tog;
+        sens[n++] = &self->s_rack_s2;
+        vs_register_process(k, acia_63f50_p16, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[2];
+        size_t n = 0;
+        sens[n++] = &self->s_txw_s2;
+        sens[n++] = &self->s_ld_tog;
+        vs_register_process(k, acia_63f50_p17, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[2];
+        size_t n = 0;
         sens[n++] = &self->s_rxs_e2;
         sens[n++] = &self->s_rxr_ack;
-        vs_register_process(k, acia_63f50_p16, self, sens, n);
+        vs_register_process(k, acia_63f50_p18, self, sens, n);
     }
 
     {
@@ -1413,96 +2018,287 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         size_t n = 0;
         sens[n++] = &self->s_txw_tog;
         sens[n++] = &self->s_ld_e2;
-        vs_register_process(k, acia_63f50_p17, self, sens, n);
+        vs_register_process(k, acia_63f50_p19, self, sens, n);
     }
 
     {
-        vs_sig *sens[13];
+        vs_sig *sens[2];
+        uint64_t masks[2];
+        { size_t j; for (j = 0; j < 2; j++) { masks[j] = UINT64_MAX; } }
         size_t n = 0;
-        sens[n++] = &self->s_rxrdy;
-        sens[n++] = &self->s_txrdy;
-        sens[n++] = &self->s_rxrdy_e;
-        sens[n++] = &self->s_txrdy_e;
-        sens[n++] = &self->s_dcdint;
-        sens[n++] = &self->s_cts_i;
-        sens[n++] = &self->s_ferr;
-        sens[n++] = &self->s_oerr;
-        sens[n++] = &self->s_perr;
-        sens[n++] = &self->s_rxie;
-        sens[n++] = &self->s_txie;
-        sens[n++] = &self->s_status_reg;
+        masks[n] = UINT64_C(0x40);
         sens[n++] = &self->s_cr_s;
-        vs_register_process(k, acia_63f50_p18, self, sens, n);
+        masks[n] = UINT64_C(0x20);
+        sens[n++] = &self->s_cr_s;
+        vs_register_process_masked(k, acia_63f50_p20, self, sens, masks, n);
     }
 
     {
         vs_sig *sens[1];
-        uint8_t edges[1];
-        memset(edges, 0, sizeof(edges));
+        uint64_t masks[1];
+        { size_t j; for (j = 0; j < 1; j++) { masks[j] = UINT64_MAX; } }
         size_t n = 0;
-        edges[n] = 2;
-        sens[n++] = &(*self->p_sysclk);
-        vs_register_process_edges(k, acia_63f50_p19, self, sens, NULL, edges, n);
+        masks[n] = UINT64_C(0x80);
+        sens[n++] = &self->s_cr_s;
+        vs_register_process_masked(k, acia_63f50_p21, self, sens, masks, n);
     }
 
     {
         vs_sig *sens[1];
-        uint8_t edges[1];
-        memset(edges, 0, sizeof(edges));
+        uint64_t masks[1];
+        { size_t j; for (j = 0; j < 1; j++) { masks[j] = UINT64_MAX; } }
         size_t n = 0;
-        edges[n] = 2;
-        sens[n++] = &(*self->p_sysclk);
-        vs_register_process_edges(k, acia_63f50_p20, self, sens, NULL, edges, n);
+        masks[n] = UINT64_C(0x1);
+        sens[n++] = &self->s_fctl;
+        vs_register_process_masked(k, acia_63f50_p22, self, sens, masks, n);
     }
 
     {
         vs_sig *sens[1];
-        uint8_t edges[1];
-        memset(edges, 0, sizeof(edges));
         size_t n = 0;
-        edges[n] = 2;
-        sens[n++] = &(*self->p_sysclk);
-        vs_register_process_edges(k, acia_63f50_p21, self, sens, NULL, edges, n);
-    }
-
-    {
-        vs_sig *sens[1];
-        uint8_t edges[1];
-        memset(edges, 0, sizeof(edges));
-        size_t n = 0;
-        edges[n] = 2;
-        sens[n++] = &(*self->p_sysclk);
-        vs_register_process_edges(k, acia_63f50_p22, self, sens, NULL, edges, n);
-    }
-
-    {
-        vs_sig *sens[1];
-        uint8_t edges[1];
-        memset(edges, 0, sizeof(edges));
-        size_t n = 0;
-        edges[n] = 2;
-        sens[n++] = &(*self->p_sysclk);
-        vs_register_process_edges(k, acia_63f50_p23, self, sens, NULL, edges, n);
+        sens[n++] = &self->s_rxtrig;
+        vs_register_process(k, acia_63f50_p23, self, sens, n);
     }
 
     {
         vs_sig *sens[3];
         size_t n = 0;
-        sens[n++] = &(*self->p_addr);
-        sens[n++] = &self->s_rx_data_reg;
-        sens[n++] = &self->s_status_reg;
+        sens[n++] = &self->s_rxf_empty;
+        sens[n++] = &self->s_rxf_level;
+        sens[n++] = &self->s_rxtrig_use;
         vs_register_process(k, acia_63f50_p24, self, sens, n);
     }
 
     {
         vs_sig *sens[2];
-        uint8_t edges[2];
+        size_t n = 0;
+        sens[n++] = &self->s_txf_wlevel;
+        sens[n++] = &self->s_txtrig;
+        vs_register_process(k, acia_63f50_p25, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[2];
+        uint64_t masks[2];
+        { size_t j; for (j = 0; j < 2; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        masks[n] = UINT64_C(0x10);
+        sens[n++] = &self->s_cr_s;
+        masks[n] = UINT64_C(0x8);
+        sens[n++] = &self->s_cr_s;
+        vs_register_process_masked(k, acia_63f50_p26, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[3];
+        size_t n = 0;
+        sens[n++] = &self->s_rxf_empty;
+        sens[n++] = &self->s_status_fifo;
+        sens[n++] = &self->s_rxrdy_e;
+        vs_register_process(k, acia_63f50_p27, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[4];
+        uint64_t masks[4];
+        { size_t j; for (j = 0; j < 4; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        masks[n] = UINT64_C(0x20);
+        sens[n++] = &self->s_txf_wlevel;
+        sens[n++] = &self->s_status_fifo;
+        sens[n++] = &self->s_txrdy_e;
+        sens[n++] = &self->s_cts_i;
+        vs_register_process_masked(k, acia_63f50_p28, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &self->s_dcdint;
+        vs_register_process(k, acia_63f50_p29, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &self->s_cts_i;
+        vs_register_process(k, acia_63f50_p30, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[4];
+        uint64_t masks[4];
+        { size_t j; for (j = 0; j < 4; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        masks[n] = UINT64_C(0x100);
+        sens[n++] = &self->s_rxf_rdata;
+        sens[n++] = &self->s_rxf_empty;
+        sens[n++] = &self->s_status_fifo;
+        sens[n++] = &self->s_ferr;
+        vs_register_process_masked(k, acia_63f50_p31, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[3];
+        size_t n = 0;
+        sens[n++] = &self->s_fovr;
+        sens[n++] = &self->s_status_fifo;
+        sens[n++] = &self->s_oerr;
+        vs_register_process(k, acia_63f50_p32, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[4];
+        uint64_t masks[4];
+        { size_t j; for (j = 0; j < 4; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        masks[n] = UINT64_C(0x200);
+        sens[n++] = &self->s_rxf_rdata;
+        sens[n++] = &self->s_rxf_empty;
+        sens[n++] = &self->s_status_fifo;
+        sens[n++] = &self->s_perr;
+        vs_register_process_masked(k, acia_63f50_p33, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[5];
+        size_t n = 0;
+        sens[n++] = &self->s_rxie;
+        sens[n++] = &self->s_rxrdy;
+        sens[n++] = &self->s_dcdint;
+        sens[n++] = &self->s_txie;
+        sens[n++] = &self->s_txrdy;
+        vs_register_process(k, acia_63f50_p34, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[7];
+        uint64_t masks[7];
+        { size_t j; for (j = 0; j < 7; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        sens[n++] = &self->s_rxie;
+        sens[n++] = &self->s_rxhit;
+        masks[n] = UINT64_C(0x4);
+        sens[n++] = &self->s_fctl;
+        sens[n++] = &self->s_rxtimeout;
+        sens[n++] = &self->s_dcdint;
+        sens[n++] = &self->s_txie;
+        sens[n++] = &self->s_txlow;
+        vs_register_process_masked(k, acia_63f50_p35, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[3];
+        size_t n = 0;
+        sens[n++] = &self->s_irq_fifo;
+        sens[n++] = &self->s_status_fifo;
+        sens[n++] = &self->s_irq_leg;
+        vs_register_process(k, acia_63f50_p36, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[3];
+        size_t n = 0;
+        sens[n++] = &self->s_irq_fifo;
+        sens[n++] = &self->s_status_fifo;
+        sens[n++] = &self->s_irq_leg;
+        vs_register_process(k, acia_63f50_p37, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        uint8_t edges[1];
         memset(edges, 0, sizeof(edges));
         size_t n = 0;
         edges[n] = 2;
         sens[n++] = &(*self->p_sysclk);
-        sens[n++] = &self->s_ac_rst;
-        vs_register_process_edges(k, acia_63f50_p25, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p38, self, sens, NULL, edges, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        uint8_t edges[1];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 2;
+        sens[n++] = &(*self->p_sysclk);
+        vs_register_process_edges(k, acia_63f50_p39, self, sens, NULL, edges, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        uint8_t edges[1];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 2;
+        sens[n++] = &(*self->p_sysclk);
+        vs_register_process_edges(k, acia_63f50_p40, self, sens, NULL, edges, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        uint8_t edges[1];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 2;
+        sens[n++] = &(*self->p_sysclk);
+        vs_register_process_edges(k, acia_63f50_p41, self, sens, NULL, edges, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        uint8_t edges[1];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 2;
+        sens[n++] = &(*self->p_sysclk);
+        vs_register_process_edges(k, acia_63f50_p42, self, sens, NULL, edges, n);
+    }
+
+    {
+        vs_sig *sens[2];
+        size_t n = 0;
+        sens[n++] = &self->s_txf_empty;
+        sens[n++] = &self->s_tx_current_state;
+        vs_register_process(k, acia_63f50_p43, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[7];
+        uint64_t masks[7];
+        { size_t j; for (j = 0; j < 7; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        sens[n++] = &self->s_rts_auto;
+        masks[n] = UINT64_C(0x20);
+        sens[n++] = &self->s_txf_wlevel;
+        masks[n] = UINT64_C(0x20);
+        sens[n++] = &self->s_rxf_level;
+        sens[n++] = &self->s_txall;
+        sens[n++] = &self->s_txlow;
+        sens[n++] = &self->s_rxtimeout;
+        sens[n++] = &self->s_rxhit;
+        vs_register_process_masked(k, acia_63f50_p44, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[15];
+        size_t n = 0;
+        sens[n++] = &(*self->p_addr);
+        sens[n++] = &(*self->p_xsel);
+        sens[n++] = &(*self->p_xaddr);
+        sens[n++] = &self->s_rx_data_reg;
+        sens[n++] = &self->s_status_reg;
+        sens[n++] = &self->s_fctl;
+        sens[n++] = &self->s_rxtrig;
+        sens[n++] = &self->s_txtrig;
+        sens[n++] = &self->s_rtsmark;
+        sens[n++] = &self->s_rxf_level;
+        sens[n++] = &self->s_txf_wlevel;
+        sens[n++] = &self->s_fstat;
+        sens[n++] = &self->s_rxf_rdata;
+        sens[n++] = &self->s_rxf_empty;
+        sens[n++] = &self->s_clockdiv;
+        vs_register_process(k, acia_63f50_p45, self, sens, n);
     }
 
     {
@@ -1513,7 +2309,18 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         edges[n] = 2;
         sens[n++] = &(*self->p_sysclk);
         sens[n++] = &self->s_ac_rst;
-        vs_register_process_edges(k, acia_63f50_p26, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p46, self, sens, NULL, edges, n);
+    }
+
+    {
+        vs_sig *sens[2];
+        uint8_t edges[2];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 2;
+        sens[n++] = &(*self->p_sysclk);
+        sens[n++] = &self->s_ac_rst;
+        vs_register_process_edges(k, acia_63f50_p47, self, sens, NULL, edges, n);
     }
 
     {
@@ -1524,7 +2331,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         edges[n] = 2;
         sens[n++] = &(*self->p_sysclk);
         sens[n++] = &self->s_rx_rst;
-        vs_register_process_edges(k, acia_63f50_p27, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p48, self, sens, NULL, edges, n);
     }
 
     {
@@ -1537,7 +2344,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &self->s_rx_rst;
         sens[n++] = &self->s_rxd_i;
         sens[n++] = &self->s_rxddel;
-        vs_register_process_edges(k, acia_63f50_p28, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p49, self, sens, NULL, edges, n);
     }
 
     {
@@ -1550,7 +2357,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &self->s_rx_rst;
         sens[n++] = &self->s_rxdedge;
         sens[n++] = &self->s_rxcedge;
-        vs_register_process_edges(k, acia_63f50_p29, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p50, self, sens, NULL, edges, n);
     }
 
     {
@@ -1563,7 +2370,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &self->s_cr_s;
         sens[n++] = &self->s_rxc;
         sens[n++] = &self->s_rxclkcnt;
-        vs_register_process_edges(k, acia_63f50_p30, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p51, self, sens, NULL, edges, n);
     }
 
     {
@@ -1576,7 +2383,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &self->s_rx_rst;
         sens[n++] = &self->s_rxbdclk;
         sens[n++] = &self->s_rxbddel;
-        vs_register_process_edges(k, acia_63f50_p31, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p52, self, sens, NULL, edges, n);
     }
 
     {
@@ -1589,7 +2396,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &self->s_rxdat;
         sens[n++] = &self->s_rx_parity;
         sens[n++] = &self->s_rxrdy_s;
-        vs_register_process(k, acia_63f50_p32, self, sens, n);
+        vs_register_process(k, acia_63f50_p53, self, sens, n);
     }
 
     {
@@ -1599,7 +2406,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         size_t n = 0;
         edges[n] = 2;
         sens[n++] = &(*self->p_sysclk);
-        vs_register_process_edges(k, acia_63f50_p33, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p54, self, sens, NULL, edges, n);
     }
 
     {
@@ -1614,7 +2421,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &self->s_rx_shift_reg;
         sens[n++] = &self->s_rxd_i;
         sens[n++] = &self->s_rx_parity;
-        vs_register_process_edges(k, acia_63f50_p34, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p55, self, sens, NULL, edges, n);
     }
 
     {
@@ -1626,7 +2433,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &(*self->p_sysclk);
         sens[n++] = &self->s_rx_rst;
         sens[n++] = &self->s_rx_shift_reg;
-        vs_register_process_edges(k, acia_63f50_p35, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p56, self, sens, NULL, edges, n);
     }
 
     {
@@ -1636,7 +2443,17 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &self->s_txdat;
         sens[n++] = &self->s_txc;
         sens[n++] = &self->s_txclkcnt;
-        vs_register_process(k, acia_63f50_p36, self, sens, n);
+        vs_register_process(k, acia_63f50_p57, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[4];
+        size_t n = 0;
+        sens[n++] = &self->s_rts_auto;
+        sens[n++] = &self->s_fen_s;
+        sens[n++] = &self->s_afe_s;
+        sens[n++] = &self->s_rts_leg;
+        vs_register_process(k, acia_63f50_p58, self, sens, n);
     }
 
     {
@@ -1647,7 +2464,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         edges[n] = 2;
         sens[n++] = &(*self->p_sysclk);
         sens[n++] = &self->s_tx_rst;
-        vs_register_process_edges(k, acia_63f50_p37, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p59, self, sens, NULL, edges, n);
     }
 
     {
@@ -1658,7 +2475,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         edges[n] = 2;
         sens[n++] = &(*self->p_sysclk);
         sens[n++] = &self->s_tx_rst;
-        vs_register_process_edges(k, acia_63f50_p38, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p60, self, sens, NULL, edges, n);
     }
 
     {
@@ -1672,7 +2489,7 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &self->s_txdat;
         sens[n++] = &self->s_txc;
         sens[n++] = &self->s_txclkcnt;
-        vs_register_process_edges(k, acia_63f50_p39, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p61, self, sens, NULL, edges, n);
     }
 
     {
@@ -1683,19 +2500,19 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         edges[n] = 2;
         sens[n++] = &(*self->p_sysclk);
         sens[n++] = &self->s_tx_rst;
-        vs_register_process_edges(k, acia_63f50_p40, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p62, self, sens, NULL, edges, n);
     }
 
     {
         vs_sig *sens[6];
         size_t n = 0;
         sens[n++] = &self->s_tx_current_state;
-        sens[n++] = &self->s_txrdy_s;
+        sens[n++] = &self->s_tx_pend;
         sens[n++] = &self->s_tx_bit_count;
         sens[n++] = &self->s_tx_shift_reg;
         sens[n++] = &self->s_cr_s;
         sens[n++] = &self->s_tx_parity;
-        vs_register_process(k, acia_63f50_p41, self, sens, n);
+        vs_register_process(k, acia_63f50_p63, self, sens, n);
     }
 
     {
@@ -1706,12 +2523,12 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         edges[n] = 2;
         sens[n++] = &(*self->p_sysclk);
         sens[n++] = &self->s_tx_rst;
-        vs_register_process_edges(k, acia_63f50_p42, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, acia_63f50_p64, self, sens, NULL, edges, n);
     }
 
     {
-        vs_sig *sens[6];
-        uint8_t edges[6];
+        vs_sig *sens[8];
+        uint8_t edges[8];
         memset(edges, 0, sizeof(edges));
         size_t n = 0;
         edges[n] = 2;
@@ -1721,7 +2538,103 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
         sens[n++] = &self->s_tx_data_reg;
         sens[n++] = &self->s_tx_shift_reg;
         sens[n++] = &self->s_tx_parity;
-        vs_register_process_edges(k, acia_63f50_p43, self, sens, NULL, edges, n);
+        sens[n++] = &self->s_fen_s;
+        sens[n++] = &self->s_txf_head;
+        vs_register_process_edges(k, acia_63f50_p65, self, sens, NULL, edges, n);
+    }
+
+    {
+        vs_sig *sens[4];
+        size_t n = 0;
+        sens[n++] = &self->s_rxbdedgefall;
+        sens[n++] = &self->s_rx_data_ctrl;
+        sens[n++] = &self->s_fen_s;
+        sens[n++] = &self->s_rx_rst;
+        vs_register_process(k, acia_63f50_p66, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[4];
+        size_t n = 0;
+        sens[n++] = &self->s_perr;
+        sens[n++] = &self->s_pe_used;
+        sens[n++] = &self->s_rxdat;
+        sens[n++] = &self->s_rx_shift_reg;
+        vs_register_process(k, acia_63f50_p67, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[5];
+        uint64_t masks[5];
+        { size_t j; for (j = 0; j < 5; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        sens[n++] = &(*self->p_cs);
+        sens[n++] = &(*self->p_xsel);
+        sens[n++] = &(*self->p_rw_n);
+        sens[n++] = &(*self->p_addr);
+        masks[n] = UINT64_C(0x1);
+        sens[n++] = &self->s_fctl;
+        vs_register_process_masked(k, acia_63f50_p68, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[5];
+        uint64_t masks[5];
+        { size_t j; for (j = 0; j < 5; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        sens[n++] = &(*self->p_cs);
+        sens[n++] = &(*self->p_xsel);
+        sens[n++] = &(*self->p_rw_n);
+        sens[n++] = &(*self->p_addr);
+        masks[n] = UINT64_C(0x1);
+        sens[n++] = &self->s_fctl;
+        vs_register_process_masked(k, acia_63f50_p69, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[4];
+        size_t n = 0;
+        sens[n++] = &self->s_txbdedgefall;
+        sens[n++] = &self->s_tx_shift_ctrl;
+        sens[n++] = &self->s_fen_s;
+        sens[n++] = &self->s_tx_rst;
+        vs_register_process(k, acia_63f50_p70, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[2];
+        size_t n = 0;
+        sens[n++] = &self->s_txfl_s2;
+        sens[n++] = &self->s_txfl_s3;
+        vs_register_process(k, acia_63f50_p71, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &self->s_txf_rlevel;
+        vs_register_process(k, acia_63f50_p72, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[5];
+        size_t n = 0;
+        sens[n++] = &self->s_fen_s;
+        sens[n++] = &self->s_txf_empty;
+        sens[n++] = &self->s_afe_s;
+        sens[n++] = &self->s_cts_i;
+        sens[n++] = &self->s_txrdy_s;
+        vs_register_process(k, acia_63f50_p73, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        uint8_t edges[1];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 2;
+        sens[n++] = &(*self->p_sysclk);
+        vs_register_process_edges(k, acia_63f50_p74, self, sens, NULL, edges, n);
     }
 }
 

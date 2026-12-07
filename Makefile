@@ -67,7 +67,7 @@ need-vhdl:
 	@test -d "$(VHDL_DIR)" || { echo "VHDL_DIR=$(VHDL_DIR) is not a directory"; exit 1; }
 
 # The entities translated to C (see docs/GENERATION.md).
-ENTITIES     ?= clk_63f75 wdg_63f46 acia_63f50 amc_63f42 ptm_63f40 pia_63f21 spi_63f52 twi_63f54 mux_74f150 lzc_4 lzc_8 lzc_16 lzc_32 lzc_64 lzc_128 lzc_256 fp_cmp fp_sgnj fp_ext fp_max fp_rnd fp_cvt fp_fma fp_mac fp_fdiv fp_exe fp_unit cpu_63f09 mmu_63f29 dmc_63f41 bac_63f81 soc09
+ENTITIES     ?= clk_63f75 wdg_63f46 fifo_63f35 fifo_63f50_rx acia_63f50 l2_63f42 l2_be_to_link link_soc_63f22 amc_63f42 i2s_63f35 ps2_ch_63f20 ps2_63f20 eth_63f62 ptm_63f40 pia_63f21 spi_63f52 twi_63f54 mux_74f150 lzc_4 lzc_8 lzc_16 lzc_32 lzc_64 lzc_128 lzc_256 fp_cmp fp_sgnj fp_ext fp_max fp_rnd fp_cvt fp_fma fp_mac fp_fdiv fp_exe fp_unit cpu_63f09 mmu_63f29 ram_61f64x1_q ram_61f512_q dmc_63f41 dma_63f44 ctx_store_63f8x bac_63f81 soc09
 
 gen: tools need-vhdl
 	$(PYTHON) tools/vhdl2c/gen.py $(VHDL_DIR) src/gen $(ENTITIES)

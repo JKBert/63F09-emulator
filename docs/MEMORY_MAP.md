@@ -11,14 +11,15 @@ Physical addresses of 36 bits ; what the decoding does not name is the external 
 | `FFFFEF004` | 2 | PIA2 |
 | `FFFFEF002` | 2 | PIA1 |
 | `FFFFEF000` | 2 | PIA0 |
-| `FFFFEE004` | 4 | ACIA1 |
-| `FFFFEE000` | 4 | ACIA0 |
+| `FFFFEE004` | 12 | ACIA1 |
+| `FFFFEE000` | 12 | ACIA0 |
 | `FFFFED008` | 8 | PTM1 |
 | `FFFFED000` | 8 | PTM0 |
 | `FFFFEC000` | 4 | SPI0 |
 | `FFFFEB000` | 8 | TWI0 |
-| `FFFFEA000` | 2 | BAC0 |
 | `FFFFE9000` | 5 | WDG0 |
+| `FFFFE3000` | 8 | I2S0 |
+| `FFFFE2000` | 8 | PS20 |
 | `FFFFD7000` | 4 KiB | MMU7 |
 | `FFFFD6000` | 4 KiB | MMU6 |
 | `FFFFD5000` | 4 KiB | MMU5 |

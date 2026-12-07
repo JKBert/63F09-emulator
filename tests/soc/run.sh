@@ -8,8 +8,9 @@ work=$2
 here=$(dirname "$0")
 mkdir -p "$work"
 
-# 0xFFFFF000 (ROM): JMP $F100 ; 0xF100 (external memory): LDA #$55 ; STA $0010 ; BRA *
-python3 "$here/mkelf.py" "$work/smoke.elf" "0xFFFFF000=7E F1 00" "0xFFFFFFFE=F0 00" "0xF100=86 55 B7 00 10 20 FE"
+# 0xFFFFF000 (ROM): LDMD #$31 ; JMP $0000F100 ; 0xF100 (external memory): LDA #$55 ; STA $00000010 ; BRA *
+# (without LDMD the core stays in the 6809 state, where a 16-bit address is a segment of 0xFFFF:xxxx : the jump would stay in the ROM)
+python3 "$here/mkelf.py" "$work/smoke.elf" "0xFFFFF000=11 3D 31 7E 00 00 F1 00" "0xFFFFFFFE=F0 00" "0xF100=86 55 B7 00 00 00 10 20 FE"
 for n in 1 2 4 8
 do
     "$emu" --ncpus "$n" --elf "$work/smoke.elf" --ticks 1300000 --trace-bus > "$work/smoke.$n.log"
@@ -36,7 +37,7 @@ rm -f "$work/ee.bin"
     | sed -n '/^eeprom/,$p' | sed -n 3p | grep -q '^3C '
 # Write cycle of 1 ms : the program polls nothing, so the address of the read is refused and nothing comes back
 "$emu" --ncpus 2 --elf "$work/twi.elf" --twi-eeprom 0x50,wr=1000000 --peek-eeprom --peek 0xF00001000:1 --ticks 20000000 > "$work/twiwr.log"
-! grep -q '^F00001000: 3C' "$work/twiwr.log"
+if grep -q '^F00001000: 3C' "$work/twiwr.log"; then exit 1; fi
 sed -n '/^eeprom/,$p' "$work/twiwr.log" | sed -n 3p | grep -q '^3C '
 echo "EEPROM file and write cycle test: ok"
 
@@ -51,10 +52,10 @@ echo "PIA test: ok"
 # the handler (ROM 0xFFFFF200) increments a counter in the external memory, acknowledges by reading status and LSB.
 PAD="12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12"
 python3 "$here/mkelf.py" "$work/ptmirq.elf" \
-    "0xFFFFF000=11 3D 31 10 CE FF FC FF F0 86 00 B7 00 00 10 00 86 01 B7 FF FE D0 01 86 01 B7 FF FE D0 00 86 00 B7 FF FE D0 02 86 04 B7 FF FE D0 03 86 42 B7 FF FE D0 00 1C EF FF 20 FE $PAD" \
+    "0xFFFFF000=11 3D 31 10 CE FF FC FF F0 86 00 B7 00 00 10 00 86 01 B7 FF FE D0 01 86 01 B7 FF FE D0 00 86 00 B7 FF FE D0 02 86 04 B7 FF FE D0 03 86 42 B7 FF FE D0 00 38 12 12 20 FE $PAD" \
     "0xFFFFF200=B6 00 00 10 00 8B 01 B7 00 00 10 00 B6 FF FE D0 01 B6 FF FE D0 03 3B" "0xFFFFFFEA=F2 00" "0xFFFFFFFE=F0 00"
 "$emu" --ncpus 1 --elf "$work/ptmirq.elf" --peek 0xF00001000:1 --ticks 12000000 > "$work/ptmirq.log"
-! grep -q '^F00001000: 00' "$work/ptmirq.log"       # the handler ran at least once
+if grep -q '^F00001000: 00' "$work/ptmirq.log"; then exit 1; fi       # the handler ran at least once
 echo "PTM interrupt test: ok"
 
 # The pins on a Unix socket : a peer pulls PA0-PA3 of PIA 0 low, the program reads them back, the peer sees PA.
@@ -67,24 +68,26 @@ grep -q '^F00001000: A5 5A' "$work/spi.log"
 
 echo "SPI test: ok"
 
-# An illegal opcode (0x87) ends the simulation (the finish of the VHDL) and the emulator says where.
-python3 "$here/mkelf.py" "$work/illegal.elf" "0xFFFFF000=11 3D 31 10 CE FF FC FF F0 12 12 87 12 12" "0xFFFFFFFE=F0 00"
+# An illegal opcode (0xC7 : STB immediate, which does not exist ; 0x87 used to be the example but is RORN since the shift-by-n instructions)
+# ends the simulation (the finish of the VHDL) and the emulator says where.
+python3 "$here/mkelf.py" "$work/illegal.elf" "0xFFFFF000=11 3D 31 10 CE FF FC FF F0 12 12 C7 12 12" "0xFFFFFFFE=F0 00"
 "$emu" --ncpus 2 --elf "$work/illegal.elf" --ticks 0 > "$work/illegal.log" 2>&1
 grep -q 'ended by the VHDL (finish)' "$work/illegal.log"
-grep -q 'core 0 : PC=FFFFF00C .* opcode=87 .*<- trap' "$work/illegal.log"
+grep -q 'core 0 : PC=FFFFF00C .* opcode=C7 .*<- trap' "$work/illegal.log"
 echo "illegal instruction test: ok"
 
 # Several ELF files : a bootloader in the ROM (jumps to 0xF100) and a program in the external memory.
-python3 "$here/mkelf.py" "$work/boot.elf" "0xFFFFF000=7E F1 00" "0xFFFFFFFE=F0 00"
-python3 "$here/mkelf.py" "$work/prog.elf" "0xF100=86 77 B7 00 10 20 FE"
+python3 "$here/mkelf.py" "$work/boot.elf" "0xFFFFF000=11 3D 31 7E 00 00 F1 00" "0xFFFFFFFE=F0 00"
+python3 "$here/mkelf.py" "$work/prog.elf" "0xF100=86 77 B7 00 00 00 10 20 FE"
 "$emu" --ncpus 1 --elf "$work/boot.elf" --elf "$work/prog.elf,offset=0xF00000000" --peek 0xF00000010:1 --ticks 4000000 > "$work/two.log"
 grep -q '^F00000010: 77' "$work/two.log"
 echo "two ELF files test: ok"
 
+# The extended interrupts are masked at reset : ENI opens them.
 # The SPI interrupt (EIRQ13, vector 0xFFDA) while the core loops in its cache, so that E is stopped (docs/NOTES.md) : the master
 # sends one byte to the slave of the emulator, the handler reads the answer (it acknowledges) and counts at 0xF00001000.
 python3 "$here/mkelf.py" "$work/spiirq.elf" \
-    "0xFFFFF000=11 3D 31 10 CE FF FC FF F0 86 00 B7 00 00 10 00 86 01 B7 FF FE C0 01 86 00 B7 FF FE C0 00 86 02 B7 FF FE C0 01 86 20 B7 FF FE C0 01 86 FF B7 FF FE C0 02 86 FE B7 FF FE C0 03 86 5A B7 FF FE C0 00 1C EF 20 FE $PAD" \
+    "0xFFFFF000=11 3D 31 10 CE FF FC FF F0 86 00 B7 00 00 10 00 86 01 B7 FF FE C0 01 86 00 B7 FF FE C0 00 86 02 B7 FF FE C0 01 86 20 B7 FF FE C0 01 86 FF B7 FF FE C0 02 86 FE B7 FF FE C0 03 86 5A B7 FF FE C0 00 38 12 20 FE $PAD" \
     "0xFFFFF200=B6 FF FE C0 00 B6 00 00 10 00 8B 01 B7 00 00 10 00 3B" "0xFFFFFFDA=F2 00" "0xFFFFFFFE=F0 00"
 "$emu" --ncpus 1 --elf "$work/spiirq.elf" --spi-slave --peek 0xF00001000:1 --ticks 12000000 > "$work/spiirq.log"
 grep -q '^F00001000: 01' "$work/spiirq.log"
@@ -93,7 +96,7 @@ echo "SPI interrupt test: ok"
 # The same for the TWI (EIRQ12, vector 0xFFD8) : TX IRQ enabled, the START command takes the TX register (the flag TX empty rises)
 # while the core loops in its cache ; the handler counts and clears the flag by writing the TX register.
 python3 "$here/mkelf.py" "$work/twiirq.elf" \
-    "0xFFFFF000=11 3D 31 10 CE FF FC FF F0 86 00 B7 00 00 10 00 86 00 B7 FF FE B0 04 86 03 B7 FF FE B0 05 86 00 B7 FF FE B0 06 86 50 B7 FF FE B0 07 86 10 B7 FF FE B0 00 B7 FF FE B0 02 86 01 B7 FF FE B0 01 1C EF 20 FE $PAD" \
+    "0xFFFFF000=11 3D 31 10 CE FF FC FF F0 86 00 B7 00 00 10 00 86 00 B7 FF FE B0 04 86 03 B7 FF FE B0 05 86 00 B7 FF FE B0 06 86 50 B7 FF FE B0 07 86 10 B7 FF FE B0 00 B7 FF FE B0 02 86 01 B7 FF FE B0 01 38 12 20 FE $PAD" \
     "0xFFFFF200=B6 00 00 10 00 8B 01 B7 00 00 10 00 B7 FF FE B0 00 3B" "0xFFFFFFD8=F2 00" "0xFFFFFFFE=F0 00"
 "$emu" --ncpus 1 --elf "$work/twiirq.elf" --twi-eeprom 0x50 --peek 0xF00001000:1 --ticks 20000000 > "$work/twiirq.log"
 grep -q '^F00001000: 01' "$work/twiirq.log"
@@ -101,7 +104,7 @@ echo "TWI interrupt test: ok"
 
 # And for the ACIA (EIRQ23, vector 0xFFEE) : transmit interrupt enabled (control 0x35), the handler counts and disables it.
 python3 "$here/mkelf.py" "$work/aciairq.elf" \
-    "0xFFFFF000=11 3D 31 10 CE FF FC FF F0 86 00 B7 00 00 10 00 86 00 B7 FF FE E0 02 86 0D B7 FF FE E0 03 86 03 B7 FF FE E0 00 86 35 B7 FF FE E0 00 1C EF 20 FE $PAD" \
+    "0xFFFFF000=11 3D 31 10 CE FF FC FF F0 86 00 B7 00 00 10 00 86 00 B7 FF FE E0 02 86 0D B7 FF FE E0 03 86 03 B7 FF FE E0 00 86 35 B7 FF FE E0 00 38 12 20 FE $PAD" \
     "0xFFFFF200=B6 00 00 10 00 8B 01 B7 00 00 10 00 86 15 B7 FF FE E0 00 3B" "0xFFFFFFEE=F2 00" "0xFFFFFFFE=F0 00"
 "$emu" --ncpus 1 --elf "$work/aciairq.elf" --peek 0xF00001000:1 --ticks 12000000 > "$work/aciairq.log"
 grep -q '^F00001000: 01' "$work/aciairq.log"

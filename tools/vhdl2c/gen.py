@@ -29,11 +29,13 @@ BANNER = """/*
 
 # Entities written by hand (they wrap vendor primitives) : never translated, instantiated through
 # the create functions of src/hand.
-HAND_WRITTEN = ("ram_61f64x1", "ram_61f512", "ram_61f32x64", "rom_27f512",
-                "bufg", "bufhce", "bufgce", "bufgctrl", "iobuf", "obuf", "obuft", "plle2_base", "ramb18e1", "ramb36e1")
+HAND_WRITTEN = ("ram_61f64x1", "ram_61f512", "ram_61f32x1", "ram_61f256", "ram_61f16x1", "ram_61f128", "ram_61f32x64", "rom_27f512",
+                "bufg", "bufhce", "bufgce", "bufgctrl", "iobuf", "obuf", "obuft", "oddre1", "bufgmux_ctrl", "mmcme4_adv", "plle2_base", "ramb18e1", "ramb36e1")
 
 
-HAND_GENERICS = {"plle2_base": ("clkfbout_mult", "clkout0_divide", "clkout1_divide", "divclk_divide")}
+HAND_GENERICS = {"plle2_base": ("clkfbout_mult", "clkout0_divide", "clkout1_divide", "clkout2_divide", "clkout3_divide", "divclk_divide"),
+                 # the real generics (CLKFBOUT_MULT_F, CLKOUT0_DIVIDE_F) cannot be translated : see src/hand/mmcme4_adv.h
+                 "mmcme4_adv": ("clkout1_divide", "clkout2_divide", "clkout3_divide", "divclk_divide")}
 
 
 def ctype_decl(ct):
@@ -77,6 +79,12 @@ class Iface:
                     self.fixed[g] = ncpus
                 elif frontend.ident(g).lower() in GENERIC_MAX:
                     STATIC_GENERICS[g] = GENERIC_MAX[frontend.ident(g).lower()]
+                elif frontend.ident(g).lower() in FIXED_BY_DEFAULT and nodes.Get_Default_Value(g):
+                    # sizes of the context store of the BAC : the structures, and the widths of the conversions, are built for the default
+                    v = const_int(nodes.Get_Default_Value(g))
+                    STATIC_GENERICS[g] = v
+                    NCPUS_FIXED[g] = v
+                    self.fixed[g] = v
                 elif ct.kind == "int" and ct.hi is not None and ct.hi < 1 << 20:
                     STATIC_GENERICS[g] = ct.hi
                 elif nodes.Get_Default_Value(g):
@@ -135,6 +143,8 @@ def has_ncpus(entity):
 
 # Generics that size types : the structures are built for this value (NCPUS goes from 1 to 8).
 GENERIC_MAX = {"ncpus": 8}
+# Integer generics whose DEFAULT is the value the emulator is built for (the entity must carry the production value as its default).
+FIXED_BY_DEFAULT = ("slots", "entries", "par")
 
 
 class Design:
@@ -368,6 +378,10 @@ class EntityGen(Translator):
         while True:
             try:
                 ptr, shift, width, ct = self.sigptr(n)
+                if nodes.Get_Kind(n) in (K.Indexed_Name, K.Slice_Name) and self.prefix_is_vec(n) \
+                        and is_wide(self.path(nodes.Get_Prefix(n))[2]):
+                    # a part of a signal of several words : the process is sensitive to the whole signal (a superset)
+                    raise unsupported(n, "part of a wide signal")
                 mask = None
                 if isinstance(shift, int) and width is not None and not is_wide(ct) and ct.kind in ("bit", "vec") \
                         and nodes.Get_Kind(n) in (K.Indexed_Name, K.Slice_Name):
@@ -454,6 +468,8 @@ class EntityGen(Translator):
                     if nodes.Get_Kind(f) in (K.Simple_Name, K.Selected_Name) else None
                 if name is None:
                     raise unsupported(a, "partial association of a port")
+                # the ports of the interface carry their C names (a port named like a C keyword, DO, is do_)
+                name = cid(name)
             else:
                 name = iface.ports[pos][0]
             pm[name] = a
@@ -561,8 +577,17 @@ class EntityGen(Translator):
             return "&%s" % base
 
         if isinstance(lo, str):
+            if width != 1:
+                # a slice of several bits whose position is known only when the design is built (for example the slice
+                # LK_ALL_O(i * 130 + 129 downto i * 130) of a generate loop) : one zero-delay tie per bit, in a C loop of the build
+                srcw = ("&%s.w[((%s) + tb) / 64]" % (code, lo)) if is_wide(bct) else "&%s" % code
+                dstw = ("&%s.w[tb / 64]" % own[1:]) if is_wide(ct) else "&%s" % own[1:]
+                if out_like:
+                    s.init.line("for (int tb = 0; tb < %d; tb++) vs_tie_fields(%s, tb %% 64, %s, ((%s) + tb) %% 64, 1);" % (width, dstw, srcw, lo))
+                if both or not out_like:
+                    s.init.line("for (int tb = 0; tb < %d; tb++) vs_tie_fields(%s, ((%s) + tb) %% 64, %s, tb %% 64, 1);" % (width, srcw, lo, dstw))
+                return
             # one bit at a position computed when the design is built
-            assert width == 1
             src = ("&%s.w[(%s) / 64]" % (code, lo)) if is_wide(bct) else "&%s" % code
             dst = word(own[1:], ct, 0)
             if out_like:
@@ -1041,8 +1066,14 @@ def main(argv):
     os.makedirs(out_dir, exist_ok=True)
     failed = 0
     for name in names:
+        # "opt:NAME" : an entity that the VHDL files may not have (the context store of the BAC) is skipped when it is absent
+        optional = name.startswith("opt:")
+        name = name[4:] if optional else name
         entity = design.entities.get(name.lower())
         if entity is None:
+            if optional:
+                print("%s : not in the VHDL files, skipped" % name)
+                continue
             sys.exit("no entity " + name)
         variants = range(1, MAX_NCPUS + 1) if has_ncpus(entity) else [None]
         done = []

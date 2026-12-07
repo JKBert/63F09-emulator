@@ -153,12 +153,16 @@ with the emulator (planned, see the project notes).
   the actual is a part of a vector.
 * `case?` (matching case) with `-` is translated to a chain of masked comparisons.
 * Slices whose bounds depend on a generate parameter or a loop variable must have a constant width
-  (`X(g*8 to g*8+7)`), except as the operand of a reduction (`or X(0 to g-1)`).
+  (`X(g*8 to g*8+7)`), except as the operand of a reduction (`or X(0 to g-1)`). Both bounds may be a constant plus
+  the same non-static terms, even scaled by constants and with different constants : `W(63 - 8 * I downto 56 - 8 * I)`
+  (`slice_linear_bounds` in `cgen.py`, used when the simple form `base + c` does not apply).
 * `rising_edge` / `falling_edge` of a bit of a vector use the value kept before the event (`prev`).
 * `HAND_WRITTEN` entities (RAMs, ROM, PLL, buffers) are not translated : their models are in `src/hand`. Of their
   generics only those in `HAND_GENERICS` (the PLL multipliers and dividers) are passed.
 * New block tests : `mmu_63f29` (with `generics={"mmu": 1}`) and the directed `acia_tx` (a `script` of input
-  changes in `BLOCKS`).
+  changes in `BLOCKS`). The DMA 63F44 has two : `dma_63f44` (random inputs) and `dma_copy` (a copy of 37 bytes
+  programmed through channel 0, the memory answers after a few CLK). A port whose width depends on a generic
+  (`CS_CH`, `NCHANNELS - 1 downto 0`) takes the default value of the generic (or the one of `generics=`).
 * Number of cores : an entity with a generic `NCPUS`, or whose architecture declares a constant `NCPUS` (SoC09), is
   generated once per number of cores (`<entity>_n1` to `_n8`) with a dispatcher `<entity>_create` that picks the
   variant from the `g_ncpus` argument. The constants `NCPUS` and `FPU_BY_CORE` of such an architecture become
@@ -177,3 +181,10 @@ with the emulator (planned, see the project notes).
 `tools/vhdl2c/memmap.py` (run by `make gen` after the translation) reads the address decoding of the SoC (the process
 that sets `CS(MUX_...)` from `A`) and writes `src/gen/memmap.h` (`MM_<block>_BASE`, `MM_<block>_SIZE`, used by `src/soc`)
 and `docs/MEMORY_MAP.md`. When the blocks move in the VHDL, `make gen` is all it takes.
+
+## The link to the companion is not emulated
+
+The emulator checks the SoC, not the companion. `63F22_SOC.vhd` (clock generator, bridge, controller and physical layer of the link, with
+Xilinx serializers) is not translated : `tests/stubs/63F22_SOC.vhd` replaces it in `tools/vhdl2c/sources.list`, with the same entity and a
+link that never comes up (`LINK_UP` stays at 0 ; `LINK_READY` only follows the READY pin of the companion). The adapter between the L2 and the link (`63F22_L2AD.vhd`) and the router of
+the AMC are translated from the real sources. If the ports of `LINK_SOC_63F22` change, the stand-in must follow.

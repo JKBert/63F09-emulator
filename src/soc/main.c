@@ -13,8 +13,13 @@ static void usage(FILE *f)
         "usage: soc63f09 [options]\n"
         "  --ncpus N            number of cores, 1 to 8 (default 2, as SoC.vhd)\n"
         "  --fpu by-core|shared one FPU per core, or one shared by all the cores (default shared, as SoC.vhd)\n"
-        "  --ext BASE:SIZE      a memory of the external bus, standing for the companion (several allowed ;\n"
-        "                       default 0xF00000000:0x1000000)\n"
+        "  --ext BASE:SIZE[,wait=T]\n"
+        "                       a memory of the external bus, standing for the companion (several allowed ;\n"
+        "                       default 0xF00000000:0x1000000) ; wait : MRDY low T CPUCLK ticks in each cycle\n"
+        "  --ext8 BASE:SIZE     a memory of the byte side of the external bus (B8, BDATA ; several allowed)\n"
+        "  --nor BASE:SIZE[,file=PATH][,prog=US][,erase=US]\n"
+        "                       a NOR flash (x8, AMD commands, CFI, 128 KiB sectors) on the byte side ; times of a\n"
+        "                       byte program and of an erase in microseconds (default 60 and 1000)\n"
         "  --elf FILE[,offset=ADDR]\n"
         "                       load the segments of an ELF file : ROM and internal RAM at their\n"
         "                       addresses (docs/MEMORY_MAP.md), the rest in the external memories. Addresses below 4 GiB get\n"
@@ -29,6 +34,10 @@ static void usage(FILE *f)
         "                       socket=PATH replaces in/out by a Unix domain socket the emulator listens on\n"
         "                       (one peer at a time, raw bytes) ; wait blocks until a peer connects\n"
         "  --spi-slave          a SPI slave (mode 0) on SS0 that answers each byte with the previous one\n"
+        "  --acia1-ext          the console of ACIA 1 (--acia 1) on the outside port of the ACIA1 (pins ACIA1_EXT_*,\n"
+        "                       LINK_CTRL bit 2 = 1) instead of the side of the companion (ACIA_*(1))\n"
+        "  --alert-us N         LINK_ALERT_n (the interrupt line of the companion, ORed with IRQ_n) goes low N microseconds after the start\n"
+        "  --eth-loop           a PHY model on the RMII of the Ethernet 63F62 : loopback, and 32 management registers\n"
         "  --pins PATH[,wait]   the pins of the PIA, PTM, SPI, TWI and the interrupt inputs on a Unix socket (text lines,\n"
         "                       see src/soc/pins.h and docs/EMULATOR.md) ; wait blocks until a peer connects\n"
         "  --twi-eeprom ADDR[,file=PATH][,wr=US][,page=N]\n"
@@ -120,22 +129,86 @@ static int acia_arg(soc_cfg *c, char *arg)
     return 0;
 }
 
-static int zone_arg(soc_cfg *c, const char *arg)
+/* BASE:SIZE[,wait=T] : wait (64-bit side only) = a slow memory, MRDY low during T CPUCLK ticks of each cycle */
+static int zone_arg(soc_cfg *c, const char *arg, int byte_side)
 {
     char        *end;
     uint64_t    base = strtoull(arg, &end, 0);
     uint64_t    size;
+    uint64_t    wait = 0;
 
     if (*end != ':')
     {
         return -1;
     }
     size = strtoull(end + 1, &end, 0);
+    if (strncmp(end, ",wait=", 6) == 0 && !byte_side)
+    {
+        wait = strtoull(end + 6, &end, 0);
+    }
     if (*end != '\0')
     {
         return -1;
     }
-    return soc_add_zone(c, base, size);
+    if ((byte_side ? soc_add_zone8(c, base, size) : soc_add_zone(c, base, size)) != 0)
+    {
+        return -1;
+    }
+    c->zones[c->nzones - 1].wait_ticks = wait * 360;
+    return 0;
+}
+
+/* --nor BASE:SIZE[,file=PATH][,prog=US][,erase=US] */
+static int nor_arg(soc_cfg *c, const char *arg)
+{
+    char        *end;
+    uint64_t    base = strtoull(arg, &end, 0);
+    uint64_t    size;
+    uint64_t    prog = 60;
+    uint64_t    erase = 1000;
+    char        path[256];
+    soc_zone    *z;
+
+    path[0] = '\0';
+    if (*end != ':')
+    {
+        return -1;
+    }
+    size = strtoull(end + 1, &end, 0);
+    if (size == 0 || size % NOR_SECTOR != 0)
+    {
+        return -1;
+    }
+    while (*end == ',')
+    {
+        const char *o = end + 1;
+
+        if (strncmp(o, "file=", 5) == 0)
+        {
+            snprintf(path, sizeof(path), "%.*s", (int) strcspn(o + 5, ","), o + 5);
+            end = (char *) o + 5 + strcspn(o + 5, ",");
+        }
+        else if (strncmp(o, "prog=", 5) == 0)
+        {
+            prog = strtoull(o + 5, &end, 0);
+        }
+        else if (strncmp(o, "erase=", 6) == 0)
+        {
+            erase = strtoull(o + 6, &end, 0);
+        }
+        else
+        {
+            return -1;
+        }
+    }
+    if (*end != '\0' || soc_add_zone8(c, base, size) != 0)
+    {
+        return -1;
+    }
+    z = &c->zones[c->nzones - 1];
+    z->is_nor = 1;
+    nor_init(&z->nor, prog * 144000, erase * 144000, path);
+    return nor_load(&z->nor, z->data, size);
 }
 
 int main(int argc, char **argv)
@@ -145,10 +218,15 @@ int main(int argc, char **argv)
         { "ncpus", required_argument, NULL, 'n' },
         { "fpu", required_argument, NULL, 'f' },
         { "ext", required_argument, NULL, 'x' },
+        { "ext8", required_argument, NULL, 'X' },
+        { "nor", required_argument, NULL, 'N' },
         { "elf", required_argument, NULL, 'e' },
         { "elf-offset", required_argument, NULL, 'O' },
         { "acia", required_argument, NULL, 'a' },
         { "spi-slave", no_argument, NULL, 'S' },
+        { "eth-loop", no_argument, NULL, 1001 },
+        { "acia1-ext", no_argument, NULL, 1002 },
+        { "alert-us", required_argument, NULL, 1003 },
         { "twi-eeprom", required_argument, NULL, 'E' },
         { "pins", required_argument, NULL, 'I' },
         { "peek-eeprom", no_argument, NULL, 'P' },
@@ -198,8 +276,16 @@ int main(int argc, char **argv)
                     return 2;
                 }
                 break;
+            case 'N':
+                if (nor_arg(&cfg, optarg) != 0)
+                {
+                    fprintf(stderr, "bad NOR: %s\n", optarg);
+                    return 2;
+                }
+                break;
             case 'x':
-                if (zone_arg(&cfg, optarg) != 0)
+            case 'X':
+                if (zone_arg(&cfg, optarg, opt == 'X') != 0)
                 {
                     fprintf(stderr, "bad memory: %s\n", optarg);
                     return 2;
@@ -241,6 +327,15 @@ int main(int argc, char **argv)
                 break;
             case 'S':
                 cfg.spi_slave = 1;
+                break;
+            case 1001:
+                cfg.eth_loop = 1;
+                break;
+            case 1002:
+                cfg.acia1_ext = 1;
+                break;
+            case 1003:
+                cfg.alert_ticks = (uint64_t) (strtod(optarg, NULL) * 144000.0 + 0.5);
                 break;
             case 'I':
             {

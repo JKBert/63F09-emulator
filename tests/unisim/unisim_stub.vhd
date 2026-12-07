@@ -6,6 +6,69 @@ library ieee;
 use ieee.std_logic_1164.all;
 
 package vcomponents is
+    component MMCME4_ADV
+        generic
+        (
+            BANDWIDTH : string := "OPTIMIZED";
+            CLKFBOUT_MULT_F : real := 5.0;
+            CLKFBOUT_PHASE : real := 0.0;
+            CLKIN1_PERIOD : real := 0.0;
+            CLKOUT0_DIVIDE_F : real := 1.0;
+            CLKOUT1_DIVIDE : integer := 1;
+            CLKOUT2_DIVIDE : integer := 1;
+            CLKOUT3_DIVIDE : integer := 1;
+            DIVCLK_DIVIDE : integer := 1;
+            REF_JITTER1 : real := 0.0;
+            STARTUP_WAIT : string := "FALSE"
+        );
+        port
+        (
+            CLKIN1 : in std_logic;
+            CLKIN2 : in std_logic;
+            CLKINSEL : in std_logic;
+            CLKFBIN : in std_logic;
+            PWRDWN : in std_logic;
+            RST : in std_logic;
+            DCLK : in std_logic;
+            DADDR : in std_logic_vector(6 downto 0);
+            DEN : in std_logic;
+            DWE : in std_logic;
+            DI : in std_logic_vector(15 downto 0);
+            PSCLK : in std_logic;
+            PSEN : in std_logic;
+            PSINCDEC : in std_logic;
+            CDDCREQ : in std_logic;
+            CLKFBOUT : out std_logic;
+            CLKOUT0 : out std_logic;
+            CLKOUT1 : out std_logic;
+            CLKOUT2 : out std_logic;
+            CLKOUT3 : out std_logic;
+            LOCKED : out std_logic;
+            DO : out std_logic_vector(15 downto 0);
+            DRDY : out std_logic;
+            PSDONE : out std_logic;
+            CDDCDONE : out std_logic
+        );
+    end component;
+    component BUFGMUX_CTRL
+        port
+        (
+            I0 : in std_logic;
+            I1 : in std_logic;
+            S : in std_logic;
+            O : out std_logic
+        );
+    end component;
+    component ODDRE1
+        port
+        (
+            C : in std_logic;
+            D1 : in std_logic;
+            D2 : in std_logic;
+            SR : in std_logic;
+            Q : out std_logic
+        );
+    end component;
     component BUFG
         port
         (
@@ -23,6 +86,31 @@ package vcomponents is
             CE : in std_logic;
             I : in std_logic;
             O : out std_logic
+        );
+    end component;
+    component MMCME4_BASE
+        generic
+        (
+            BANDWIDTH : string := "OPTIMIZED";
+            CLKFBOUT_MULT_F : real := 5.0;
+            CLKFBOUT_PHASE : real := 0.0;
+            CLKIN1_PERIOD : real := 0.0;
+            CLKOUT0_DIVIDE_F : real := 1.0;
+            CLKOUT0_DUTY_CYCLE : real := 0.5;
+            CLKOUT0_PHASE : real := 0.0;
+            DIVCLK_DIVIDE : integer := 1;
+            REF_JITTER1 : real := 0.0;
+            STARTUP_WAIT : string := "FALSE"
+        );
+        port
+        (
+            CLKIN1 : in std_logic;
+            PWRDWN : in std_logic;
+            RST : in std_logic;
+            CLKFBIN : in std_logic;
+            CLKFBOUT : out std_logic;
+            CLKOUT0 : out std_logic;
+            LOCKED : out std_logic
         );
     end component;
     component BUFGCTRL
@@ -102,6 +190,12 @@ package vcomponents is
             CLKOUT1_DIVIDE : integer := 1;
             CLKOUT1_DUTY_CYCLE : real := 0.5;
             CLKOUT1_PHASE : real := 0.0;
+            CLKOUT2_DIVIDE : integer := 1;
+            CLKOUT2_DUTY_CYCLE : real := 0.5;
+            CLKOUT2_PHASE : real := 0.0;
+            CLKOUT3_DIVIDE : integer := 1;
+            CLKOUT3_DUTY_CYCLE : real := 0.5;
+            CLKOUT3_PHASE : real := 0.0;
             DIVCLK_DIVIDE : integer := 1;
             REF_JITTER1 : real := 0.0;
             STARTUP_WAIT : string := "FALSE"
@@ -115,6 +209,8 @@ package vcomponents is
             CLKFBOUT : out std_logic;
             CLKOUT0 : out std_logic;
             CLKOUT1 : out std_logic;
+            CLKOUT2 : out std_logic;
+            CLKOUT3 : out std_logic;
             LOCKED : out std_logic
         );
     end component;
@@ -340,7 +436,147 @@ package vcomponents is
             WEBWE : in std_logic_vector(7 downto 0)
         );
     end component;
+    component OSERDESE3
+        generic (DATA_WIDTH : integer := 8; INIT : bit := '0'; IS_CLKDIV_INVERTED : bit := '0';
+                 IS_CLK_INVERTED : bit := '0'; IS_RST_INVERTED : bit := '0'; ODDR_MODE : string := "FALSE";
+                 OSERDES_D_BYPASS : string := "FALSE"; OSERDES_T_BYPASS : string := "FALSE";
+                 SIM_DEVICE : string := "ULTRASCALE");
+        port (OQ : out std_ulogic; T_OUT : out std_ulogic; CLK : in std_ulogic; CLKDIV : in std_ulogic;
+              D : in std_logic_vector(7 downto 0); RST : in std_ulogic; T : in std_ulogic);
+    end component;
+    component ISERDESE3
+        generic (DATA_WIDTH : integer := 8; DDR_CLK_EDGE : string := "OPPOSITE_EDGE"; FIFO_ENABLE : string := "FALSE";
+                 FIFO_SYNC_MODE : string := "FALSE"; IDDR_MODE : string := "FALSE"; IS_CLK_B_INVERTED : bit := '0';
+                 IS_CLK_INVERTED : bit := '0'; IS_RST_INVERTED : bit := '0'; SIM_DEVICE : string := "ULTRASCALE");
+        port (FIFO_EMPTY : out std_ulogic; INTERNAL_DIVCLK : out std_ulogic; Q : out std_logic_vector(7 downto 0);
+              CLK : in std_ulogic; CLKDIV : in std_ulogic; CLK_B : in std_ulogic; D : in std_ulogic;
+              FIFO_RD_CLK : in std_ulogic; FIFO_RD_EN : in std_ulogic; RST : in std_ulogic);
+    end component;
+    component IDELAYE3
+        generic (CASCADE : string := "NONE"; DELAY_FORMAT : string := "TIME"; DELAY_SRC : string := "IDATAIN";
+                 DELAY_TYPE : string := "FIXED"; DELAY_VALUE : integer := 0; IS_CLK_INVERTED : bit := '0';
+                 IS_RST_INVERTED : bit := '0'; LOOPBACK : string := "FALSE"; REFCLK_FREQUENCY : real := 300.0;
+                 SIM_DEVICE : string := "ULTRASCALE"; UPDATE_MODE : string := "ASYNC");
+        port (CASC_OUT : out std_ulogic; CNTVALUEOUT : out std_logic_vector(8 downto 0); DATAOUT : out std_ulogic;
+              CASC_IN : in std_ulogic; CASC_RETURN : in std_ulogic; CE : in std_ulogic; CLK : in std_ulogic;
+              CNTVALUEIN : in std_logic_vector(8 downto 0); DATAIN : in std_ulogic; EN_VTC : in std_ulogic;
+              IDATAIN : in std_ulogic; INC : in std_ulogic; LOAD : in std_ulogic; RST : in std_ulogic);
+    end component;
+    component IDELAYCTRL
+        generic (SIM_DEVICE : string := "ULTRASCALE");
+        port (RDY : out std_ulogic; REFCLK : in std_ulogic; RST : in std_ulogic);
+    end component;
+    component IBUFDS
+        port (O : out std_ulogic; I : in std_ulogic; IB : in std_ulogic);
+    end component;
+    component OBUFDS
+        port (O : out std_ulogic; OB : out std_ulogic; I : in std_ulogic);
+    end component;
+    component BUFGCE_DIV
+        generic (BUFGCE_DIVIDE : integer := 1; IS_CE_INVERTED : bit := '0'; IS_CLR_INVERTED : bit := '0';
+                 IS_I_INVERTED : bit := '0'; SIM_DEVICE : string := "ULTRASCALE");
+        port (O : out std_ulogic; CE : in std_ulogic; CLR : in std_ulogic; I : in std_ulogic);
+    end component;
 end package vcomponents;
+
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity MMCME4_ADV is
+    generic
+    (
+        BANDWIDTH : string := "OPTIMIZED";
+        CLKFBOUT_MULT_F : real := 5.0;
+        CLKFBOUT_PHASE : real := 0.0;
+        CLKIN1_PERIOD : real := 0.0;
+        CLKOUT0_DIVIDE_F : real := 1.0;
+        CLKOUT1_DIVIDE : integer := 1;
+        CLKOUT2_DIVIDE : integer := 1;
+        CLKOUT3_DIVIDE : integer := 1;
+        DIVCLK_DIVIDE : integer := 1;
+        REF_JITTER1 : real := 0.0;
+        STARTUP_WAIT : string := "FALSE"
+    );
+    port
+    (
+        CLKIN1 : in std_logic;
+        CLKIN2 : in std_logic;
+        CLKINSEL : in std_logic;
+        CLKFBIN : in std_logic;
+        PWRDWN : in std_logic;
+        RST : in std_logic;
+        DCLK : in std_logic;
+        DADDR : in std_logic_vector(6 downto 0);
+        DEN : in std_logic;
+        DWE : in std_logic;
+        DI : in std_logic_vector(15 downto 0);
+        PSCLK : in std_logic;
+        PSEN : in std_logic;
+        PSINCDEC : in std_logic;
+        CDDCREQ : in std_logic;
+        CLKFBOUT : out std_logic;
+        CLKOUT0 : out std_logic;
+        CLKOUT1 : out std_logic;
+        CLKOUT2 : out std_logic;
+        CLKOUT3 : out std_logic;
+        LOCKED : out std_logic;
+        DO : out std_logic_vector(15 downto 0);
+        DRDY : out std_logic;
+        PSDONE : out std_logic;
+        CDDCDONE : out std_logic
+    );
+end entity MMCME4_ADV;
+
+architecture stub of MMCME4_ADV is
+begin
+end architecture stub;
+
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity BUFGMUX_CTRL is
+    port
+    (
+        I0 : in std_logic;
+        I1 : in std_logic;
+        S : in std_logic;
+        O : out std_logic
+    );
+end entity BUFGMUX_CTRL;
+
+architecture sim of BUFGMUX_CTRL is
+begin
+    -- not glitch-free here : the C model of the emulator is (src/hand/bufgmux_ctrl.c)
+    O <= I1 when S = '1' else I0;
+end architecture sim;
+
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity ODDRE1 is
+    port
+    (
+        C : in std_logic;
+        D1 : in std_logic;
+        D2 : in std_logic;
+        SR : in std_logic;
+        Q : out std_logic
+    );
+end entity ODDRE1;
+
+architecture sim of ODDRE1 is
+begin
+    process (C, SR)
+    begin
+        if SR = '1' then
+            Q <= '0';
+        elsif rising_edge(C) then
+            Q <= D1;
+        elsif falling_edge(C) then
+            Q <= D2;
+        end if;
+    end process;
+end architecture sim;
 
 library ieee;
 use ieee.std_logic_1164.all;
@@ -536,6 +772,12 @@ entity PLLE2_BASE is
         CLKOUT1_DIVIDE : integer := 1;
         CLKOUT1_DUTY_CYCLE : real := 0.5;
         CLKOUT1_PHASE : real := 0.0;
+        CLKOUT2_DIVIDE : integer := 1;
+        CLKOUT2_DUTY_CYCLE : real := 0.5;
+        CLKOUT2_PHASE : real := 0.0;
+        CLKOUT3_DIVIDE : integer := 1;
+        CLKOUT3_DUTY_CYCLE : real := 0.5;
+        CLKOUT3_PHASE : real := 0.0;
         DIVCLK_DIVIDE : integer := 1;
         REF_JITTER1 : real := 0.0;
         STARTUP_WAIT : string := "FALSE"
@@ -549,6 +791,8 @@ entity PLLE2_BASE is
         CLKFBOUT : out std_logic;
         CLKOUT0 : out std_logic;
         CLKOUT1 : out std_logic;
+        CLKOUT2 : out std_logic;
+        CLKOUT3 : out std_logic;
         LOCKED : out std_logic
     );
 end entity PLLE2_BASE;

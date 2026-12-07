@@ -6,19 +6,27 @@ fpu     63F39
 work    74F150
 work    61F64x1
 work    61F512
+work    61F16x1
+work    61F128
 work    61F32x64
 work    27F512
 work    63F75
 work    63F09
 work    63F29
 work    63F41
+# the physical layer of the link to the companion is not translated : stand-in with a link that is never up
+work    @tests/stubs/63F22_SOC.vhd
+work    63F22_L2AD
 work    63F42
 work    63F44
 work    63F81
 work    63F21
 work    63F40
 work    63F46
+work    63F35
 work    63F50
 work    63F52
 work    63F54
+work    63F20
+work    63F62
 work    SoC

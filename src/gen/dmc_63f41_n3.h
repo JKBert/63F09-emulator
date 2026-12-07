@@ -10,13 +10,14 @@
 #include "gen_types.h"
 
 struct dmc_63f41_n3_g0;
-struct dmc_63f41_n3_g13;
+struct dmc_63f41_n3_g16;
 typedef struct dmc_63f41_n3
 {
     uint64_t g_cached_memory;
     int64_t g_cpu_number;
     int64_t g_ncpus;
     uint64_t g_fpu_by_core;
+    uint64_t g_ext_cacheable_without_mmu;
     vs_sig *p_extal;
     vs_sig *p_reset_n;
     vs_sig *p_nmi_n;
@@ -36,8 +37,11 @@ typedef struct dmc_63f41_n3
     vs_sig *p_fic;
     vs_sig *p_waiting;
     vs_sig *p_inv_busy;
+    vs_sig *p_dma_inv_valid;
+    vs_sig *p_dma_inv_base;
+    vs_sig *p_dma_inv_len;
     vs_sig *p_cacheable;
-    vs_sig *p_cacheable_ext;
+    vs_sig *p_acc_cacheable;
     vs_sig *p_mrdy_eprom;
     vs_sig *p_mrdy_ext;
     vs_sig *p_e;
@@ -54,6 +58,7 @@ typedef struct dmc_63f41_n3
     vs_sig *p_ccs_bus_granted_out;
     vs_sig *p_mmu_cs;
     vs_sig *p_mmu_mrdy;
+    vs_sig *p_reg_hold;
     vs_sig *p_run_req;
     vs_sig *p_e_v;
     vs_sig *p_rem_cs;
@@ -63,15 +68,17 @@ typedef struct dmc_63f41_n3
     vs_sig *p_rem_e;
     vs_sig *p_vclk_on;
     vs_sig *p_rem_d_out;
+    vs_sigw3 *p_lk_out;
+    vs_sigw2 *p_lk_in;
     vs_sig *p_lock_request;
     vs_sig *p_lock_granted;
     vs_sig *p_quiesce;
     vs_sig *p_quiet;
     vs_sig *p_reset_request_n;
     struct dmc_63f41_n3_g0 *g_dmc_0;
-    struct dmc_63f41_n3_g13 *g_dmc_1;
+    struct dmc_63f41_n3_g16 *g_dmc_1;
 } dmc_63f41_n3;
 
-void dmc_63f41_n3_create(vs_kernel *k, dmc_63f41_n3 *self, const char *path, uint64_t g_cached_memory, int64_t g_cpu_number, int64_t g_ncpus, uint64_t g_fpu_by_core, vs_sig *extal, vs_sig *reset_n, vs_sig *nmi_n, vs_sig *firq_n, vs_sig *irq_n, vs_sig *mrdy, vs_sig *dma_breq_n, vs_sig *halt_n, vs_sig *ba, vs_sig *bs, vs_sig *rw_n, vs_sig *vma, vs_sig *a, vs_sig *d_in, vs_sig *d_out, vs_sig *eirq_n, vs_sig *fic, vs_sig *waiting, vs_sig *inv_busy, vs_sig *cacheable, vs_sig *cacheable_ext, vs_sig *mrdy_eprom, vs_sig *mrdy_ext, vs_sig *e, vs_sig *q, vs_sig *bus_request, vs_sig *bus_granted, fp_unit_in_type_s *fpu_63f39_in, fp_unit_out_type_s *fpu_63f39_out, ring_q_t_s *ccs_address_in, vs_sig *ccs_address_rw_n_in, vs_sig *ccs_bus_granted_in, vs_sig *ccs_address_out, vs_sig *ccs_address_rw_n_out, vs_sig *ccs_bus_granted_out, vs_sig *mmu_cs, vs_sig *mmu_mrdy, vs_sig *run_req, vs_sig *e_v, vs_sig *rem_cs, vs_sig *rem_rw_n, vs_sig *rem_a, vs_sig *rem_d, vs_sig *rem_e, vs_sig *vclk_on, vs_sig *rem_d_out, vs_sig *lock_request, vs_sig *lock_granted, vs_sig *quiesce, vs_sig *quiet, vs_sig *reset_request_n);
+void dmc_63f41_n3_create(vs_kernel *k, dmc_63f41_n3 *self, const char *path, uint64_t g_cached_memory, int64_t g_cpu_number, int64_t g_ncpus, uint64_t g_fpu_by_core, uint64_t g_ext_cacheable_without_mmu, vs_sig *extal, vs_sig *reset_n, vs_sig *nmi_n, vs_sig *firq_n, vs_sig *irq_n, vs_sig *mrdy, vs_sig *dma_breq_n, vs_sig *halt_n, vs_sig *ba, vs_sig *bs, vs_sig *rw_n, vs_sig *vma, vs_sig *a, vs_sig *d_in, vs_sig *d_out, vs_sig *eirq_n, vs_sig *fic, vs_sig *waiting, vs_sig *inv_busy, vs_sig *dma_inv_valid, vs_sig *dma_inv_base, vs_sig *dma_inv_len, vs_sig *cacheable, vs_sig *acc_cacheable, vs_sig *mrdy_eprom, vs_sig *mrdy_ext, vs_sig *e, vs_sig *q, vs_sig *bus_request, vs_sig *bus_granted, fp_unit_in_type_s *fpu_63f39_in, fp_unit_out_type_s *fpu_63f39_out, ring_q_t_s *ccs_address_in, vs_sig *ccs_address_rw_n_in, vs_sig *ccs_bus_granted_in, vs_sig *ccs_address_out, vs_sig *ccs_address_rw_n_out, vs_sig *ccs_bus_granted_out, vs_sig *mmu_cs, vs_sig *mmu_mrdy, vs_sig *reg_hold, vs_sig *run_req, vs_sig *e_v, vs_sig *rem_cs, vs_sig *rem_rw_n, vs_sig *rem_a, vs_sig *rem_d, vs_sig *rem_e, vs_sig *vclk_on, vs_sig *rem_d_out, vs_sigw3 *lk_out, vs_sigw2 *lk_in, vs_sig *lock_request, vs_sig *lock_granted, vs_sig *quiesce, vs_sig *quiet, vs_sig *reset_request_n);
 
 #endif
