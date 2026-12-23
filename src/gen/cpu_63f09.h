@@ -97,7 +97,6 @@ typedef struct cpu_63f09
     vs_sig s_counter_ctrl;
     vs_sig s_counter;
     vs_sig s_reg_fp_limit_ctrl;
-    vs_sig s_reg_fp_limit;
     vs_sig s_fp_limit_oh;
     vs_sig s_fp_done;
     vs_sig s_event_pending;
@@ -195,7 +194,6 @@ typedef struct cpu_63f09
     vs_sig s_alu_daa_reg;
     vs_sig s_dout_ctrl;
     vs_sig s_clk;
-    vs_sig s_clkfb;
     vs_sig s_pll_locked;
     vs_sig s_c_internal;
     vs_sig s_e_internal;

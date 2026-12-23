@@ -18,8 +18,10 @@ typedef struct l2_63f42_g0 l2_63f42_g0;
 
 static int64_t f_clog2_0(l2_63f42 *self, int64_t a_n);
 static int64_t f_setof_0(l2_63f42 *self, uint64_t a_a);
+static int64_t f_setofl_0(l2_63f42 *self, uint64_t a_l);
 static uint64_t f_tagof_0(l2_63f42 *self, uint64_t a_a);
 static uint64_t f_addrof_0(l2_63f42 *self, uint64_t a_t, int64_t a_st, int64_t a_kw);
+static uint64_t f_lineof_0(l2_63f42 *self, uint64_t a_t, int64_t a_st);
 
 static void l2_63f42_g0_p0(void *inst)
 {
@@ -35,8 +37,6 @@ static void l2_63f42_g0_p0(void *inst)
         vs_drive(&self->up->s_trdvd1.a[(self->gp_w) - 0], self->s_ramvd.a[((int64_t) self->up->s_tra.cur) - 0].cur);
         vs_drive(&self->up->s_trd.a[(self->gp_w) - 0], self->up->s_trd1.a[(self->gp_w) - 0].cur);
         vs_drive(&self->up->s_trdvd.a[(self->gp_w) - 0], self->up->s_trdvd1.a[(self->gp_w) - 0].cur);
-        vs_drive(&self->up->s_trd_ref.a[(self->gp_w) - 0], self->s_ramt.a[((int64_t) self->up->s_tset.cur) - 0].cur);
-        vs_drive(&self->up->s_trdvd_ref.a[(self->gp_w) - 0], self->s_ramvd.a[((int64_t) self->up->s_tset.cur) - 0].cur);
     }
 }
 
@@ -58,69 +58,103 @@ static void l2_63f42_g0_create(vs_kernel *k, l2_63f42_g0 *self, const char *path
 
 static int64_t f_clog2_0(l2_63f42 *self, int64_t a_n)
 {
-    int64_t v_r_3792 = INT64_C(0);
-    int64_t v_v_3632 = INT64_C(1);
-    while ((v_v_3632 < a_n))
+    int64_t v_r_97968 = INT64_C(0);
+    int64_t v_v_96880 = INT64_C(1);
+    while ((v_v_96880 < a_n))
     {
-        v_v_3632 = (v_v_3632 * INT64_C(2));
-        v_r_3792 = (v_r_3792 + INT64_C(1));
+        v_v_96880 = (v_v_96880 * INT64_C(2));
+        v_r_97968 = (v_r_97968 + INT64_C(1));
     }
-    return v_r_3792;
+    return v_r_97968;
 }
 
 static int64_t f_setof_0(l2_63f42 *self, uint64_t a_a)
 {
-    int64_t v_r_25328 = INT64_C(0);
+    int64_t v_r_37680 = INT64_C(0);
     for (int64_t i_2 = INT64_C(0); i_2 <= ((f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))) - INT64_C(1)); i_2++)
     {
         if ((((a_a >> (((i_2 + INT64_C(3))) - 0)) & 1) == 1))
         {
-            v_r_25328 = (v_r_25328 + vs_ipow(INT64_C(2), i_2));
+            v_r_37680 = (v_r_37680 + vs_ipow(INT64_C(2), i_2));
         }
     }
-    return v_r_25328;
+    return v_r_37680;
+}
+
+static int64_t f_setofl_0(l2_63f42 *self, uint64_t a_l)
+{
+    int64_t v_r_36432 = INT64_C(0);
+    for (int64_t i_4 = INT64_C(0); i_4 <= ((f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))) - INT64_C(1)); i_4++)
+    {
+        if ((((a_l >> ((i_4) - 0)) & 1) == 1))
+        {
+            v_r_36432 = (v_r_36432 + vs_ipow(INT64_C(2), i_4));
+        }
+    }
+    return v_r_36432;
 }
 
 static uint64_t f_tagof_0(l2_63f42 *self, uint64_t a_a)
 {
-    uint64_t v_t_25808 = 0;
-    for (int64_t i_4 = INT64_C(0); i_4 <= ((((INT64_C(33) - (INT64_C(3))) - (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - INT64_C(1)); i_4++)
+    uint64_t v_t_36272 = 0;
+    for (int64_t i_6 = INT64_C(0); i_6 <= ((((INT64_C(33) - (INT64_C(3))) - (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - INT64_C(1)); i_6++)
     {
-        v_t_25808 = (v_t_25808 & ~((UINT64_C(1)) << ((i_4) - 0))) | (((uint64_t)(((a_a >> ((((i_4 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & 1)) << ((i_4) - 0)) & ((UINT64_C(1)) << ((i_4) - 0)));
+        v_t_36272 = (v_t_36272 & ~((UINT64_C(1)) << ((i_6) - 0))) | (((uint64_t)(((a_a >> ((((i_6 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & 1)) << ((i_6) - 0)) & ((UINT64_C(1)) << ((i_6) - 0)));
     }
-    return v_t_25808;
+    return v_t_36272;
 }
 
 static uint64_t f_addrof_0(l2_63f42 *self, uint64_t a_t, int64_t a_st, int64_t a_kw)
 {
-    uint64_t v_a_25424 = 0;
-    for (int64_t i_12 = INT64_C(0); i_12 <= INT64_C(2); i_12++)
+    uint64_t v_a_4400 = 0;
+    for (int64_t i_14 = INT64_C(0); i_14 <= INT64_C(2); i_14++)
     {
-        if ((vs_mod((a_kw / vs_ipow(INT64_C(2), i_12)), INT64_C(2)) == INT64_C(1)))
+        if ((vs_mod((a_kw / vs_ipow(INT64_C(2), i_14)), INT64_C(2)) == INT64_C(1)))
         {
-            v_a_25424 = (v_a_25424 & ~((UINT64_C(1)) << ((i_12) - 0))) | (((uint64_t)(1) << ((i_12) - 0)) & ((UINT64_C(1)) << ((i_12) - 0)));
+            v_a_4400 = (v_a_4400 & ~((UINT64_C(1)) << ((i_14) - 0))) | (((uint64_t)(1) << ((i_14) - 0)) & ((UINT64_C(1)) << ((i_14) - 0)));
         }
         else
         {
-            v_a_25424 = (v_a_25424 & ~((UINT64_C(1)) << ((i_12) - 0))) | (((uint64_t)(0) << ((i_12) - 0)) & ((UINT64_C(1)) << ((i_12) - 0)));
+            v_a_4400 = (v_a_4400 & ~((UINT64_C(1)) << ((i_14) - 0))) | (((uint64_t)(0) << ((i_14) - 0)) & ((UINT64_C(1)) << ((i_14) - 0)));
         }
     }
-    for (int64_t i_14 = INT64_C(0); i_14 <= ((f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))) - INT64_C(1)); i_14++)
+    for (int64_t i_16 = INT64_C(0); i_16 <= ((f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))) - INT64_C(1)); i_16++)
     {
-        if ((vs_mod((a_st / vs_ipow(INT64_C(2), i_14)), INT64_C(2)) == INT64_C(1)))
+        if ((vs_mod((a_st / vs_ipow(INT64_C(2), i_16)), INT64_C(2)) == INT64_C(1)))
         {
-            v_a_25424 = (v_a_25424 & ~((UINT64_C(1)) << (((i_14 + INT64_C(3))) - 0))) | (((uint64_t)(1) << (((i_14 + INT64_C(3))) - 0)) & ((UINT64_C(1)) << (((i_14 + INT64_C(3))) - 0)));
+            v_a_4400 = (v_a_4400 & ~((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0))) | (((uint64_t)(1) << (((i_16 + INT64_C(3))) - 0)) & ((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0)));
         }
         else
         {
-            v_a_25424 = (v_a_25424 & ~((UINT64_C(1)) << (((i_14 + INT64_C(3))) - 0))) | (((uint64_t)(0) << (((i_14 + INT64_C(3))) - 0)) & ((UINT64_C(1)) << (((i_14 + INT64_C(3))) - 0)));
+            v_a_4400 = (v_a_4400 & ~((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0))) | (((uint64_t)(0) << (((i_16 + INT64_C(3))) - 0)) & ((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0)));
         }
     }
-    for (int64_t i_16 = INT64_C(0); i_16 <= ((((INT64_C(33) - (INT64_C(3))) - (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - INT64_C(1)); i_16++)
+    for (int64_t i_18 = INT64_C(0); i_18 <= ((((INT64_C(33) - (INT64_C(3))) - (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - INT64_C(1)); i_18++)
     {
-        v_a_25424 = (v_a_25424 & ~((UINT64_C(1)) << ((((i_16 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0))) | (((uint64_t)(((a_t >> ((i_16) - 0)) & 1)) << ((((i_16 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & ((UINT64_C(1)) << ((((i_16 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)));
+        v_a_4400 = (v_a_4400 & ~((UINT64_C(1)) << ((((i_18 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0))) | (((uint64_t)(((a_t >> ((i_18) - 0)) & 1)) << ((((i_18 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & ((UINT64_C(1)) << ((((i_18 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)));
     }
-    return v_a_25424;
+    return v_a_4400;
+}
+
+static uint64_t f_lineof_0(l2_63f42 *self, uint64_t a_t, int64_t a_st)
+{
+    uint64_t v_l_4176 = 0;
+    for (int64_t i_20 = INT64_C(0); i_20 <= ((f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))) - INT64_C(1)); i_20++)
+    {
+        if ((vs_mod((a_st / vs_ipow(INT64_C(2), i_20)), INT64_C(2)) == INT64_C(1)))
+        {
+            v_l_4176 = (v_l_4176 & ~((UINT64_C(1)) << ((i_20) - 0))) | (((uint64_t)(1) << ((i_20) - 0)) & ((UINT64_C(1)) << ((i_20) - 0)));
+        }
+        else
+        {
+            v_l_4176 = (v_l_4176 & ~((UINT64_C(1)) << ((i_20) - 0))) | (((uint64_t)(0) << ((i_20) - 0)) & ((UINT64_C(1)) << ((i_20) - 0)));
+        }
+    }
+    for (int64_t i_22 = INT64_C(0); i_22 <= ((((INT64_C(33) - (INT64_C(3))) - (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - INT64_C(1)); i_22++)
+    {
+        v_l_4176 = (v_l_4176 & ~((UINT64_C(1)) << (((i_22 + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0))) | (((uint64_t)(((a_t >> ((i_22) - 0)) & 1)) << (((i_22 + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & ((UINT64_C(1)) << (((i_22 + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)));
+    }
+    return v_l_4176;
 }
 
 static void l2_63f42_p0(void *inst)
@@ -145,7 +179,38 @@ static void l2_63f42_p1(void *inst)
 static void l2_63f42_p2(void *inst)
 {
     l2_63f42 *self = inst;
-    if (((uint32_t) self->s_st.cur == 1))
+    if ((((*self->p_mnt_req).cur == 1) & (self->s_mbusy_s.cur == 0)))
+    {
+        vs_drive(&self->s_mstart, 1);
+    }
+    else
+    {
+        vs_drive(&self->s_mstart, 0);
+    }
+}
+
+static void l2_63f42_p3(void *inst)
+{
+    l2_63f42 *self = inst;
+    vs_drive(&(*self->p_mnt_busy), self->s_mbusy_s.cur);
+}
+
+static void l2_63f42_p4(void *inst)
+{
+    l2_63f42 *self = inst;
+    vs_drive(&(*self->p_mnt_done), self->s_mdone_s.cur);
+}
+
+static void l2_63f42_p5(void *inst)
+{
+    l2_63f42 *self = inst;
+    vs_drive(&(*self->p_mnt_err), self->s_merr_s.cur);
+}
+
+static void l2_63f42_p6(void *inst)
+{
+    l2_63f42 *self = inst;
+    if ((((uint32_t) self->s_st.cur == 1) & (self->s_mstart.cur == 0)))
     {
         vs_drive_bits(&(*self->p_c_rdy), 0, UINT64_C(0x1), 1);
     }
@@ -155,10 +220,10 @@ static void l2_63f42_p2(void *inst)
     }
 }
 
-static void l2_63f42_p3(void *inst)
+static void l2_63f42_p7(void *inst)
 {
     l2_63f42 *self = inst;
-    if ((((uint32_t) self->s_st.cur == 1) & ((((*self->p_c_req).cur >> 0) & 1) == 0)))
+    if (((((uint32_t) self->s_st.cur == 1) & ((((*self->p_c_req).cur >> 0) & 1) == 0)) & (self->s_mstart.cur == 0)))
     {
         vs_drive_bits(&(*self->p_c_rdy), 1, UINT64_C(0x1), 1);
     }
@@ -168,19 +233,19 @@ static void l2_63f42_p3(void *inst)
     }
 }
 
-static void l2_63f42_p4(void *inst)
+static void l2_63f42_p8(void *inst)
 {
     l2_63f42 *self = inst;
     vs_drive(&(*self->p_be_cmd_valid), self->s_be_cmd_s.cur);
 }
 
-static void l2_63f42_p5(void *inst)
+static void l2_63f42_p9(void *inst)
 {
     l2_63f42 *self = inst;
     vs_drive(&(*self->p_be_wd_valid), self->s_be_wdv_s.cur);
 }
 
-static void l2_63f42_p6(void *inst)
+static void l2_63f42_p10(void *inst)
 {
     l2_63f42 *self = inst;
     vs_drive(&self->s_tra, (uint64_t)((int64_t) self->s_tset.cur));
@@ -213,11 +278,33 @@ static void l2_63f42_p6(void *inst)
                 }
                 break;
             }
+            case 12:
+            {
+                vs_drive(&self->s_tra, (uint64_t)(f_setofl_0(self, self->s_m_first.cur)));
+                break;
+            }
             case 10:
             {
-                if ((((int64_t) self->s_fway.cur == (self->g_ways - INT64_C(1))) & ((int64_t) self->s_fset.cur != ((((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)) - INT64_C(1)))))
+                if (((int64_t) self->s_fway.cur == (self->g_ways - INT64_C(1))))
                 {
-                    vs_drive(&self->s_tra, (uint64_t)(((int64_t) self->s_fset.cur + INT64_C(1))));
+                    if ((self->s_r_mnt.cur == 1))
+                    {
+                        if ((((int64_t) self->s_mcnt.cur != INT64_C(1)) & (self->s_r_err.cur == 0)))
+                        {
+                            if (((int64_t) self->s_fset.cur == ((((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)) - INT64_C(1))))
+                            {
+                                vs_drive(&self->s_tra, (uint64_t)(INT64_C(0)));
+                            }
+                            else
+                            {
+                                vs_drive(&self->s_tra, (uint64_t)(((int64_t) self->s_fset.cur + INT64_C(1))));
+                            }
+                        }
+                    }
+                    else if (((int64_t) self->s_fset.cur != ((((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)) - INT64_C(1))))
+                    {
+                        vs_drive(&self->s_tra, (uint64_t)(((int64_t) self->s_fset.cur + INT64_C(1))));
+                    }
                 }
                 break;
             }
@@ -230,22 +317,17 @@ static void l2_63f42_p6(void *inst)
     }
 }
 
-static void l2_63f42_p7(void *inst)
+static void l2_63f42_p11(void *inst)
 {
     l2_63f42 *self = inst;
     if (vs_rising(&(*self->p_clk)))
     {
-        if (((((*self->p_rst_n).cur == 1) & (((uint32_t) self->s_st.cur == 3) | ((uint32_t) self->s_st.cur == 9))) & ((!trd_t_eq(trd_t_get(&self->s_trd), trd_t_get(&self->s_trd_ref))) | (!trdvd_t_eq(trdvd_t_get(&self->s_trdvd), trdvd_t_get(&self->s_trdvd_ref))))))
-        {
-            /* report */
-            vs_finished = 1;
-        }
         if ((((*self->p_rst_n).cur == 1) & (self->s_r_tagc.cur != f_tagof_0(self, self->s_r_a.cur))))
         {
             /* report */
             vs_finished = 1;
         }
-        if ((((*self->p_rst_n).cur == 1) & (((self->s_rsp_ram.cur == 1) != ((uint32_t) self->s_st.cur == 6)) | ((self->s_bwd_ram.cur == 1) != ((uint32_t) self->s_st.cur == 15)))))
+        if ((((*self->p_rst_n).cur == 1) & (((self->s_rsp_ram.cur == 1) != ((uint32_t) self->s_st.cur == 6)) | ((self->s_bwd_ram.cur == 1) != ((uint32_t) self->s_st.cur == 22)))))
         {
             /* report */
             vs_finished = 1;
@@ -253,28 +335,28 @@ static void l2_63f42_p7(void *inst)
     }
 }
 
-static void l2_63f42_p8(void *inst)
+static void l2_63f42_p12(void *inst)
 {
     l2_63f42 *self = inst;
     if (vs_rising(&(*self->p_clk)))
     {
-        self->v8_v = self->s_dram.a[((int64_t) self->s_d_addr.cur) - 0].cur;
-        for (int64_t i_6 = INT64_C(0); i_6 <= INT64_C(7); i_6++)
+        self->v12_v = self->s_dram.a[((int64_t) self->s_d_addr.cur) - 0].cur;
+        for (int64_t i_8 = INT64_C(0); i_8 <= INT64_C(7); i_8++)
         {
-            if ((((self->s_d_we.cur >> ((i_6) - 0)) & 1) == 1))
+            if ((((self->s_d_we.cur >> ((i_8) - 0)) & 1) == 1))
             {
-                self->v8_v = (self->v8_v & ~(UINT64_C(0xFF) << ((INT64_C(8) * i_6)) + 0 - 0)) | (((uint64_t)(((self->s_d_din.cur >> (((INT64_C(8) * i_6)) + 0 - 0)) & UINT64_C(0xFF))) << ((INT64_C(8) * i_6)) + 0 - 0) & (UINT64_C(0xFF) << ((INT64_C(8) * i_6)) + 0 - 0));
+                self->v12_v = (self->v12_v & ~(UINT64_C(0xFF) << ((INT64_C(8) * i_8)) + 0 - 0)) | (((uint64_t)(((self->s_d_din.cur >> (((INT64_C(8) * i_8)) + 0 - 0)) & UINT64_C(0xFF))) << ((INT64_C(8) * i_8)) + 0 - 0) & (UINT64_C(0xFF) << ((INT64_C(8) * i_8)) + 0 - 0));
             }
         }
         if ((self->s_d_we.cur != UINT64_C(0x0)))
         {
-            vs_drive(&self->s_dram.a[((int64_t) self->s_d_addr.cur) - 0], self->v8_v);
+            vs_drive(&self->s_dram.a[((int64_t) self->s_d_addr.cur) - 0], self->v12_v);
         }
         vs_drive(&self->s_d_dout, self->s_dram.a[((int64_t) self->s_d_addr.cur) - 0].cur);
     }
 }
 
-static void l2_63f42_p9(void *inst)
+static void l2_63f42_p13(void *inst)
 {
     l2_63f42 *self = inst;
     if (vs_rising(&(*self->p_clk)))
@@ -306,15 +388,21 @@ static void l2_63f42_p9(void *inst)
             vs_drive(&self->s_r_flush, 0);
             vs_drive(&self->s_fprev, 0);
             vs_drive(&self->s_fbusy_s, 0);
+            vs_drive(&self->s_r_mnt, 0);
+            vs_drive(&self->s_mbusy_s, 0);
+            vs_drive(&self->s_mdone_s, 0);
+            vs_drive(&self->s_merr_s, 0);
         }
         else
         {
             vs_drive(&self->s_fprev, (*self->p_flush_req).cur);
+            vs_drive(&self->s_mdone_s, 0);
             vs_drive(&self->s_rsp_ram, 0);
             vs_drive(&self->s_bwd_ram, 0);
-            self->v9_set = f_setof_0(self, self->s_r_a.cur);
-            self->v9_word = (int64_t)((self->s_r_a.cur & UINT64_C(0x7)));
-            self->v9_tagv = f_tagof_0(self, self->s_r_a.cur);
+            self->v13_set = f_setof_0(self, self->s_r_a.cur);
+            vs_drive(&self->s_pl_r, self->s_plru.a[(self->v13_set) - 0].cur);
+            self->v13_word = (int64_t)((self->s_r_a.cur & UINT64_C(0x7)));
+            self->v13_tagv = f_tagof_0(self, self->s_r_a.cur);
             if (((*self->p_be_done).cur == 1))
             {
                 vs_drive(&self->s_done_seen, 1);
@@ -344,7 +432,17 @@ static void l2_63f42_p9(void *inst)
                     vs_drive(&self->s_twe, UINT64_C(0x0));
                     vs_drive(&self->s_d_we, UINT64_C(0x0));
                     vs_drive(&self->s_r_err, 0);
-                    if ((((*self->p_flush_req).cur == 1) & (self->s_fprev.cur == 0)))
+                    if ((self->s_mstart.cur == 1))
+                    {
+                        vs_drive(&self->s_r_mnt, 1);
+                        vs_drive(&self->s_r_flush, 1);
+                        vs_drive(&self->s_mbusy_s, 1);
+                        vs_drive(&self->s_m_op, (*self->p_mnt_op).cur);
+                        vs_drive(&self->s_m_first, (*self->p_mnt_first).cur);
+                        vs_drive(&self->s_m_last, (*self->p_mnt_last).cur);
+                        vs_drive(&self->s_st, 11);
+                    }
+                    else if ((((*self->p_flush_req).cur == 1) & (self->s_fprev.cur == 0)))
                     {
                         vs_drive(&self->s_r_flush, 1);
                         vs_drive(&self->s_fbusy_s, 1);
@@ -386,139 +484,136 @@ static void l2_63f42_p9(void *inst)
                 }
                 case 3:
                 {
-                    self->v9_hit = 0;
-                    self->v9_hw = INT64_C(0);
-                    self->v9_inv = 0;
-                    self->v9_vw = INT64_C(0);
-                    for (int64_t i_8 = INT64_C(0); i_8 <= (self->g_ways - INT64_C(1)); i_8++)
+                    self->v13_hit = 0;
+                    self->v13_hw = INT64_C(0);
+                    self->v13_inv = 0;
+                    self->v13_vw = INT64_C(0);
+                    for (int64_t i_10 = INT64_C(0); i_10 <= (self->g_ways - INT64_C(1)); i_10++)
                     {
-                        if (((((self->s_trdvd.a[(i_8) - 0].cur >> 1) & 1) == 1) & (self->s_trd.a[(i_8) - 0].cur == self->s_r_tagc.cur)))
+                        if (((((self->s_trdvd.a[(i_10) - 0].cur >> 1) & 1) == 1) & (self->s_trd.a[(i_10) - 0].cur == self->s_r_tagc.cur)))
                         {
-                            self->v9_hit = 1;
-                            self->v9_hw = i_8;
+                            self->v13_hit = 1;
+                            self->v13_hw = i_10;
                         }
                     }
-                    self->v9_pl = self->s_plru.a[(self->v9_set) - 0].cur;
-                    for (int64_t i_10 = (self->g_ways - INT64_C(1)); i_10 >= INT64_C(0); i_10--)
+                    self->v13_pl = self->s_pl_r.cur;
+                    for (int64_t i_12 = (self->g_ways - INT64_C(1)); i_12 >= INT64_C(0); i_12--)
                     {
-                        if ((((self->s_trdvd.a[(i_10) - 0].cur >> 1) & 1) == 0))
+                        if ((((self->s_trdvd.a[(i_12) - 0].cur >> 1) & 1) == 0))
                         {
-                            self->v9_inv = 1;
-                            self->v9_vw = i_10;
+                            self->v13_inv = 1;
+                            self->v13_vw = i_12;
                         }
                     }
-                    if (((self->v9_inv ^ UINT64_C(0x1)) & UINT64_C(0x1)))
+                    if (((self->v13_inv ^ UINT64_C(0x1)) & UINT64_C(0x1)))
                     {
                         if ((self->g_ways == INT64_C(4)))
                         {
-                            if ((((self->v9_pl >> 0) & 1) == 0))
+                            if ((((self->v13_pl >> 0) & 1) == 0))
                             {
-                                if ((((self->v9_pl >> 1) & 1) == 0))
+                                if ((((self->v13_pl >> 1) & 1) == 0))
                                 {
-                                    self->v9_vw = INT64_C(0);
+                                    self->v13_vw = INT64_C(0);
                                 }
                                 else
                                 {
-                                    self->v9_vw = INT64_C(1);
+                                    self->v13_vw = INT64_C(1);
                                 }
                             }
                             else
                             {
-                                if (((self->g_ways == INT64_C(4)) & (((self->v9_pl >> 2) & 1) == 0)))
+                                if (((self->g_ways == INT64_C(4)) & (((self->v13_pl >> 2) & 1) == 0)))
                                 {
-                                    self->v9_vw = INT64_C(2);
+                                    self->v13_vw = INT64_C(2);
                                 }
                                 else if ((self->g_ways == INT64_C(4)))
                                 {
-                                    self->v9_vw = INT64_C(3);
+                                    self->v13_vw = INT64_C(3);
                                 }
                             }
                         }
                         else if ((self->g_ways == INT64_C(2)))
                         {
-                            if ((((self->v9_pl >> 0) & 1) == 0))
+                            if ((((self->v13_pl >> 0) & 1) == 0))
                             {
-                                self->v9_vw = INT64_C(0);
+                                self->v13_vw = INT64_C(0);
                             }
                             else
                             {
-                                self->v9_vw = (self->g_ways - INT64_C(1));
+                                self->v13_vw = (self->g_ways - INT64_C(1));
                             }
                         }
                     }
                     if ((self->s_r_cl.cur == 0))
                     {
-                        self->v9_alloc = self->g_write_alloc_core;
+                        self->v13_alloc = self->g_write_alloc_core;
                     }
                     else
                     {
-                        self->v9_alloc = self->g_write_alloc_dma;
+                        self->v13_alloc = self->g_write_alloc_dma;
                     }
                     if ((self->s_r_byp.cur == 1))
                     {
-                        vs_drive(&self->s_st, 23);
+                        vs_drive(&self->s_st, 30);
                     }
-                    else if (self->v9_hit)
+                    else if (self->v13_hit)
                     {
-                        vs_drive(&self->s_r_w, (uint64_t)(self->v9_hw));
-                        vs_drive(&self->s_next_after, 0);
+                        vs_drive(&self->s_r_w, (uint64_t)(self->v13_hw));
                         vs_drive(&self->s_st, 4);
                     }
                     else
                     {
-                        vs_drive(&self->s_r_w, (uint64_t)(self->v9_vw));
-                        vs_drive(&self->s_r_vvalid, ((self->s_trdvd.a[(self->v9_vw) - 0].cur >> 1) & 1));
-                        vs_drive(&self->s_r_vdirty, ((self->s_trdvd.a[(self->v9_vw) - 0].cur >> 0) & 1));
-                        vs_drive(&self->s_r_vtag, self->s_trd.a[(self->v9_vw) - 0].cur);
+                        vs_drive(&self->s_r_w, (uint64_t)(self->v13_vw));
+                        vs_drive(&self->s_r_vtag, self->s_trd.a[(self->v13_vw) - 0].cur);
                         vs_drive(&self->s_k, (uint64_t)(INT64_C(0)));
-                        if (((self->s_r_we.cur == 1) & ((self->v9_alloc ^ UINT64_C(0x1)) & UINT64_C(0x1))))
+                        if (((self->s_r_we.cur == 1) & ((self->v13_alloc ^ UINT64_C(0x1)) & UINT64_C(0x1))))
                         {
-                            vs_drive(&self->s_st, 23);
+                            vs_drive(&self->s_st, 30);
                         }
                         else if ((((self->s_r_we.cur == 0) & (self->s_r_cl.cur == 1)) & ((self->g_read_alloc_dma ^ UINT64_C(0x1)) & UINT64_C(0x1))))
                         {
-                            vs_drive(&self->s_st, 23);
+                            vs_drive(&self->s_st, 30);
                         }
-                        else if (((((self->s_trdvd.a[(self->v9_vw) - 0].cur >> 1) & 1) == 1) & (((self->s_trdvd.a[(self->v9_vw) - 0].cur >> 0) & 1) == 1)))
+                        else if (((((self->s_trdvd.a[(self->v13_vw) - 0].cur >> 1) & 1) == 1) & (((self->s_trdvd.a[(self->v13_vw) - 0].cur >> 0) & 1) == 1)))
                         {
-                            vs_drive(&self->s_st, 11);
+                            vs_drive(&self->s_st, 18);
                         }
                         else
                         {
-                            vs_drive(&self->s_st, 18);
+                            vs_drive(&self->s_st, 25);
                         }
                     }
                     break;
                 }
                 case 4:
                 {
-                    self->v9_pl = self->s_plru.a[(self->v9_set) - 0].cur;
+                    self->v13_pl = self->s_plru.a[(self->v13_set) - 0].cur;
                     if ((self->g_ways == INT64_C(4)))
                     {
                         switch ((int64_t) self->s_r_w.cur)
                         {
                             case INT64_C(0):
                             {
-                                self->v9_pl = (self->v9_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(1) << 0) & (UINT64_C(0x1) << 0));
-                                self->v9_pl = (self->v9_pl & ~(UINT64_C(0x1) << 1)) | (((uint64_t)(1) << 1) & (UINT64_C(0x1) << 1));
+                                self->v13_pl = (self->v13_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(1) << 0) & (UINT64_C(0x1) << 0));
+                                self->v13_pl = (self->v13_pl & ~(UINT64_C(0x1) << 1)) | (((uint64_t)(1) << 1) & (UINT64_C(0x1) << 1));
                                 break;
                             }
                             case INT64_C(1):
                             {
-                                self->v9_pl = (self->v9_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(1) << 0) & (UINT64_C(0x1) << 0));
-                                self->v9_pl = (self->v9_pl & ~(UINT64_C(0x1) << 1)) | (((uint64_t)(0) << 1) & (UINT64_C(0x1) << 1));
+                                self->v13_pl = (self->v13_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(1) << 0) & (UINT64_C(0x1) << 0));
+                                self->v13_pl = (self->v13_pl & ~(UINT64_C(0x1) << 1)) | (((uint64_t)(0) << 1) & (UINT64_C(0x1) << 1));
                                 break;
                             }
                             case INT64_C(2):
                             {
-                                self->v9_pl = (self->v9_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(0) << 0) & (UINT64_C(0x1) << 0));
-                                self->v9_pl = (self->v9_pl & ~(UINT64_C(0x1) << 2)) | (((uint64_t)(1) << 2) & (UINT64_C(0x1) << 2));
+                                self->v13_pl = (self->v13_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(0) << 0) & (UINT64_C(0x1) << 0));
+                                self->v13_pl = (self->v13_pl & ~(UINT64_C(0x1) << 2)) | (((uint64_t)(1) << 2) & (UINT64_C(0x1) << 2));
                                 break;
                             }
                             default:
                             {
-                                self->v9_pl = (self->v9_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(0) << 0) & (UINT64_C(0x1) << 0));
-                                self->v9_pl = (self->v9_pl & ~(UINT64_C(0x1) << 2)) | (((uint64_t)(0) << 2) & (UINT64_C(0x1) << 2));
+                                self->v13_pl = (self->v13_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(0) << 0) & (UINT64_C(0x1) << 0));
+                                self->v13_pl = (self->v13_pl & ~(UINT64_C(0x1) << 2)) | (((uint64_t)(0) << 2) & (UINT64_C(0x1) << 2));
                                 break;
                             }
                         }
@@ -527,15 +622,15 @@ static void l2_63f42_p9(void *inst)
                     {
                         if (((int64_t) self->s_r_w.cur == INT64_C(0)))
                         {
-                            self->v9_pl = (self->v9_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(1) << 0) & (UINT64_C(0x1) << 0));
+                            self->v13_pl = (self->v13_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(1) << 0) & (UINT64_C(0x1) << 0));
                         }
                         else
                         {
-                            self->v9_pl = (self->v9_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(0) << 0) & (UINT64_C(0x1) << 0));
+                            self->v13_pl = (self->v13_pl & ~(UINT64_C(0x1) << 0)) | (((uint64_t)(0) << 0) & (UINT64_C(0x1) << 0));
                         }
                     }
-                    vs_drive(&self->s_plru.a[(self->v9_set) - 0], self->v9_pl);
-                    vs_drive(&self->s_d_addr, (uint64_t)(((((self->v9_set * self->g_ways) + (int64_t) self->s_r_w.cur) * (INT64_C(8))) + self->v9_word)));
+                    vs_drive(&self->s_plru.a[(self->v13_set) - 0], self->v13_pl);
+                    vs_drive(&self->s_d_addr, (uint64_t)(((((self->v13_set * self->g_ways) + (int64_t) self->s_r_w.cur) * (INT64_C(8))) + self->v13_word)));
                     if ((self->s_r_we.cur == 0))
                     {
                         vs_drive(&self->s_d_we, UINT64_C(0x0));
@@ -546,7 +641,7 @@ static void l2_63f42_p9(void *inst)
                         vs_drive(&self->s_d_we, self->s_r_mask.cur);
                         vs_drive(&self->s_d_din, self->s_r_wd.cur);
                         vs_drive_bits(&self->s_twe, (3 - ((int64_t) self->s_r_w.cur)), (UINT64_C(1)), 1);
-                        vs_drive(&self->s_twtag, self->v9_tagv);
+                        vs_drive(&self->s_twtag, self->v13_tagv);
                         vs_drive(&self->s_twvd, UINT64_C(0x3));
                         vs_drive(&self->s_st, 7);
                     }
@@ -583,15 +678,129 @@ static void l2_63f42_p9(void *inst)
                     vs_drive(&self->s_st, 9);
                     break;
                 }
+                case 11:
+                {
+                    vs_drive(&self->s_m_span, ((self->s_m_last.cur - self->s_m_first.cur) & UINT64_C(0x3FFFFFFF)));
+                    vs_drive(&self->s_st, 12);
+                    break;
+                }
+                case 12:
+                {
+                    if ((self->s_m_span.cur >= ((uint64_t)((((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)) - INT64_C(1)) & UINT64_C(0x3FFFFFFF))))
+                    {
+                        vs_drive(&self->s_mcnt, (uint64_t)((((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways))));
+                    }
+                    else
+                    {
+                        vs_drive(&self->s_mcnt, (uint64_t)(((int64_t)(self->s_m_span.cur) + INT64_C(1))));
+                    }
+                    vs_drive(&self->s_fset, (uint64_t)(f_setofl_0(self, self->s_m_first.cur)));
+                    vs_drive(&self->s_tset, (uint64_t)(f_setofl_0(self, self->s_m_first.cur)));
+                    vs_drive(&self->s_fway, (uint64_t)(INT64_C(0)));
+                    vs_drive(&self->s_st, 8);
+                    break;
+                }
+                case 13:
+                {
+                    if ((self->s_m_la.cur >= self->s_m_first.cur))
+                    {
+                        vs_drive(&self->s_m_ge, 1);
+                    }
+                    else
+                    {
+                        vs_drive(&self->s_m_ge, 0);
+                    }
+                    if ((self->s_m_la.cur <= self->s_m_last.cur))
+                    {
+                        vs_drive(&self->s_m_le, 1);
+                    }
+                    else
+                    {
+                        vs_drive(&self->s_m_le, 0);
+                    }
+                    vs_drive(&self->s_st, 14);
+                    break;
+                }
+                case 15:
+                {
+                    vs_drive(&self->s_be_cmd_s, 1);
+                    vs_drive(&(*self->p_be_we), 1);
+                    vs_drive(&(*self->p_be_addr), UINT64_C(0x0));
+                    vs_drive(&(*self->p_be_nw), UINT64_C(0x0));
+                    vs_drive(&(*self->p_be_mask), UINT64_C(0xFF));
+                    vs_drive(&self->s_done_seen, 0);
+                    vs_drive(&self->s_done_err, 0);
+                    vs_drive(&self->s_st, 16);
+                    break;
+                }
+                case 16:
+                {
+                    if (((*self->p_be_cmd_ready).cur == 1))
+                    {
+                        vs_drive(&self->s_be_cmd_s, 0);
+                        vs_drive(&self->s_st, 17);
+                    }
+                    break;
+                }
+                case 17:
+                {
+                    if (((self->s_done_seen.cur == 1) | ((*self->p_be_done).cur == 1)))
+                    {
+                        vs_drive(&self->s_r_flush, 0);
+                        vs_drive(&self->s_r_mnt, 0);
+                        vs_drive(&self->s_mbusy_s, 0);
+                        vs_drive(&self->s_mdone_s, 1);
+                        if ((((((*self->p_be_done).cur == 1) & ((*self->p_be_err).cur == 1)) | (self->s_done_err.cur == 1)) | (self->s_r_err.cur == 1)))
+                        {
+                            vs_drive(&self->s_merr_s, 1);
+                        }
+                        else
+                        {
+                            vs_drive(&self->s_merr_s, 0);
+                        }
+                        vs_drive(&self->s_st, 1);
+                    }
+                    break;
+                }
+                case 14:
+                {
+                    vs_drive(&self->s_st, 10);
+                    if ((((self->s_m_v.cur == 1) & (self->s_m_ge.cur == 1)) & (self->s_m_le.cur == 1)))
+                    {
+                        if ((self->s_m_op.cur == UINT64_C(0x2)))
+                        {
+                            vs_drive_bits(&self->s_twe, (3 - ((int64_t) self->s_fway.cur)), (UINT64_C(1)), 1);
+                            vs_drive(&self->s_twtag, self->s_m_tag.cur);
+                            vs_drive(&self->s_twvd, UINT64_C(0x0));
+                        }
+                        else if ((self->s_m_d.cur == 1))
+                        {
+                            vs_drive(&self->s_r_w, (uint64_t)((int64_t) self->s_fway.cur));
+                            vs_drive(&self->s_r_vtag, self->s_m_tag.cur);
+                            vs_drive(&self->s_r_a, f_addrof_0(self, self->s_m_tag.cur, (int64_t) self->s_fset.cur, INT64_C(0)));
+                            vs_drive(&self->s_r_tagc, self->s_m_tag.cur);
+                            vs_drive(&self->s_st, 18);
+                        }
+                    }
+                    break;
+                }
                 case 9:
                 {
-                    if (((((self->s_trdvd.a[((int64_t) self->s_fway.cur) - 0].cur >> 1) & 1) == 1) & (((self->s_trdvd.a[((int64_t) self->s_fway.cur) - 0].cur >> 0) & 1) == 1)))
+                    if ((self->s_r_mnt.cur == 1))
+                    {
+                        vs_drive(&self->s_m_la, f_lineof_0(self, self->s_trd.a[((int64_t) self->s_fway.cur) - 0].cur, (int64_t) self->s_fset.cur));
+                        vs_drive(&self->s_m_tag, self->s_trd.a[((int64_t) self->s_fway.cur) - 0].cur);
+                        vs_drive(&self->s_m_v, ((self->s_trdvd.a[((int64_t) self->s_fway.cur) - 0].cur >> 1) & 1));
+                        vs_drive(&self->s_m_d, ((self->s_trdvd.a[((int64_t) self->s_fway.cur) - 0].cur >> 0) & 1));
+                        vs_drive(&self->s_st, 13);
+                    }
+                    else if (((((self->s_trdvd.a[((int64_t) self->s_fway.cur) - 0].cur >> 1) & 1) == 1) & (((self->s_trdvd.a[((int64_t) self->s_fway.cur) - 0].cur >> 0) & 1) == 1)))
                     {
                         vs_drive(&self->s_r_w, (uint64_t)((int64_t) self->s_fway.cur));
                         vs_drive(&self->s_r_vtag, self->s_trd.a[((int64_t) self->s_fway.cur) - 0].cur);
                         vs_drive(&self->s_r_a, f_addrof_0(self, self->s_trd.a[((int64_t) self->s_fway.cur) - 0].cur, (int64_t) self->s_fset.cur, INT64_C(0)));
                         vs_drive(&self->s_r_tagc, self->s_trd.a[((int64_t) self->s_fway.cur) - 0].cur);
-                        vs_drive(&self->s_st, 11);
+                        vs_drive(&self->s_st, 18);
                     }
                     else
                     {
@@ -602,19 +811,51 @@ static void l2_63f42_p9(void *inst)
                 case 10:
                 {
                     vs_drive(&self->s_twe, UINT64_C(0x0));
-                    if (((int64_t) self->s_fway.cur == (self->g_ways - INT64_C(1))))
+                    if (((self->s_r_mnt.cur == 1) & (self->s_r_err.cur == 1)))
+                    {
+                        vs_drive(&self->s_r_flush, 0);
+                        vs_drive(&self->s_r_mnt, 0);
+                        vs_drive(&self->s_mbusy_s, 0);
+                        vs_drive(&self->s_mdone_s, 1);
+                        vs_drive(&self->s_merr_s, 1);
+                        vs_drive(&self->s_st, 1);
+                    }
+                    else if (((int64_t) self->s_fway.cur == (self->g_ways - INT64_C(1))))
                     {
                         vs_drive(&self->s_fway, (uint64_t)(INT64_C(0)));
-                        if (((int64_t) self->s_fset.cur == ((((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)) - INT64_C(1))))
+                        if ((((self->s_r_mnt.cur == 1) & (self->s_m_op.cur == UINT64_C(0x1))) & ((int64_t) self->s_mcnt.cur == INT64_C(1))))
+                        {
+                            vs_drive(&self->s_st, 15);
+                        }
+                        else if ((((self->s_r_mnt.cur == 0) & ((int64_t) self->s_fset.cur == ((((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)) - INT64_C(1)))) | ((self->s_r_mnt.cur == 1) & ((int64_t) self->s_mcnt.cur == INT64_C(1)))))
                         {
                             vs_drive(&self->s_r_flush, 0);
                             vs_drive(&self->s_fbusy_s, 0);
+                            if ((self->s_r_mnt.cur == 1))
+                            {
+                                vs_drive(&self->s_r_mnt, 0);
+                                vs_drive(&self->s_mbusy_s, 0);
+                                vs_drive(&self->s_mdone_s, 1);
+                                vs_drive(&self->s_merr_s, 0);
+                            }
                             vs_drive(&self->s_st, 1);
                         }
                         else
                         {
-                            vs_drive(&self->s_fset, (uint64_t)(((int64_t) self->s_fset.cur + INT64_C(1))));
-                            vs_drive(&self->s_tset, (uint64_t)(((int64_t) self->s_fset.cur + INT64_C(1))));
+                            if (((int64_t) self->s_fset.cur == ((((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)) - INT64_C(1))))
+                            {
+                                vs_drive(&self->s_fset, (uint64_t)(INT64_C(0)));
+                                vs_drive(&self->s_tset, (uint64_t)(INT64_C(0)));
+                            }
+                            else
+                            {
+                                vs_drive(&self->s_fset, (uint64_t)(((int64_t) self->s_fset.cur + INT64_C(1))));
+                                vs_drive(&self->s_tset, (uint64_t)(((int64_t) self->s_fset.cur + INT64_C(1))));
+                            }
+                            if ((self->s_r_mnt.cur == 1))
+                            {
+                                vs_drive(&self->s_mcnt, (uint64_t)(((int64_t) self->s_mcnt.cur - INT64_C(1))));
+                            }
                             vs_drive(&self->s_st, 8);
                         }
                     }
@@ -625,96 +866,15 @@ static void l2_63f42_p9(void *inst)
                     }
                     break;
                 }
-                case 11:
-                {
-                    vs_drive(&self->s_be_cmd_s, 1);
-                    vs_drive(&(*self->p_be_we), 1);
-                    vs_drive(&(*self->p_be_addr), f_addrof_0(self, self->s_r_vtag.cur, self->v9_set, INT64_C(0)));
-                    vs_drive(&(*self->p_be_nw), UINT64_C(0x8));
-                    vs_drive(&(*self->p_be_mask), UINT64_C(0xFF));
-                    vs_drive(&self->s_done_seen, 0);
-                    vs_drive(&self->s_done_err, 0);
-                    vs_drive(&self->s_st, 12);
-                    break;
-                }
-                case 12:
-                {
-                    if (((*self->p_be_cmd_ready).cur == 1))
-                    {
-                        vs_drive(&self->s_be_cmd_s, 0);
-                        vs_drive(&self->s_k, (uint64_t)(INT64_C(0)));
-                        vs_drive(&self->s_st, 13);
-                    }
-                    break;
-                }
-                case 13:
-                {
-                    vs_drive(&self->s_d_addr, (uint64_t)(((((self->v9_set * self->g_ways) + (int64_t) self->s_r_w.cur) * (INT64_C(8))) + (int64_t) self->s_k.cur)));
-                    vs_drive(&self->s_d_we, UINT64_C(0x0));
-                    vs_drive(&self->s_st, 14);
-                    break;
-                }
-                case 14:
-                {
-                    vs_drive(&self->s_bwd_ram, 1);
-                    vs_drive(&self->s_st, 15);
-                    break;
-                }
-                case 15:
-                {
-                    vs_drive(&self->s_be_wdv_s, 1);
-                    vs_drive(&self->s_st, 16);
-                    break;
-                }
-                case 16:
-                {
-                    if (((*self->p_be_wd_ready).cur == 1))
-                    {
-                        vs_drive(&self->s_be_wdv_s, 0);
-                        if (((int64_t) self->s_k.cur == ((INT64_C(8)) - INT64_C(1))))
-                        {
-                            vs_drive(&self->s_st, 17);
-                        }
-                        else
-                        {
-                            vs_drive(&self->s_k, (uint64_t)(((int64_t) self->s_k.cur + INT64_C(1))));
-                            vs_drive(&self->s_st, 13);
-                        }
-                    }
-                    break;
-                }
-                case 17:
-                {
-                    if (((self->s_done_seen.cur == 1) | ((*self->p_be_done).cur == 1)))
-                    {
-                        if (((*self->p_be_err).cur == 1))
-                        {
-                            vs_drive(&self->s_r_err, 1);
-                        }
-                        if ((self->s_r_flush.cur == 1))
-                        {
-                            vs_drive_bits(&self->s_twe, (3 - ((int64_t) self->s_r_w.cur)), (UINT64_C(1)), 1);
-                            vs_drive(&self->s_twtag, self->s_r_vtag.cur);
-                            vs_drive(&self->s_twvd, UINT64_C(0x2));
-                            vs_drive(&self->s_st, 10);
-                        }
-                        else
-                        {
-                            vs_drive(&self->s_st, 18);
-                        }
-                    }
-                    break;
-                }
                 case 18:
                 {
                     vs_drive(&self->s_be_cmd_s, 1);
-                    vs_drive(&(*self->p_be_we), 0);
-                    vs_drive(&(*self->p_be_addr), f_addrof_0(self, self->v9_tagv, self->v9_set, INT64_C(0)));
+                    vs_drive(&(*self->p_be_we), 1);
+                    vs_drive(&(*self->p_be_addr), f_addrof_0(self, self->s_r_vtag.cur, self->v13_set, INT64_C(0)));
                     vs_drive(&(*self->p_be_nw), UINT64_C(0x8));
                     vs_drive(&(*self->p_be_mask), UINT64_C(0xFF));
                     vs_drive(&self->s_done_seen, 0);
                     vs_drive(&self->s_done_err, 0);
-                    vs_drive(&self->s_k, (uint64_t)(INT64_C(0)));
                     vs_drive(&self->s_st, 19);
                     break;
                 }
@@ -723,32 +883,118 @@ static void l2_63f42_p9(void *inst)
                     if (((*self->p_be_cmd_ready).cur == 1))
                     {
                         vs_drive(&self->s_be_cmd_s, 0);
+                        vs_drive(&self->s_k, (uint64_t)(INT64_C(0)));
                         vs_drive(&self->s_st, 20);
                     }
                     break;
                 }
                 case 20:
                 {
+                    vs_drive(&self->s_d_addr, (uint64_t)(((((self->v13_set * self->g_ways) + (int64_t) self->s_r_w.cur) * (INT64_C(8))) + (int64_t) self->s_k.cur)));
                     vs_drive(&self->s_d_we, UINT64_C(0x0));
-                    if ((((self->s_done_seen.cur == 1) | ((*self->p_be_done).cur == 1)) & ((int64_t) self->s_k.cur != (INT64_C(8)))))
+                    vs_drive(&self->s_st, 21);
+                    break;
+                }
+                case 21:
+                {
+                    vs_drive(&self->s_bwd_ram, 1);
+                    vs_drive(&self->s_st, 22);
+                    break;
+                }
+                case 22:
+                {
+                    vs_drive(&self->s_be_wdv_s, 1);
+                    vs_drive(&self->s_st, 23);
+                    break;
+                }
+                case 23:
+                {
+                    if (((*self->p_be_wd_ready).cur == 1))
+                    {
+                        vs_drive(&self->s_be_wdv_s, 0);
+                        if (((int64_t) self->s_k.cur == ((INT64_C(8)) - INT64_C(1))))
+                        {
+                            vs_drive(&self->s_st, 24);
+                        }
+                        else
+                        {
+                            vs_drive(&self->s_k, (uint64_t)(((int64_t) self->s_k.cur + INT64_C(1))));
+                            vs_drive(&self->s_st, 20);
+                        }
+                    }
+                    break;
+                }
+                case 24:
+                {
+                    if (((self->s_done_seen.cur == 1) | ((*self->p_be_done).cur == 1)))
+                    {
+                        if (((*self->p_be_err).cur == 1))
+                        {
+                            vs_drive(&self->s_r_err, 1);
+                        }
+                        if ((((self->s_r_flush.cur == 1) & (self->s_r_mnt.cur == 1)) & ((((*self->p_be_done).cur == 1) & ((*self->p_be_err).cur == 1)) | (self->s_done_err.cur == 1))))
+                        {
+                            vs_drive(&self->s_r_err, 1);
+                            vs_drive(&self->s_st, 10);
+                        }
+                        else if ((self->s_r_flush.cur == 1))
+                        {
+                            vs_drive_bits(&self->s_twe, (3 - ((int64_t) self->s_r_w.cur)), (UINT64_C(1)), 1);
+                            vs_drive(&self->s_twtag, self->s_r_vtag.cur);
+                            vs_drive(&self->s_twvd, UINT64_C(0x2));
+                            vs_drive(&self->s_st, 10);
+                        }
+                        else
+                        {
+                            vs_drive(&self->s_st, 25);
+                        }
+                    }
+                    break;
+                }
+                case 25:
+                {
+                    vs_drive(&self->s_be_cmd_s, 1);
+                    vs_drive(&(*self->p_be_we), 0);
+                    vs_drive(&(*self->p_be_addr), f_addrof_0(self, self->v13_tagv, self->v13_set, INT64_C(0)));
+                    vs_drive(&(*self->p_be_nw), UINT64_C(0x8));
+                    vs_drive(&(*self->p_be_mask), UINT64_C(0xFF));
+                    vs_drive(&self->s_done_seen, 0);
+                    vs_drive(&self->s_done_err, 0);
+                    vs_drive(&self->s_k, (uint64_t)(INT64_C(0)));
+                    vs_drive(&self->s_st, 26);
+                    break;
+                }
+                case 26:
+                {
+                    if (((*self->p_be_cmd_ready).cur == 1))
+                    {
+                        vs_drive(&self->s_be_cmd_s, 0);
+                        vs_drive(&self->s_st, 27);
+                    }
+                    break;
+                }
+                case 27:
+                {
+                    vs_drive(&self->s_d_we, UINT64_C(0x0));
+                    if (((self->s_done_seen.cur == 1) | ((*self->p_be_done).cur == 1)))
                     {
                         vs_drive(&self->s_r_err, 1);
-                        vs_drive(&self->s_st, 21);
+                        vs_drive(&self->s_st, 28);
                     }
                     else if (((*self->p_be_rd_valid).cur == 1))
                     {
-                        vs_drive(&self->s_d_addr, (uint64_t)(((((self->v9_set * self->g_ways) + (int64_t) self->s_r_w.cur) * (INT64_C(8))) + (int64_t) self->s_k.cur)));
+                        vs_drive(&self->s_d_addr, (uint64_t)(((((self->v13_set * self->g_ways) + (int64_t) self->s_r_w.cur) * (INT64_C(8))) + (int64_t) self->s_k.cur)));
                         vs_drive(&self->s_d_din, (*self->p_be_rd_data).cur);
                         vs_drive(&self->s_d_we, UINT64_C(0xFF));
                         vs_drive(&self->s_k, (uint64_t)(((int64_t) self->s_k.cur + INT64_C(1))));
                         if (((int64_t) self->s_k.cur == ((INT64_C(8)) - INT64_C(1))))
                         {
-                            vs_drive(&self->s_st, 21);
+                            vs_drive(&self->s_st, 28);
                         }
                     }
                     break;
                 }
-                case 21:
+                case 28:
                 {
                     vs_drive(&self->s_d_we, UINT64_C(0x0));
                     if (((self->s_done_seen.cur == 1) | ((*self->p_be_done).cur == 1)))
@@ -758,7 +1004,7 @@ static void l2_63f42_p9(void *inst)
                             vs_drive(&self->s_r_err, 1);
                         }
                         vs_drive_bits(&self->s_twe, (3 - ((int64_t) self->s_r_w.cur)), (UINT64_C(1)), 1);
-                        vs_drive(&self->s_twtag, self->v9_tagv);
+                        vs_drive(&self->s_twtag, self->v13_tagv);
                         if (((((*self->p_be_err).cur == 1) | (self->s_done_err.cur == 1)) | (self->s_r_err.cur == 1)))
                         {
                             vs_drive(&self->s_twvd, UINT64_C(0x0));
@@ -767,11 +1013,11 @@ static void l2_63f42_p9(void *inst)
                         {
                             vs_drive(&self->s_twvd, UINT64_C(0x2));
                         }
-                        vs_drive(&self->s_st, 22);
+                        vs_drive(&self->s_st, 29);
                     }
                     break;
                 }
-                case 22:
+                case 29:
                 {
                     vs_drive(&self->s_twe, UINT64_C(0x0));
                     if ((self->s_r_err.cur == 1))
@@ -785,12 +1031,11 @@ static void l2_63f42_p9(void *inst)
                     }
                     else
                     {
-                        vs_drive(&self->s_next_after, 1);
                         vs_drive(&self->s_st, 4);
                     }
                     break;
                 }
-                case 23:
+                case 30:
                 {
                     if ((self->s_r_we.cur == 1))
                     {
@@ -803,10 +1048,10 @@ static void l2_63f42_p9(void *inst)
                     vs_drive(&(*self->p_be_mask), self->s_r_mask.cur);
                     vs_drive(&self->s_done_seen, 0);
                     vs_drive(&self->s_done_err, 0);
-                    vs_drive(&self->s_st, 24);
+                    vs_drive(&self->s_st, 31);
                     break;
                 }
-                case 24:
+                case 31:
                 {
                     if (((*self->p_be_cmd_ready).cur == 1))
                     {
@@ -816,39 +1061,39 @@ static void l2_63f42_p9(void *inst)
                             vs_drive(&self->s_be_wdv_s, 1);
                             vs_drive(&self->s_bwd_ot, self->s_r_wd.cur);
                             vs_drive(&self->s_bwd_sel, 0);
-                            vs_drive(&self->s_st, 25);
+                            vs_drive(&self->s_st, 32);
                         }
                         else
                         {
-                            vs_drive(&self->s_st, 26);
+                            vs_drive(&self->s_st, 33);
                         }
                     }
                     break;
                 }
-                case 25:
+                case 32:
                 {
                     if (((*self->p_be_wd_ready).cur == 1))
                     {
                         vs_drive(&self->s_be_wdv_s, 0);
-                        vs_drive(&self->s_st, 27);
+                        vs_drive(&self->s_st, 34);
                     }
                     break;
                 }
-                case 26:
+                case 33:
                 {
                     if (((*self->p_be_rd_valid).cur == 1))
                     {
                         vs_drive(&self->s_r_data, (*self->p_be_rd_data).cur);
-                        vs_drive(&self->s_st, 27);
+                        vs_drive(&self->s_st, 34);
                     }
                     else if (((self->s_done_seen.cur == 1) | ((*self->p_be_done).cur == 1)))
                     {
                         vs_drive(&self->s_r_err, 1);
-                        vs_drive(&self->s_st, 27);
+                        vs_drive(&self->s_st, 34);
                     }
                     break;
                 }
-                case 27:
+                case 34:
                 {
                     if (((self->s_done_seen.cur == 1) | ((*self->p_be_done).cur == 1)))
                     {
@@ -876,7 +1121,7 @@ static void l2_63f42_p9(void *inst)
     }
 }
 
-static void l2_63f42_p10(void *inst)
+static void l2_63f42_p14(void *inst)
 {
     l2_63f42 *self = inst;
     if ((self->s_rsp_sel.cur == 1))
@@ -889,7 +1134,7 @@ static void l2_63f42_p10(void *inst)
     }
 }
 
-static void l2_63f42_p11(void *inst)
+static void l2_63f42_p15(void *inst)
 {
     l2_63f42 *self = inst;
     if ((self->s_bwd_sel.cur == 1))
@@ -902,7 +1147,7 @@ static void l2_63f42_p11(void *inst)
     }
 }
 
-void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_size_kb, int64_t g_ways, uint64_t g_write_alloc_core, uint64_t g_write_alloc_dma, uint64_t g_read_alloc_dma, vs_sig *clk, vs_sig *rst_n, vs_sig *ready, vs_sig *flush_req, vs_sig *flush_busy, vs_sig *c_req, vs_sig *c_rdy, vs_sig *c_we, vs_sig *c_byp, vs_sig *c_addr0, vs_sig *c_addr1, vs_sig *c_wdata0, vs_sig *c_wdata1, vs_sig *c_mask0, vs_sig *c_mask1, vs_sig *rsp_valid, vs_sig *rsp_cl, vs_sig *rsp_data, vs_sig *rsp_err, vs_sig *be_cmd_valid, vs_sig *be_cmd_ready, vs_sig *be_we, vs_sig *be_addr, vs_sig *be_nw, vs_sig *be_mask, vs_sig *be_wd_valid, vs_sig *be_wd_ready, vs_sig *be_wd_data, vs_sig *be_rd_valid, vs_sig *be_rd_data, vs_sig *be_done, vs_sig *be_err)
+void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_size_kb, int64_t g_ways, uint64_t g_write_alloc_core, uint64_t g_write_alloc_dma, uint64_t g_read_alloc_dma, vs_sig *clk, vs_sig *rst_n, vs_sig *ready, vs_sig *flush_req, vs_sig *flush_busy, vs_sig *c_req, vs_sig *c_rdy, vs_sig *c_we, vs_sig *c_byp, vs_sig *c_addr0, vs_sig *c_addr1, vs_sig *c_wdata0, vs_sig *c_wdata1, vs_sig *c_mask0, vs_sig *c_mask1, vs_sig *rsp_valid, vs_sig *rsp_cl, vs_sig *rsp_data, vs_sig *rsp_err, vs_sig *be_cmd_valid, vs_sig *be_cmd_ready, vs_sig *be_we, vs_sig *be_addr, vs_sig *be_nw, vs_sig *be_mask, vs_sig *be_wd_valid, vs_sig *be_wd_ready, vs_sig *be_wd_data, vs_sig *be_rd_valid, vs_sig *be_rd_data, vs_sig *be_done, vs_sig *be_err, vs_sig *mnt_req, vs_sig *mnt_op, vs_sig *mnt_first, vs_sig *mnt_last, vs_sig *mnt_busy, vs_sig *mnt_done, vs_sig *mnt_err)
 {
     (void) path;
     self->g_size_kb = g_size_kb;
@@ -942,6 +1187,13 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
     self->p_be_rd_data = be_rd_data;
     self->p_be_done = be_done;
     self->p_be_err = be_err;
+    self->p_mnt_req = mnt_req;
+    self->p_mnt_op = mnt_op;
+    self->p_mnt_first = mnt_first;
+    self->p_mnt_last = mnt_last;
+    self->p_mnt_busy = mnt_busy;
+    self->p_mnt_done = mnt_done;
+    self->p_mnt_err = mnt_err;
     vs_register_signal(k, &self->s_st, (uint64_t) (0));
     vs_name(k, &self->s_st, path, "st", 32);
     vs_register_signal(k, &self->s_tset, (uint64_t) (INT64_C(0)));
@@ -958,8 +1210,6 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
     vs_name(k, &self->s_tra, path, "tra", 64);
     trd_t_register(k, &self->s_trd1, trd_t_fill(UINT64_C(0x0)));
     trdvd_t_register(k, &self->s_trdvd1, trdvd_t_fill(UINT64_C(0x0)));
-    trd_t_register(k, &self->s_trd_ref, trd_t_fill(UINT64_C(0x0)));
-    trdvd_t_register(k, &self->s_trdvd_ref, trdvd_t_fill(UINT64_C(0x0)));
     vs_register_signal(k, &self->s_r_tagc, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_r_tagc, path, "r_tagc", 20);
     dram_t_register(k, &self->s_dram, dram_t_zero());
@@ -988,6 +1238,8 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
     vs_register_signal(k, &self->s_bwd_sel, (uint64_t) (0));
     vs_name(k, &self->s_bwd_sel, path, "bwd_sel", 1);
     plru_t_register(k, &self->s_plru, plru_t_fill(UINT64_C(0x0)));
+    vs_register_signal(k, &self->s_pl_r, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_pl_r, path, "pl_r", 3);
     vs_register_signal(k, &self->s_r_cl, (uint64_t) (0));
     vs_name(k, &self->s_r_cl, path, "r_cl", 1);
     vs_register_signal(k, &self->s_r_we, (uint64_t) (0));
@@ -1004,10 +1256,6 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
     vs_name(k, &self->s_r_w, path, "r_w", 64);
     vs_register_signal(k, &self->s_r_vtag, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_r_vtag, path, "r_vtag", 20);
-    vs_register_signal(k, &self->s_r_vdirty, (uint64_t) (0));
-    vs_name(k, &self->s_r_vdirty, path, "r_vdirty", 1);
-    vs_register_signal(k, &self->s_r_vvalid, (uint64_t) (0));
-    vs_name(k, &self->s_r_vvalid, path, "r_vvalid", 1);
     vs_register_signal(k, &self->s_r_err, (uint64_t) (0));
     vs_name(k, &self->s_r_err, path, "r_err", 1);
     vs_register_signal(k, &self->s_r_data, (uint64_t) (UINT64_C(0x0)));
@@ -1026,8 +1274,6 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
     vs_name(k, &self->s_fset, path, "fset", 64);
     vs_register_signal(k, &self->s_fway, (uint64_t) (INT64_C(0)));
     vs_name(k, &self->s_fway, path, "fway", 64);
-    vs_register_signal(k, &self->s_next_after, (uint64_t) (0));
-    vs_name(k, &self->s_next_after, path, "next_after", 1);
     vs_register_signal(k, &self->s_be_cmd_s, (uint64_t) (0));
     vs_name(k, &self->s_be_cmd_s, path, "be_cmd_s", 1);
     vs_register_signal(k, &self->s_be_wdv_s, (uint64_t) (0));
@@ -1036,6 +1282,38 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
     vs_name(k, &self->s_done_seen, path, "done_seen", 1);
     vs_register_signal(k, &self->s_done_err, (uint64_t) (0));
     vs_name(k, &self->s_done_err, path, "done_err", 1);
+    vs_register_signal(k, &self->s_mstart, (uint64_t) (0));
+    vs_name(k, &self->s_mstart, path, "mstart", 1);
+    vs_register_signal(k, &self->s_r_mnt, (uint64_t) (0));
+    vs_name(k, &self->s_r_mnt, path, "r_mnt", 1);
+    vs_register_signal(k, &self->s_m_op, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_m_op, path, "m_op", 2);
+    vs_register_signal(k, &self->s_m_first, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_m_first, path, "m_first", 30);
+    vs_register_signal(k, &self->s_m_last, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_m_last, path, "m_last", 30);
+    vs_register_signal(k, &self->s_m_span, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_m_span, path, "m_span", 30);
+    vs_register_signal(k, &self->s_mcnt, (uint64_t) (INT64_C(0)));
+    vs_name(k, &self->s_mcnt, path, "mcnt", 64);
+    vs_register_signal(k, &self->s_m_la, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_m_la, path, "m_la", 30);
+    vs_register_signal(k, &self->s_m_tag, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_m_tag, path, "m_tag", 20);
+    vs_register_signal(k, &self->s_m_v, (uint64_t) (0));
+    vs_name(k, &self->s_m_v, path, "m_v", 1);
+    vs_register_signal(k, &self->s_m_d, (uint64_t) (0));
+    vs_name(k, &self->s_m_d, path, "m_d", 1);
+    vs_register_signal(k, &self->s_m_ge, (uint64_t) (0));
+    vs_name(k, &self->s_m_ge, path, "m_ge", 1);
+    vs_register_signal(k, &self->s_m_le, (uint64_t) (0));
+    vs_name(k, &self->s_m_le, path, "m_le", 1);
+    vs_register_signal(k, &self->s_mbusy_s, (uint64_t) (0));
+    vs_name(k, &self->s_mbusy_s, path, "mbusy_s", 1);
+    vs_register_signal(k, &self->s_mdone_s, (uint64_t) (0));
+    vs_name(k, &self->s_mdone_s, path, "mdone_s", 1);
+    vs_register_signal(k, &self->s_merr_s, (uint64_t) (0));
+    vs_name(k, &self->s_merr_s, path, "merr_s", 1);
 
     {
         int64_t l = INT64_C(0), r = (self->g_ways - INT64_C(1)), i, n;
@@ -1053,17 +1331,17 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
             l2_63f42_g0_create(k, b, vs_join(k, path, name));
         }
     }
-    self->v8_v = 0;
-    self->v9_hit = 0;
-    self->v9_hw = INT64_C(0);
-    self->v9_vw = INT64_C(0);
-    self->v9_inv = 0;
-    self->v9_pl = 0;
-    self->v9_set = INT64_C(0);
-    self->v9_word = INT64_C(0);
-    self->v9_tagv = 0;
-    self->v9_alloc = 0;
-    self->v9_kk = INT64_C(0);
+    self->v12_v = 0;
+    self->v13_hit = 0;
+    self->v13_hw = INT64_C(0);
+    self->v13_vw = INT64_C(0);
+    self->v13_inv = 0;
+    self->v13_pl = 0;
+    self->v13_set = INT64_C(0);
+    self->v13_word = INT64_C(0);
+    self->v13_tagv = 0;
+    self->v13_alloc = 0;
+    self->v13_kk = INT64_C(0);
 
     {
         vs_sig *sens[1];
@@ -1080,39 +1358,70 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
     }
 
     {
-        vs_sig *sens[1];
+        vs_sig *sens[2];
         size_t n = 0;
-        sens[n++] = &self->s_st;
+        sens[n++] = &(*self->p_mnt_req);
+        sens[n++] = &self->s_mbusy_s;
         vs_register_process(k, l2_63f42_p2, self, sens, n);
     }
 
     {
-        vs_sig *sens[2];
-        uint64_t masks[2];
-        { size_t j; for (j = 0; j < 2; j++) { masks[j] = UINT64_MAX; } }
+        vs_sig *sens[1];
         size_t n = 0;
-        sens[n++] = &self->s_st;
-        masks[n] = UINT64_C(0x1);
-        sens[n++] = &(*self->p_c_req);
-        vs_register_process_masked(k, l2_63f42_p3, self, sens, masks, n);
+        sens[n++] = &self->s_mbusy_s;
+        vs_register_process(k, l2_63f42_p3, self, sens, n);
     }
 
     {
         vs_sig *sens[1];
         size_t n = 0;
-        sens[n++] = &self->s_be_cmd_s;
+        sens[n++] = &self->s_mdone_s;
         vs_register_process(k, l2_63f42_p4, self, sens, n);
     }
 
     {
         vs_sig *sens[1];
         size_t n = 0;
-        sens[n++] = &self->s_be_wdv_s;
+        sens[n++] = &self->s_merr_s;
         vs_register_process(k, l2_63f42_p5, self, sens, n);
     }
 
     {
-        vs_sig *sens[11];
+        vs_sig *sens[2];
+        size_t n = 0;
+        sens[n++] = &self->s_st;
+        sens[n++] = &self->s_mstart;
+        vs_register_process(k, l2_63f42_p6, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[3];
+        uint64_t masks[3];
+        { size_t j; for (j = 0; j < 3; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        sens[n++] = &self->s_st;
+        masks[n] = UINT64_C(0x1);
+        sens[n++] = &(*self->p_c_req);
+        sens[n++] = &self->s_mstart;
+        vs_register_process_masked(k, l2_63f42_p7, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &self->s_be_cmd_s;
+        vs_register_process(k, l2_63f42_p8, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &self->s_be_wdv_s;
+        vs_register_process(k, l2_63f42_p9, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[15];
         size_t n = 0;
         sens[n++] = &(*self->p_rst_n);
         sens[n++] = &self->s_st;
@@ -1125,7 +1434,11 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
         sens[n++] = &self->s_fway;
         sens[n++] = &self->s_fset;
         sens[n++] = &self->s_tset;
-        vs_register_process(k, l2_63f42_p6, self, sens, n);
+        sens[n++] = &self->s_r_mnt;
+        sens[n++] = &self->s_mcnt;
+        sens[n++] = &self->s_r_err;
+        sens[n++] = &self->s_m_first;
+        vs_register_process(k, l2_63f42_p10, self, sens, n);
     }
 
     {
@@ -1135,7 +1448,7 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
         size_t n = 0;
         edges[n] = 1;
         sens[n++] = &(*self->p_clk);
-        vs_register_process_edges(k, l2_63f42_p7, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, l2_63f42_p11, self, sens, NULL, edges, n);
     }
 
     {
@@ -1145,7 +1458,7 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
         size_t n = 0;
         edges[n] = 1;
         sens[n++] = &(*self->p_clk);
-        vs_register_process_edges(k, l2_63f42_p8, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, l2_63f42_p12, self, sens, NULL, edges, n);
     }
 
     {
@@ -1155,7 +1468,7 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
         size_t n = 0;
         edges[n] = 1;
         sens[n++] = &(*self->p_clk);
-        vs_register_process_edges(k, l2_63f42_p9, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, l2_63f42_p13, self, sens, NULL, edges, n);
     }
 
     {
@@ -1164,7 +1477,7 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
         sens[n++] = &self->s_rsp_rd;
         sens[n++] = &self->s_rsp_sel;
         sens[n++] = &self->s_rsp_ot;
-        vs_register_process(k, l2_63f42_p10, self, sens, n);
+        vs_register_process(k, l2_63f42_p14, self, sens, n);
     }
 
     {
@@ -1173,7 +1486,7 @@ void l2_63f42_create(vs_kernel *k, l2_63f42 *self, const char *path, int64_t g_s
         sens[n++] = &self->s_bwd_rd;
         sens[n++] = &self->s_bwd_sel;
         sens[n++] = &self->s_bwd_ot;
-        vs_register_process(k, l2_63f42_p11, self, sens, n);
+        vs_register_process(k, l2_63f42_p15, self, sens, n);
     }
 }
 

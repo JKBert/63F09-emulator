@@ -37,6 +37,7 @@ typedef struct bac_63f81_n8
     vs_sig *p_vma;
     vs_sig *p_e_d;
     vs_sig *p_a;
+    vs_sig *p_dec;
     vs_sig *p_d_in;
     vs_sig *p_d_out;
     vs_sig *p_eirq_n;
@@ -231,6 +232,6 @@ typedef struct bac_63f81_n8
     uint64_t v13_fire;
 } bac_63f81_n8;
 
-void bac_63f81_n8_create(vs_kernel *k, bac_63f81_n8 *self, const char *path, int64_t g_ncpus, uint64_t g_fpu_by_core, uint64_t g_ext_cacheable_without_mmu, vs_sig *extal, vs_sig *reset_n, vs_sig *nmi_n, vs_sig *firq_n, vs_sig *irq_n, vs_sig *mrdy, vs_sig *dma_breq_n, vs_sig *halt_n, vs_sig *e, vs_sig *e_n, vs_sig *q, vs_sig *ba, vs_sig *bs, vs_sig *rw_n, vs_sig *vma, vs_sig *e_d, vs_sig *a, vs_sig *d_in, vs_sig *d_out, vs_sig *eirq_n, vs_sig *fic, vs_sig *cacheable, vs_sig *acc_cacheable, vs_sig *mrdy_eprom, vs_sig *mrdy_ext, vs_sig *sysclk, vs_sig *ethclk, vs_sig *perclk, vs_sig *cpuclk, vs_sig *memclk, vs_sig *cs, vs_sig *mmu_cs, vs_sig *mmu_mrdy, vs_sig *mux_d_in, vs_sig *mux_d_out, vs_sig *mux_mrdy, vs_sig *bus_master, vs_sig *mmu_d_out, vs_sig *dma_inv_valid, vs_sig *dma_inv_base, vs_sig *dma_inv_len, vs_sig *dma_inv_busy, vs_sig *ctx_req, vs_sig *ctx_wr, vs_sig *ctx_addr, vs_sig *ctx_idx, vs_sig *ctx_rd, vs_sig *ctx_rdata, vs_sig *ctx_rvalid, vs_sig *ctx_we, vs_sig *ctx_wdata, vs_sig *ctx_done, vs_sig *ctx_err, vs_sig *ctx_cause, vs_sig *wake_rxd, vs_sig *wake_ps2, vs_sig *dma_busy, vs_sig *sleep_irq_n);
+void bac_63f81_n8_create(vs_kernel *k, bac_63f81_n8 *self, const char *path, int64_t g_ncpus, uint64_t g_fpu_by_core, uint64_t g_ext_cacheable_without_mmu, vs_sig *extal, vs_sig *reset_n, vs_sig *nmi_n, vs_sig *firq_n, vs_sig *irq_n, vs_sig *mrdy, vs_sig *dma_breq_n, vs_sig *halt_n, vs_sig *e, vs_sig *e_n, vs_sig *q, vs_sig *ba, vs_sig *bs, vs_sig *rw_n, vs_sig *vma, vs_sig *e_d, vs_sig *a, vs_sig *dec, vs_sig *d_in, vs_sig *d_out, vs_sig *eirq_n, vs_sig *fic, vs_sig *cacheable, vs_sig *acc_cacheable, vs_sig *mrdy_eprom, vs_sig *mrdy_ext, vs_sig *sysclk, vs_sig *ethclk, vs_sig *perclk, vs_sig *cpuclk, vs_sig *memclk, vs_sig *cs, vs_sig *mmu_cs, vs_sig *mmu_mrdy, vs_sig *mux_d_in, vs_sig *mux_d_out, vs_sig *mux_mrdy, vs_sig *bus_master, vs_sig *mmu_d_out, vs_sig *dma_inv_valid, vs_sig *dma_inv_base, vs_sig *dma_inv_len, vs_sig *dma_inv_busy, vs_sig *ctx_req, vs_sig *ctx_wr, vs_sig *ctx_addr, vs_sig *ctx_idx, vs_sig *ctx_rd, vs_sig *ctx_rdata, vs_sig *ctx_rvalid, vs_sig *ctx_we, vs_sig *ctx_wdata, vs_sig *ctx_done, vs_sig *ctx_err, vs_sig *ctx_cause, vs_sig *wake_rxd, vs_sig *wake_ps2, vs_sig *dma_busy, vs_sig *sleep_irq_n);
 
 #endif

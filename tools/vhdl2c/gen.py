@@ -35,7 +35,8 @@ HAND_WRITTEN = ("ram_61f64x1", "ram_61f512", "ram_61f32x1", "ram_61f256", "ram_6
 
 HAND_GENERICS = {"plle2_base": ("clkfbout_mult", "clkout0_divide", "clkout1_divide", "clkout2_divide", "clkout3_divide", "divclk_divide"),
                  # the real generics (CLKFBOUT_MULT_F, CLKOUT0_DIVIDE_F) cannot be translated : see src/hand/mmcme4_adv.h
-                 "mmcme4_adv": ("clkout1_divide", "clkout2_divide", "clkout3_divide", "divclk_divide")}
+                 "mmcme4_adv": ("clkout1_divide", "clkout2_divide", "clkout3_divide", "divclk_divide"),
+                 "ram_61f16x1": ("sync_b",), "ram_61f128": ("sync_b",)}
 
 
 def ctype_decl(ct):

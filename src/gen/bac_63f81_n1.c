@@ -67,50 +67,51 @@ struct bac_63f81_n1_g1
     vs_sig x35_w_rw_n;
     vs_sig x36_w_vma;
     vs_sig x37_w_a;
-    vs_sig x38_w_d_in;
-    vs_sig x39_w_d_out;
-    vs_sig x40_w_eirq_n;
-    vs_sig x41_w_fic;
-    vs_sig x42_w_waiting;
-    vs_sig x43_w_inv_busy;
-    vs_sig x44_w_dma_inv_valid;
-    vs_sig x45_w_dma_inv_base;
-    vs_sig x46_w_dma_inv_len;
-    vs_sig x47_w_cacheable;
-    vs_sig x48_w_acc_cacheable;
-    vs_sig x49_w_mrdy_eprom;
-    vs_sig x50_w_mrdy_ext;
-    vs_sig x51_w_e;
-    vs_sig x52_w_q;
-    vs_sig x53_w_bus_request;
-    vs_sig x54_w_bus_granted;
-    fp_unit_in_type_s x55_w_fpu_63f39_in;
-    fp_unit_out_type_s x56_w_fpu_63f39_out;
-    std_logic_matrix_2_s x57_w_ccs_address_in;
-    vs_sig x58_w_ccs_address_rw_n_in;
-    vs_sig x59_w_ccs_bus_granted_in;
-    vs_sig x60_w_ccs_address_out;
-    vs_sig x61_w_ccs_address_rw_n_out;
-    vs_sig x62_w_ccs_bus_granted_out;
-    vs_sig x63_w_mmu_cs;
-    vs_sig x64_w_mmu_mrdy;
-    vs_sig x65_w_reg_hold;
-    vs_sig x66_w_run_req;
-    vs_sig x67_w_e_v;
-    vs_sig x68_w_rem_cs;
-    vs_sig x69_w_rem_rw_n;
-    vs_sig x70_w_rem_a;
-    vs_sig x71_w_rem_d;
-    vs_sig x72_w_rem_e;
-    vs_sig x73_w_vclk_on;
-    vs_sig x74_w_rem_d_out;
-    vs_sigw3 x75_w_lk_out;
-    vs_sigw2 x76_w_lk_in;
-    vs_sig x77_w_lock_request;
-    vs_sig x78_w_lock_granted;
-    vs_sig x79_w_quiesce;
-    vs_sig x80_w_quiet;
-    vs_sig x81_w_reset_request_n;
+    vs_sig x38_w_dec_o;
+    vs_sig x39_w_d_in;
+    vs_sig x40_w_d_out;
+    vs_sig x41_w_eirq_n;
+    vs_sig x42_w_fic;
+    vs_sig x43_w_waiting;
+    vs_sig x44_w_inv_busy;
+    vs_sig x45_w_dma_inv_valid;
+    vs_sig x46_w_dma_inv_base;
+    vs_sig x47_w_dma_inv_len;
+    vs_sig x48_w_cacheable;
+    vs_sig x49_w_acc_cacheable;
+    vs_sig x50_w_mrdy_eprom;
+    vs_sig x51_w_mrdy_ext;
+    vs_sig x52_w_e;
+    vs_sig x53_w_q;
+    vs_sig x54_w_bus_request;
+    vs_sig x55_w_bus_granted;
+    fp_unit_in_type_s x56_w_fpu_63f39_in;
+    fp_unit_out_type_s x57_w_fpu_63f39_out;
+    std_logic_matrix_2_s x58_w_ccs_address_in;
+    vs_sig x59_w_ccs_address_rw_n_in;
+    vs_sig x60_w_ccs_bus_granted_in;
+    vs_sig x61_w_ccs_address_out;
+    vs_sig x62_w_ccs_address_rw_n_out;
+    vs_sig x63_w_ccs_bus_granted_out;
+    vs_sig x64_w_mmu_cs;
+    vs_sig x65_w_mmu_mrdy;
+    vs_sig x66_w_reg_hold;
+    vs_sig x67_w_run_req;
+    vs_sig x68_w_e_v;
+    vs_sig x69_w_rem_cs;
+    vs_sig x70_w_rem_rw_n;
+    vs_sig x71_w_rem_a;
+    vs_sig x72_w_rem_d;
+    vs_sig x73_w_rem_e;
+    vs_sig x74_w_vclk_on;
+    vs_sig x75_w_rem_d_out;
+    vs_sigw3 x76_w_lk_out;
+    vs_sigw2 x77_w_lk_in;
+    vs_sig x78_w_lock_request;
+    vs_sig x79_w_lock_granted;
+    vs_sig x80_w_quiesce;
+    vs_sig x81_w_quiet;
+    vs_sig x82_w_reset_request_n;
 };
 typedef struct bac_63f81_n1_g1 bac_63f81_n1_g1;
 
@@ -449,50 +450,51 @@ static void bac_63f81_n1_g1_create(vs_kernel *k, bac_63f81_n1_g1 *self, const ch
     vs_sig *p10 = self->up->p_rw_n;
     vs_sig *p11 = self->up->p_vma;
     vs_sig *p12 = self->up->p_a;
-    vs_sig *p13 = self->up->p_d_in;
-    vs_sig *p14 = self->up->p_d_out;
-    vs_sig *p15 = self->up->p_eirq_n;
-    vs_sig *p16 = self->up->p_fic;
-    vs_sig *p17 = &self->up->s_core1_waiting;
-    vs_sig *p18 = self->up->p_dma_inv_busy;
-    vs_sig *p19 = self->up->p_dma_inv_valid;
-    vs_sig *p20 = self->up->p_dma_inv_base;
-    vs_sig *p21 = self->up->p_dma_inv_len;
-    vs_sig *p22 = self->up->p_cacheable;
-    vs_sig *p23 = self->up->p_acc_cacheable;
-    vs_sig *p24 = self->up->p_mrdy_eprom;
-    vs_sig *p25 = self->up->p_mrdy_ext;
-    vs_sig *p26 = self->up->p_e;
-    vs_sig *p27 = self->up->p_q;
-    vs_sig *p28 = &self->x2_open_bus_request;
-    vs_sig *p29 = &self->x3_imp_bus_granted;
-    fp_unit_in_type_s *p30 = &self->up->s_fpu_in.a[0];
-    fp_unit_out_type_s *p31 = &self->up->s_fpu_out;
-    std_logic_matrix_2_s *p32 = &self->x4_imp_ccs_address_in;
-    vs_sig *p33 = &self->x5_imp_ccs_address_rw_n_in;
-    vs_sig *p34 = &self->x6_imp_ccs_bus_granted_in;
-    vs_sig *p35 = &self->x7_open_ccs_address_out;
-    vs_sig *p36 = &self->x8_open_ccs_address_rw_n_out;
-    vs_sig *p37 = &self->x9_open_ccs_bus_granted_out;
-    vs_sig *p38 = &self->x10_imp_mmu_cs;
-    vs_sig *p39 = self->up->p_mmu_mrdy;
-    vs_sig *p40 = &self->x11_open_reg_hold;
-    vs_sig *p41 = &self->x12_imp_run_req;
-    vs_sig *p42 = &self->up->s_e_v;
-    vs_sig *p43 = &self->x13_open_rem_cs;
-    vs_sig *p44 = &self->x14_imp_rem_rw_n;
-    vs_sig *p45 = &self->x15_open_rem_a;
-    vs_sig *p46 = &self->x16_open_rem_d;
-    vs_sig *p47 = &self->x17_imp_rem_e;
-    vs_sig *p48 = &self->x18_open_vclk_on;
-    vs_sig *p49 = &self->x19_open_rem_d_out;
-    vs_sigw3 *p50 = &self->up->s_lk_all_o.a[0];
-    vs_sigw2 *p51 = &self->up->s_lk_all_i.a[0];
-    vs_sig *p52 = &self->x20_open_lock_request;
-    vs_sig *p53 = &self->x21_imp_lock_granted;
-    vs_sig *p54 = &self->x22_open_quiesce;
-    vs_sig *p55 = &self->x23_open_quiet;
-    vs_sig *p56 = &self->x24_tie_reset_request_n;
+    vs_sig *p13 = self->up->p_dec;
+    vs_sig *p14 = self->up->p_d_in;
+    vs_sig *p15 = self->up->p_d_out;
+    vs_sig *p16 = self->up->p_eirq_n;
+    vs_sig *p17 = self->up->p_fic;
+    vs_sig *p18 = &self->up->s_core1_waiting;
+    vs_sig *p19 = self->up->p_dma_inv_busy;
+    vs_sig *p20 = self->up->p_dma_inv_valid;
+    vs_sig *p21 = self->up->p_dma_inv_base;
+    vs_sig *p22 = self->up->p_dma_inv_len;
+    vs_sig *p23 = self->up->p_cacheable;
+    vs_sig *p24 = self->up->p_acc_cacheable;
+    vs_sig *p25 = self->up->p_mrdy_eprom;
+    vs_sig *p26 = self->up->p_mrdy_ext;
+    vs_sig *p27 = self->up->p_e;
+    vs_sig *p28 = self->up->p_q;
+    vs_sig *p29 = &self->x2_open_bus_request;
+    vs_sig *p30 = &self->x3_imp_bus_granted;
+    fp_unit_in_type_s *p31 = &self->up->s_fpu_in.a[0];
+    fp_unit_out_type_s *p32 = &self->up->s_fpu_out;
+    std_logic_matrix_2_s *p33 = &self->x4_imp_ccs_address_in;
+    vs_sig *p34 = &self->x5_imp_ccs_address_rw_n_in;
+    vs_sig *p35 = &self->x6_imp_ccs_bus_granted_in;
+    vs_sig *p36 = &self->x7_open_ccs_address_out;
+    vs_sig *p37 = &self->x8_open_ccs_address_rw_n_out;
+    vs_sig *p38 = &self->x9_open_ccs_bus_granted_out;
+    vs_sig *p39 = &self->x10_imp_mmu_cs;
+    vs_sig *p40 = self->up->p_mmu_mrdy;
+    vs_sig *p41 = &self->x11_open_reg_hold;
+    vs_sig *p42 = &self->x12_imp_run_req;
+    vs_sig *p43 = &self->up->s_e_v;
+    vs_sig *p44 = &self->x13_open_rem_cs;
+    vs_sig *p45 = &self->x14_imp_rem_rw_n;
+    vs_sig *p46 = &self->x15_open_rem_a;
+    vs_sig *p47 = &self->x16_open_rem_d;
+    vs_sig *p48 = &self->x17_imp_rem_e;
+    vs_sig *p49 = &self->x18_open_vclk_on;
+    vs_sig *p50 = &self->x19_open_rem_d_out;
+    vs_sigw3 *p51 = &self->up->s_lk_all_o.a[0];
+    vs_sigw2 *p52 = &self->up->s_lk_all_i.a[0];
+    vs_sig *p53 = &self->x20_open_lock_request;
+    vs_sig *p54 = &self->x21_imp_lock_granted;
+    vs_sig *p55 = &self->x22_open_quiesce;
+    vs_sig *p56 = &self->x23_open_quiet;
+    vs_sig *p57 = &self->x24_tie_reset_request_n;
     if (k->threaded)
     {
     vs_part_enter(k, 1 + (unsigned) (INT64_C(0)));
@@ -613,399 +615,408 @@ static void bac_63f81_n1_g1_create(vs_kernel *k, bac_63f81_n1_g1 *self, const ch
     vs_tie_all(wa, ma, 1);
     p12 = &self->x37_w_a;
     }
-    vs_register_signal(k, &self->x38_w_d_in, (uint64_t) (0));
-    vs_name(k, &self->x38_w_d_in, path, "w_d_in", 8);
+    vs_register_signal(k, &self->x38_w_dec_o, (uint64_t) (0));
+    vs_name(k, &self->x38_w_dec_o, path, "w_dec_o", 36);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p13); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x38_w_d_in; }
-    vs_tie_all(ma, wa, 1);
-    p13 = &self->x38_w_d_in;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x38_w_dec_o; }
+    vs_tie_all(wa, ma, 1);
+    p13 = &self->x38_w_dec_o;
     }
-    vs_register_signal(k, &self->x39_w_d_out, (uint64_t) (0));
-    vs_name(k, &self->x39_w_d_out, path, "w_d_out", 8);
+    vs_register_signal(k, &self->x39_w_d_in, (uint64_t) (0));
+    vs_name(k, &self->x39_w_d_in, path, "w_d_in", 8);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p14); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x39_w_d_out; }
-    vs_tie_all(wa, ma, 1);
-    p14 = &self->x39_w_d_out;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x39_w_d_in; }
+    vs_tie_all(ma, wa, 1);
+    p14 = &self->x39_w_d_in;
     }
-    vs_register_signal(k, &self->x40_w_eirq_n, (uint64_t) (0));
-    vs_name(k, &self->x40_w_eirq_n, path, "w_eirq_n", 24);
+    vs_register_signal(k, &self->x40_w_d_out, (uint64_t) (0));
+    vs_name(k, &self->x40_w_d_out, path, "w_d_out", 8);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p15); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x40_w_eirq_n; }
-    vs_tie_all(ma, wa, 1);
-    p15 = &self->x40_w_eirq_n;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x40_w_d_out; }
+    vs_tie_all(wa, ma, 1);
+    p15 = &self->x40_w_d_out;
     }
-    vs_register_signal(k, &self->x41_w_fic, (uint64_t) (0));
-    vs_name(k, &self->x41_w_fic, path, "w_fic", 1);
+    vs_register_signal(k, &self->x41_w_eirq_n, (uint64_t) (0));
+    vs_name(k, &self->x41_w_eirq_n, path, "w_eirq_n", 24);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p16); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x41_w_fic; }
-    vs_tie_all(wa, ma, 1);
-    p16 = &self->x41_w_fic;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x41_w_eirq_n; }
+    vs_tie_all(ma, wa, 1);
+    p16 = &self->x41_w_eirq_n;
     }
-    vs_register_signal(k, &self->x42_w_waiting, (uint64_t) (0));
-    vs_name(k, &self->x42_w_waiting, path, "w_waiting", 1);
+    vs_register_signal(k, &self->x42_w_fic, (uint64_t) (0));
+    vs_name(k, &self->x42_w_fic, path, "w_fic", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p17); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x42_w_waiting; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x42_w_fic; }
     vs_tie_all(wa, ma, 1);
-    p17 = &self->x42_w_waiting;
+    p17 = &self->x42_w_fic;
     }
-    vs_register_signal(k, &self->x43_w_inv_busy, (uint64_t) (0));
-    vs_name(k, &self->x43_w_inv_busy, path, "w_inv_busy", 1);
+    vs_register_signal(k, &self->x43_w_waiting, (uint64_t) (0));
+    vs_name(k, &self->x43_w_waiting, path, "w_waiting", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p18); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x43_w_inv_busy; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x43_w_waiting; }
     vs_tie_all(wa, ma, 1);
-    p18 = &self->x43_w_inv_busy;
+    p18 = &self->x43_w_waiting;
     }
-    vs_register_signal(k, &self->x44_w_dma_inv_valid, (uint64_t) (0));
-    vs_name(k, &self->x44_w_dma_inv_valid, path, "w_dma_inv_valid", 1);
+    vs_register_signal(k, &self->x44_w_inv_busy, (uint64_t) (0));
+    vs_name(k, &self->x44_w_inv_busy, path, "w_inv_busy", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p19); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x44_w_dma_inv_valid; }
-    vs_tie_all(ma, wa, 1);
-    p19 = &self->x44_w_dma_inv_valid;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x44_w_inv_busy; }
+    vs_tie_all(wa, ma, 1);
+    p19 = &self->x44_w_inv_busy;
     }
-    vs_register_signal(k, &self->x45_w_dma_inv_base, (uint64_t) (0));
-    vs_name(k, &self->x45_w_dma_inv_base, path, "w_dma_inv_base", 36);
+    vs_register_signal(k, &self->x45_w_dma_inv_valid, (uint64_t) (0));
+    vs_name(k, &self->x45_w_dma_inv_valid, path, "w_dma_inv_valid", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p20); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x45_w_dma_inv_base; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x45_w_dma_inv_valid; }
     vs_tie_all(ma, wa, 1);
-    p20 = &self->x45_w_dma_inv_base;
+    p20 = &self->x45_w_dma_inv_valid;
     }
-    vs_register_signal(k, &self->x46_w_dma_inv_len, (uint64_t) (0));
-    vs_name(k, &self->x46_w_dma_inv_len, path, "w_dma_inv_len", 32);
+    vs_register_signal(k, &self->x46_w_dma_inv_base, (uint64_t) (0));
+    vs_name(k, &self->x46_w_dma_inv_base, path, "w_dma_inv_base", 36);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p21); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x46_w_dma_inv_len; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x46_w_dma_inv_base; }
     vs_tie_all(ma, wa, 1);
-    p21 = &self->x46_w_dma_inv_len;
+    p21 = &self->x46_w_dma_inv_base;
     }
-    vs_register_signal(k, &self->x47_w_cacheable, (uint64_t) (0));
-    vs_name(k, &self->x47_w_cacheable, path, "w_cacheable", 1);
+    vs_register_signal(k, &self->x47_w_dma_inv_len, (uint64_t) (0));
+    vs_name(k, &self->x47_w_dma_inv_len, path, "w_dma_inv_len", 32);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p22); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x47_w_cacheable; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x47_w_dma_inv_len; }
     vs_tie_all(ma, wa, 1);
-    p22 = &self->x47_w_cacheable;
+    p22 = &self->x47_w_dma_inv_len;
     }
-    vs_register_signal(k, &self->x48_w_acc_cacheable, (uint64_t) (0));
-    vs_name(k, &self->x48_w_acc_cacheable, path, "w_acc_cacheable", 1);
+    vs_register_signal(k, &self->x48_w_cacheable, (uint64_t) (0));
+    vs_name(k, &self->x48_w_cacheable, path, "w_cacheable", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p23); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x48_w_acc_cacheable; }
-    vs_tie_all(wa, ma, 1);
-    p23 = &self->x48_w_acc_cacheable;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x48_w_cacheable; }
+    vs_tie_all(ma, wa, 1);
+    p23 = &self->x48_w_cacheable;
     }
-    vs_register_signal(k, &self->x49_w_mrdy_eprom, (uint64_t) (0));
-    vs_name(k, &self->x49_w_mrdy_eprom, path, "w_mrdy_eprom", 1);
+    vs_register_signal(k, &self->x49_w_acc_cacheable, (uint64_t) (0));
+    vs_name(k, &self->x49_w_acc_cacheable, path, "w_acc_cacheable", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p24); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x49_w_mrdy_eprom; }
-    vs_tie_all(ma, wa, 1);
-    p24 = &self->x49_w_mrdy_eprom;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x49_w_acc_cacheable; }
+    vs_tie_all(wa, ma, 1);
+    p24 = &self->x49_w_acc_cacheable;
     }
-    vs_register_signal(k, &self->x50_w_mrdy_ext, (uint64_t) (0));
-    vs_name(k, &self->x50_w_mrdy_ext, path, "w_mrdy_ext", 1);
+    vs_register_signal(k, &self->x50_w_mrdy_eprom, (uint64_t) (0));
+    vs_name(k, &self->x50_w_mrdy_eprom, path, "w_mrdy_eprom", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p25); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x50_w_mrdy_ext; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x50_w_mrdy_eprom; }
     vs_tie_all(ma, wa, 1);
-    p25 = &self->x50_w_mrdy_ext;
+    p25 = &self->x50_w_mrdy_eprom;
     }
-    vs_register_signal(k, &self->x51_w_e, (uint64_t) (0));
-    vs_name(k, &self->x51_w_e, path, "w_e", 1);
+    vs_register_signal(k, &self->x51_w_mrdy_ext, (uint64_t) (0));
+    vs_name(k, &self->x51_w_mrdy_ext, path, "w_mrdy_ext", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p26); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x51_w_e; }
-    vs_tie_all(wa, ma, 1);
-    p26 = &self->x51_w_e;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x51_w_mrdy_ext; }
+    vs_tie_all(ma, wa, 1);
+    p26 = &self->x51_w_mrdy_ext;
     }
-    vs_register_signal(k, &self->x52_w_q, (uint64_t) (0));
-    vs_name(k, &self->x52_w_q, path, "w_q", 1);
+    vs_register_signal(k, &self->x52_w_e, (uint64_t) (0));
+    vs_name(k, &self->x52_w_e, path, "w_e", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p27); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x52_w_q; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x52_w_e; }
     vs_tie_all(wa, ma, 1);
-    p27 = &self->x52_w_q;
+    p27 = &self->x52_w_e;
     }
-    vs_register_signal(k, &self->x53_w_bus_request, (uint64_t) (0));
-    vs_name(k, &self->x53_w_bus_request, path, "w_bus_request", 1);
+    vs_register_signal(k, &self->x53_w_q, (uint64_t) (0));
+    vs_name(k, &self->x53_w_q, path, "w_q", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p28); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x53_w_bus_request; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x53_w_q; }
     vs_tie_all(wa, ma, 1);
-    p28 = &self->x53_w_bus_request;
+    p28 = &self->x53_w_q;
     }
-    vs_register_signal(k, &self->x54_w_bus_granted, (uint64_t) (0));
-    vs_name(k, &self->x54_w_bus_granted, path, "w_bus_granted", 1);
+    vs_register_signal(k, &self->x54_w_bus_request, (uint64_t) (0));
+    vs_name(k, &self->x54_w_bus_request, path, "w_bus_request", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p29); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x54_w_bus_granted; }
-    vs_tie_all(ma, wa, 1);
-    p29 = &self->x54_w_bus_granted;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x54_w_bus_request; }
+    vs_tie_all(wa, ma, 1);
+    p29 = &self->x54_w_bus_request;
     }
-    fp_unit_in_type_register(k, &self->x55_w_fpu_63f39_in, fp_unit_in_type_zero());
+    vs_register_signal(k, &self->x55_w_bus_granted, (uint64_t) (0));
+    vs_name(k, &self->x55_w_bus_granted, path, "w_bus_granted", 1);
+    {
+    vs_sig *ma[1], *wa[1];
+    { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p30); }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x55_w_bus_granted; }
+    vs_tie_all(ma, wa, 1);
+    p30 = &self->x55_w_bus_granted;
+    }
+    fp_unit_in_type_register(k, &self->x56_w_fpu_63f39_in, fp_unit_in_type_zero());
     {
     vs_sig *ma[25], *wa[25];
-    { vs_sig **out = ma; size_t n = 0; n += fp_unit_in_type_leaves(&(*p30), out + n); }
-    { vs_sig **out = wa; size_t n = 0; n += fp_unit_in_type_leaves(&self->x55_w_fpu_63f39_in, out + n); }
+    { vs_sig **out = ma; size_t n = 0; n += fp_unit_in_type_leaves(&(*p31), out + n); }
+    { vs_sig **out = wa; size_t n = 0; n += fp_unit_in_type_leaves(&self->x56_w_fpu_63f39_in, out + n); }
     vs_tie_all(wa, ma, 25);
-    p30 = &self->x55_w_fpu_63f39_in;
+    p31 = &self->x56_w_fpu_63f39_in;
     }
-    fp_unit_out_type_register(k, &self->x56_w_fpu_63f39_out, fp_unit_out_type_zero());
+    fp_unit_out_type_register(k, &self->x57_w_fpu_63f39_out, fp_unit_out_type_zero());
     {
     vs_sig *ma[3], *wa[3];
-    { vs_sig **out = ma; size_t n = 0; n += fp_unit_out_type_leaves(&(*p31), out + n); }
-    { vs_sig **out = wa; size_t n = 0; n += fp_unit_out_type_leaves(&self->x56_w_fpu_63f39_out, out + n); }
+    { vs_sig **out = ma; size_t n = 0; n += fp_unit_out_type_leaves(&(*p32), out + n); }
+    { vs_sig **out = wa; size_t n = 0; n += fp_unit_out_type_leaves(&self->x57_w_fpu_63f39_out, out + n); }
     vs_tie_all(ma, wa, 3);
-    p31 = &self->x56_w_fpu_63f39_out;
+    p32 = &self->x57_w_fpu_63f39_out;
     }
-    std_logic_matrix_2_register(k, &self->x57_w_ccs_address_in, std_logic_matrix_2_zero());
+    std_logic_matrix_2_register(k, &self->x58_w_ccs_address_in, std_logic_matrix_2_zero());
     {
     vs_sig *ma[1], *wa[1];
-    { vs_sig **out = ma; size_t n = 0; n += std_logic_matrix_2_leaves(&(*p32), out + n); }
-    { vs_sig **out = wa; size_t n = 0; n += std_logic_matrix_2_leaves(&self->x57_w_ccs_address_in, out + n); }
+    { vs_sig **out = ma; size_t n = 0; n += std_logic_matrix_2_leaves(&(*p33), out + n); }
+    { vs_sig **out = wa; size_t n = 0; n += std_logic_matrix_2_leaves(&self->x58_w_ccs_address_in, out + n); }
     vs_tie_all(ma, wa, 1);
-    p32 = &self->x57_w_ccs_address_in;
+    p33 = &self->x58_w_ccs_address_in;
     }
-    vs_register_signal(k, &self->x58_w_ccs_address_rw_n_in, (uint64_t) (0));
-    vs_name(k, &self->x58_w_ccs_address_rw_n_in, path, "w_ccs_address_rw_n_in", 1);
-    {
-    vs_sig *ma[1], *wa[1];
-    { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p33); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x58_w_ccs_address_rw_n_in; }
-    vs_tie_all(ma, wa, 1);
-    p33 = &self->x58_w_ccs_address_rw_n_in;
-    }
-    vs_register_signal(k, &self->x59_w_ccs_bus_granted_in, (uint64_t) (0));
-    vs_name(k, &self->x59_w_ccs_bus_granted_in, path, "w_ccs_bus_granted_in", 1);
+    vs_register_signal(k, &self->x59_w_ccs_address_rw_n_in, (uint64_t) (0));
+    vs_name(k, &self->x59_w_ccs_address_rw_n_in, path, "w_ccs_address_rw_n_in", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p34); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x59_w_ccs_bus_granted_in; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x59_w_ccs_address_rw_n_in; }
     vs_tie_all(ma, wa, 1);
-    p34 = &self->x59_w_ccs_bus_granted_in;
+    p34 = &self->x59_w_ccs_address_rw_n_in;
     }
-    vs_register_signal(k, &self->x60_w_ccs_address_out, (uint64_t) (0));
-    vs_name(k, &self->x60_w_ccs_address_out, path, "w_ccs_address_out", 36);
+    vs_register_signal(k, &self->x60_w_ccs_bus_granted_in, (uint64_t) (0));
+    vs_name(k, &self->x60_w_ccs_bus_granted_in, path, "w_ccs_bus_granted_in", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p35); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x60_w_ccs_address_out; }
-    vs_tie_all(wa, ma, 1);
-    p35 = &self->x60_w_ccs_address_out;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x60_w_ccs_bus_granted_in; }
+    vs_tie_all(ma, wa, 1);
+    p35 = &self->x60_w_ccs_bus_granted_in;
     }
-    vs_register_signal(k, &self->x61_w_ccs_address_rw_n_out, (uint64_t) (0));
-    vs_name(k, &self->x61_w_ccs_address_rw_n_out, path, "w_ccs_address_rw_n_out", 1);
+    vs_register_signal(k, &self->x61_w_ccs_address_out, (uint64_t) (0));
+    vs_name(k, &self->x61_w_ccs_address_out, path, "w_ccs_address_out", 36);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p36); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x61_w_ccs_address_rw_n_out; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x61_w_ccs_address_out; }
     vs_tie_all(wa, ma, 1);
-    p36 = &self->x61_w_ccs_address_rw_n_out;
+    p36 = &self->x61_w_ccs_address_out;
     }
-    vs_register_signal(k, &self->x62_w_ccs_bus_granted_out, (uint64_t) (0));
-    vs_name(k, &self->x62_w_ccs_bus_granted_out, path, "w_ccs_bus_granted_out", 1);
+    vs_register_signal(k, &self->x62_w_ccs_address_rw_n_out, (uint64_t) (0));
+    vs_name(k, &self->x62_w_ccs_address_rw_n_out, path, "w_ccs_address_rw_n_out", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p37); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x62_w_ccs_bus_granted_out; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x62_w_ccs_address_rw_n_out; }
     vs_tie_all(wa, ma, 1);
-    p37 = &self->x62_w_ccs_bus_granted_out;
+    p37 = &self->x62_w_ccs_address_rw_n_out;
     }
-    vs_register_signal(k, &self->x63_w_mmu_cs, (uint64_t) (0));
-    vs_name(k, &self->x63_w_mmu_cs, path, "w_mmu_cs", 1);
+    vs_register_signal(k, &self->x63_w_ccs_bus_granted_out, (uint64_t) (0));
+    vs_name(k, &self->x63_w_ccs_bus_granted_out, path, "w_ccs_bus_granted_out", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p38); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x63_w_mmu_cs; }
-    vs_tie_all(ma, wa, 1);
-    p38 = &self->x63_w_mmu_cs;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x63_w_ccs_bus_granted_out; }
+    vs_tie_all(wa, ma, 1);
+    p38 = &self->x63_w_ccs_bus_granted_out;
     }
-    vs_register_signal(k, &self->x64_w_mmu_mrdy, (uint64_t) (0));
-    vs_name(k, &self->x64_w_mmu_mrdy, path, "w_mmu_mrdy", 1);
+    vs_register_signal(k, &self->x64_w_mmu_cs, (uint64_t) (0));
+    vs_name(k, &self->x64_w_mmu_cs, path, "w_mmu_cs", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p39); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x64_w_mmu_mrdy; }
-    vs_tie_all(wa, ma, 1);
-    p39 = &self->x64_w_mmu_mrdy;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x64_w_mmu_cs; }
+    vs_tie_all(ma, wa, 1);
+    p39 = &self->x64_w_mmu_cs;
     }
-    vs_register_signal(k, &self->x65_w_reg_hold, (uint64_t) (0));
-    vs_name(k, &self->x65_w_reg_hold, path, "w_reg_hold", 1);
+    vs_register_signal(k, &self->x65_w_mmu_mrdy, (uint64_t) (0));
+    vs_name(k, &self->x65_w_mmu_mrdy, path, "w_mmu_mrdy", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p40); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x65_w_reg_hold; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x65_w_mmu_mrdy; }
     vs_tie_all(wa, ma, 1);
-    p40 = &self->x65_w_reg_hold;
+    p40 = &self->x65_w_mmu_mrdy;
     }
-    vs_register_signal(k, &self->x66_w_run_req, (uint64_t) (0));
-    vs_name(k, &self->x66_w_run_req, path, "w_run_req", 1);
+    vs_register_signal(k, &self->x66_w_reg_hold, (uint64_t) (0));
+    vs_name(k, &self->x66_w_reg_hold, path, "w_reg_hold", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p41); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x66_w_run_req; }
-    vs_tie_all(ma, wa, 1);
-    p41 = &self->x66_w_run_req;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x66_w_reg_hold; }
+    vs_tie_all(wa, ma, 1);
+    p41 = &self->x66_w_reg_hold;
     }
-    vs_register_signal(k, &self->x67_w_e_v, (uint64_t) (0));
-    vs_name(k, &self->x67_w_e_v, path, "w_e_v", 1);
+    vs_register_signal(k, &self->x67_w_run_req, (uint64_t) (0));
+    vs_name(k, &self->x67_w_run_req, path, "w_run_req", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p42); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x67_w_e_v; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x67_w_run_req; }
     vs_tie_all(ma, wa, 1);
-    p42 = &self->x67_w_e_v;
+    p42 = &self->x67_w_run_req;
     }
-    vs_register_signal(k, &self->x68_w_rem_cs, (uint64_t) (0));
-    vs_name(k, &self->x68_w_rem_cs, path, "w_rem_cs", 1);
+    vs_register_signal(k, &self->x68_w_e_v, (uint64_t) (0));
+    vs_name(k, &self->x68_w_e_v, path, "w_e_v", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p43); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x68_w_rem_cs; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x68_w_e_v; }
     vs_tie_all(ma, wa, 1);
-    p43 = &self->x68_w_rem_cs;
+    p43 = &self->x68_w_e_v;
     }
-    vs_register_signal(k, &self->x69_w_rem_rw_n, (uint64_t) (0));
-    vs_name(k, &self->x69_w_rem_rw_n, path, "w_rem_rw_n", 1);
+    vs_register_signal(k, &self->x69_w_rem_cs, (uint64_t) (0));
+    vs_name(k, &self->x69_w_rem_cs, path, "w_rem_cs", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p44); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x69_w_rem_rw_n; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x69_w_rem_cs; }
     vs_tie_all(ma, wa, 1);
-    p44 = &self->x69_w_rem_rw_n;
+    p44 = &self->x69_w_rem_cs;
     }
-    vs_register_signal(k, &self->x70_w_rem_a, (uint64_t) (0));
-    vs_name(k, &self->x70_w_rem_a, path, "w_rem_a", 12);
+    vs_register_signal(k, &self->x70_w_rem_rw_n, (uint64_t) (0));
+    vs_name(k, &self->x70_w_rem_rw_n, path, "w_rem_rw_n", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p45); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x70_w_rem_a; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x70_w_rem_rw_n; }
     vs_tie_all(ma, wa, 1);
-    p45 = &self->x70_w_rem_a;
+    p45 = &self->x70_w_rem_rw_n;
     }
-    vs_register_signal(k, &self->x71_w_rem_d, (uint64_t) (0));
-    vs_name(k, &self->x71_w_rem_d, path, "w_rem_d", 8);
+    vs_register_signal(k, &self->x71_w_rem_a, (uint64_t) (0));
+    vs_name(k, &self->x71_w_rem_a, path, "w_rem_a", 12);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p46); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x71_w_rem_d; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x71_w_rem_a; }
     vs_tie_all(ma, wa, 1);
-    p46 = &self->x71_w_rem_d;
+    p46 = &self->x71_w_rem_a;
     }
-    vs_register_signal(k, &self->x72_w_rem_e, (uint64_t) (0));
-    vs_name(k, &self->x72_w_rem_e, path, "w_rem_e", 1);
+    vs_register_signal(k, &self->x72_w_rem_d, (uint64_t) (0));
+    vs_name(k, &self->x72_w_rem_d, path, "w_rem_d", 8);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p47); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x72_w_rem_e; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x72_w_rem_d; }
     vs_tie_all(ma, wa, 1);
-    p47 = &self->x72_w_rem_e;
+    p47 = &self->x72_w_rem_d;
     }
-    vs_register_signal(k, &self->x73_w_vclk_on, (uint64_t) (0));
-    vs_name(k, &self->x73_w_vclk_on, path, "w_vclk_on", 1);
+    vs_register_signal(k, &self->x73_w_rem_e, (uint64_t) (0));
+    vs_name(k, &self->x73_w_rem_e, path, "w_rem_e", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p48); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x73_w_vclk_on; }
-    vs_tie_all(wa, ma, 1);
-    p48 = &self->x73_w_vclk_on;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x73_w_rem_e; }
+    vs_tie_all(ma, wa, 1);
+    p48 = &self->x73_w_rem_e;
     }
-    vs_register_signal(k, &self->x74_w_rem_d_out, (uint64_t) (0));
-    vs_name(k, &self->x74_w_rem_d_out, path, "w_rem_d_out", 8);
+    vs_register_signal(k, &self->x74_w_vclk_on, (uint64_t) (0));
+    vs_name(k, &self->x74_w_vclk_on, path, "w_vclk_on", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p49); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x74_w_rem_d_out; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x74_w_vclk_on; }
     vs_tie_all(wa, ma, 1);
-    p49 = &self->x74_w_rem_d_out;
+    p49 = &self->x74_w_vclk_on;
     }
-    vs_w_register(k, self->x75_w_lk_out.w, 3, vs_w_zero());
-    {
-    vs_sig *ma[3], *wa[3];
-    { vs_sig **out = ma; size_t n = 0; { size_t j; for (j = 0; j < 3; j++) { out[n++] = &(*p50).w[j]; } } }
-    { vs_sig **out = wa; size_t n = 0; { size_t j; for (j = 0; j < 3; j++) { out[n++] = &self->x75_w_lk_out.w[j]; } } }
-    vs_tie_all(wa, ma, 3);
-    p50 = &self->x75_w_lk_out;
-    }
-    vs_w_register(k, self->x76_w_lk_in.w, 2, vs_w_zero());
-    {
-    vs_sig *ma[2], *wa[2];
-    { vs_sig **out = ma; size_t n = 0; { size_t j; for (j = 0; j < 2; j++) { out[n++] = &(*p51).w[j]; } } }
-    { vs_sig **out = wa; size_t n = 0; { size_t j; for (j = 0; j < 2; j++) { out[n++] = &self->x76_w_lk_in.w[j]; } } }
-    vs_tie_all(ma, wa, 2);
-    p51 = &self->x76_w_lk_in;
-    }
-    vs_register_signal(k, &self->x77_w_lock_request, (uint64_t) (0));
-    vs_name(k, &self->x77_w_lock_request, path, "w_lock_request", 1);
+    vs_register_signal(k, &self->x75_w_rem_d_out, (uint64_t) (0));
+    vs_name(k, &self->x75_w_rem_d_out, path, "w_rem_d_out", 8);
     {
     vs_sig *ma[1], *wa[1];
-    { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p52); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x77_w_lock_request; }
+    { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p50); }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x75_w_rem_d_out; }
     vs_tie_all(wa, ma, 1);
-    p52 = &self->x77_w_lock_request;
+    p50 = &self->x75_w_rem_d_out;
     }
-    vs_register_signal(k, &self->x78_w_lock_granted, (uint64_t) (0));
-    vs_name(k, &self->x78_w_lock_granted, path, "w_lock_granted", 1);
+    vs_w_register(k, self->x76_w_lk_out.w, 3, vs_w_zero());
+    {
+    vs_sig *ma[3], *wa[3];
+    { vs_sig **out = ma; size_t n = 0; { size_t j; for (j = 0; j < 3; j++) { out[n++] = &(*p51).w[j]; } } }
+    { vs_sig **out = wa; size_t n = 0; { size_t j; for (j = 0; j < 3; j++) { out[n++] = &self->x76_w_lk_out.w[j]; } } }
+    vs_tie_all(wa, ma, 3);
+    p51 = &self->x76_w_lk_out;
+    }
+    vs_w_register(k, self->x77_w_lk_in.w, 2, vs_w_zero());
+    {
+    vs_sig *ma[2], *wa[2];
+    { vs_sig **out = ma; size_t n = 0; { size_t j; for (j = 0; j < 2; j++) { out[n++] = &(*p52).w[j]; } } }
+    { vs_sig **out = wa; size_t n = 0; { size_t j; for (j = 0; j < 2; j++) { out[n++] = &self->x77_w_lk_in.w[j]; } } }
+    vs_tie_all(ma, wa, 2);
+    p52 = &self->x77_w_lk_in;
+    }
+    vs_register_signal(k, &self->x78_w_lock_request, (uint64_t) (0));
+    vs_name(k, &self->x78_w_lock_request, path, "w_lock_request", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p53); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x78_w_lock_granted; }
-    vs_tie_all(ma, wa, 1);
-    p53 = &self->x78_w_lock_granted;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x78_w_lock_request; }
+    vs_tie_all(wa, ma, 1);
+    p53 = &self->x78_w_lock_request;
     }
-    vs_register_signal(k, &self->x79_w_quiesce, (uint64_t) (0));
-    vs_name(k, &self->x79_w_quiesce, path, "w_quiesce", 1);
+    vs_register_signal(k, &self->x79_w_lock_granted, (uint64_t) (0));
+    vs_name(k, &self->x79_w_lock_granted, path, "w_lock_granted", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p54); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x79_w_quiesce; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x79_w_lock_granted; }
     vs_tie_all(ma, wa, 1);
-    p54 = &self->x79_w_quiesce;
+    p54 = &self->x79_w_lock_granted;
     }
-    vs_register_signal(k, &self->x80_w_quiet, (uint64_t) (0));
-    vs_name(k, &self->x80_w_quiet, path, "w_quiet", 1);
+    vs_register_signal(k, &self->x80_w_quiesce, (uint64_t) (0));
+    vs_name(k, &self->x80_w_quiesce, path, "w_quiesce", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p55); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x80_w_quiet; }
-    vs_tie_all(wa, ma, 1);
-    p55 = &self->x80_w_quiet;
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x80_w_quiesce; }
+    vs_tie_all(ma, wa, 1);
+    p55 = &self->x80_w_quiesce;
     }
-    vs_register_signal(k, &self->x81_w_reset_request_n, (uint64_t) (0));
-    vs_name(k, &self->x81_w_reset_request_n, path, "w_reset_request_n", 1);
+    vs_register_signal(k, &self->x81_w_quiet, (uint64_t) (0));
+    vs_name(k, &self->x81_w_quiet, path, "w_quiet", 1);
     {
     vs_sig *ma[1], *wa[1];
     { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p56); }
-    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x81_w_reset_request_n; }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x81_w_quiet; }
     vs_tie_all(wa, ma, 1);
-    p56 = &self->x81_w_reset_request_n;
+    p56 = &self->x81_w_quiet;
+    }
+    vs_register_signal(k, &self->x82_w_reset_request_n, (uint64_t) (0));
+    vs_name(k, &self->x82_w_reset_request_n, path, "w_reset_request_n", 1);
+    {
+    vs_sig *ma[1], *wa[1];
+    { vs_sig **out = ma; size_t n = 0; out[n++] = &(*p57); }
+    { vs_sig **out = wa; size_t n = 0; out[n++] = &self->x82_w_reset_request_n; }
+    vs_tie_all(wa, ma, 1);
+    p57 = &self->x82_w_reset_request_n;
     }
     }
-    dmc_63f41_n1_create(k, &self->c_dmc_0, vs_join(k, path, "dmc"), 1, INT64_C(0), INT64_C(1), 1, self->up->g_ext_cacheable_without_mmu, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28, p29, p30, p31, p32, p33, p34, p35, p36, p37, p38, p39, p40, p41, p42, p43, p44, p45, p46, p47, p48, p49, p50, p51, p52, p53, p54, p55, p56);
+    dmc_63f41_n1_create(k, &self->c_dmc_0, vs_join(k, path, "dmc"), 1, INT64_C(0), INT64_C(1), 1, self->up->g_ext_cacheable_without_mmu, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28, p29, p30, p31, p32, p33, p34, p35, p36, p37, p38, p39, p40, p41, p42, p43, p44, p45, p46, p47, p48, p49, p50, p51, p52, p53, p54, p55, p56, p57);
     if (k->threaded)
     {
     vs_part_enter(k, 0);
@@ -1783,7 +1794,7 @@ static void bac_63f81_n1_p13(void *inst)
     }
 }
 
-void bac_63f81_n1_create(vs_kernel *k, bac_63f81_n1 *self, const char *path, int64_t g_ncpus, uint64_t g_fpu_by_core, uint64_t g_ext_cacheable_without_mmu, vs_sig *extal, vs_sig *reset_n, vs_sig *nmi_n, vs_sig *firq_n, vs_sig *irq_n, vs_sig *mrdy, vs_sig *dma_breq_n, vs_sig *halt_n, vs_sig *e, vs_sig *e_n, vs_sig *q, vs_sig *ba, vs_sig *bs, vs_sig *rw_n, vs_sig *vma, vs_sig *e_d, vs_sig *a, vs_sig *d_in, vs_sig *d_out, vs_sig *eirq_n, vs_sig *fic, vs_sig *cacheable, vs_sig *acc_cacheable, vs_sig *mrdy_eprom, vs_sig *mrdy_ext, vs_sig *sysclk, vs_sig *ethclk, vs_sig *perclk, vs_sig *cpuclk, vs_sig *memclk, vs_sig *cs, vs_sig *mmu_cs, vs_sig *mmu_mrdy, vs_sig *mux_d_in, vs_sig *mux_d_out, vs_sig *mux_mrdy, vs_sig *bus_master, vs_sig *mmu_d_out, vs_sig *dma_inv_valid, vs_sig *dma_inv_base, vs_sig *dma_inv_len, vs_sig *dma_inv_busy, vs_sig *ctx_req, vs_sig *ctx_wr, vs_sig *ctx_addr, vs_sig *ctx_idx, vs_sig *ctx_rd, vs_sig *ctx_rdata, vs_sig *ctx_rvalid, vs_sig *ctx_we, vs_sig *ctx_wdata, vs_sig *ctx_done, vs_sig *ctx_err, vs_sig *ctx_cause, vs_sig *wake_rxd, vs_sig *wake_ps2, vs_sig *dma_busy, vs_sig *sleep_irq_n)
+void bac_63f81_n1_create(vs_kernel *k, bac_63f81_n1 *self, const char *path, int64_t g_ncpus, uint64_t g_fpu_by_core, uint64_t g_ext_cacheable_without_mmu, vs_sig *extal, vs_sig *reset_n, vs_sig *nmi_n, vs_sig *firq_n, vs_sig *irq_n, vs_sig *mrdy, vs_sig *dma_breq_n, vs_sig *halt_n, vs_sig *e, vs_sig *e_n, vs_sig *q, vs_sig *ba, vs_sig *bs, vs_sig *rw_n, vs_sig *vma, vs_sig *e_d, vs_sig *a, vs_sig *dec, vs_sig *d_in, vs_sig *d_out, vs_sig *eirq_n, vs_sig *fic, vs_sig *cacheable, vs_sig *acc_cacheable, vs_sig *mrdy_eprom, vs_sig *mrdy_ext, vs_sig *sysclk, vs_sig *ethclk, vs_sig *perclk, vs_sig *cpuclk, vs_sig *memclk, vs_sig *cs, vs_sig *mmu_cs, vs_sig *mmu_mrdy, vs_sig *mux_d_in, vs_sig *mux_d_out, vs_sig *mux_mrdy, vs_sig *bus_master, vs_sig *mmu_d_out, vs_sig *dma_inv_valid, vs_sig *dma_inv_base, vs_sig *dma_inv_len, vs_sig *dma_inv_busy, vs_sig *ctx_req, vs_sig *ctx_wr, vs_sig *ctx_addr, vs_sig *ctx_idx, vs_sig *ctx_rd, vs_sig *ctx_rdata, vs_sig *ctx_rvalid, vs_sig *ctx_we, vs_sig *ctx_wdata, vs_sig *ctx_done, vs_sig *ctx_err, vs_sig *ctx_cause, vs_sig *wake_rxd, vs_sig *wake_ps2, vs_sig *dma_busy, vs_sig *sleep_irq_n)
 {
     (void) path;
     self->g_ncpus = g_ncpus;
@@ -1806,6 +1817,7 @@ void bac_63f81_n1_create(vs_kernel *k, bac_63f81_n1 *self, const char *path, int
     self->p_vma = vma;
     self->p_e_d = e_d;
     self->p_a = a;
+    self->p_dec = dec;
     self->p_d_in = d_in;
     self->p_d_out = d_out;
     self->p_eirq_n = eirq_n;

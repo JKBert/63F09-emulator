@@ -4,6 +4,7 @@
 unisim  @tests/unisim/unisim_stub.vhd
 fpu     63F39
 work    74F150
+work    74F154
 work    61F64x1
 work    61F512
 work    61F16x1
@@ -16,7 +17,7 @@ work    63F29
 work    63F41
 # the physical layer of the link to the companion is not translated : stand-in with a link that is never up
 work    @tests/stubs/63F22_SOC.vhd
-work    63F22_L2AD
+work    @build/extract/L2_BE_TO_LINK.vhd
 work    63F42
 work    63F44
 work    63F81

@@ -1,11 +1,56 @@
 #include "hand/ramcore.h"
 
+static void ramcore_run_sync(void *inst)
+{
+    ramcore_t   *self = inst;
+    uint8_t     mask = (uint8_t) ((1u << self->bits) - 1);
+    unsigned    a[2];
+    int         p, en[2];
+
+    if (vs_rising(self->clk[0]))
+    {
+        self->reg_b = self->out[1][0];          /* the output register takes the latch of before this edge */
+        for (p = 0; p < 2; p++)
+        {
+            en[p] = self->en[p] == NULL || self->en[p]->cur == 1;
+            a[p] = (unsigned) (self->addr[p]->cur & 0xFFFF);
+        }
+        for (p = 0; p < 2; p++)                 /* both reads before the writes */
+        {
+            if (en[p])
+            {
+                self->out[p][a[p] >> self->shift] = self->mem[a[p]];
+            }
+        }
+        for (p = 0; p < 2; p++)
+        {
+            if (en[p] && self->rw[p]->cur == 1)
+            {
+                self->mem[a[p]] = (uint8_t) (self->din[p]->cur & mask);
+            }
+        }
+    }
+    vs_drive(self->dout[0], self->out[0][(self->addr[0]->cur >> self->shift) & 3]);
+    vs_drive(self->dout[1], self->reg_b);
+}
+
+void ramcore_set_sync_b(vs_kernel *k, ramcore_t *self)
+{
+    self->sync_b = 1;
+    (void) k;
+}
+
 static void ramcore_run(void *inst)
 {
     ramcore_t   *self = inst;
     uint8_t     mask = (uint8_t) ((1u << self->bits) - 1);
     int         p;
 
+    if (self->sync_b)
+    {
+        ramcore_run_sync(inst);
+        return;
+    }
     for (p = 0; p < 2; p++)
     {
         if (vs_rising(self->clk[p]) && (self->en[p] == NULL || self->en[p]->cur == 1))
@@ -33,6 +78,8 @@ void ramcore_create(vs_kernel *k, ramcore_t *self, const char *path, unsigned bi
     vs_sig  *sens[4];
 
     self->bits = bits;
+    self->sync_b = 0;
+    self->reg_b = 0;
     self->shift = 14;
     self->mem = vs_alloc(k, 65536);
     vs_region_add(k, path, self->mem, 65536);

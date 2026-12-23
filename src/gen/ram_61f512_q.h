@@ -10,8 +10,12 @@
 #include "gen_types.h"
 
 struct ram_61f512_q_g0;
+struct ram_61f512_q_g1;
+struct ram_61f512_q_g2;
 typedef struct ram_61f512_q
 {
+    uint64_t g_sync_b;
+    uint64_t g_a_reg;
     vs_sig *p_memclk;
     vs_sig *p_rw;
     vs_sig *p_address;
@@ -34,10 +38,17 @@ typedef struct ram_61f512_q
     vs_sig s_en2_j;
     vs_sig s_o;
     vs_sig s_o2;
-    struct ram_61f512_q_g0 *g_banks_0;
-    int64_t n_g_banks_0;
+    vs_sig s_o_q;
+    vs_sig s_addr_a;
+    vs_sig s_en_a;
+    vs_sig s_rw_a;
+    vs_sig s_din_a;
+    struct ram_61f512_q_g0 *g_areg_on_0;
+    struct ram_61f512_q_g1 *g_areg_off_1;
+    struct ram_61f512_q_g2 *g_banks_2;
+    int64_t n_g_banks_2;
 } ram_61f512_q;
 
-void ram_61f512_q_create(vs_kernel *k, ram_61f512_q *self, const char *path, vs_sig *memclk, vs_sig *rw, vs_sig *address, vs_sig *data_in, vs_sig *data_out, vs_sig *memclk2, vs_sig *rw2, vs_sig *address2, vs_sig *data_in2, vs_sig *data_out2, vs_sig *valid_addr, vs_sig *valid_addr2, vs_sig *data_n1, vs_sig *data_n2, vs_sig *data_n3);
+void ram_61f512_q_create(vs_kernel *k, ram_61f512_q *self, const char *path, uint64_t g_sync_b, uint64_t g_a_reg, vs_sig *memclk, vs_sig *rw, vs_sig *address, vs_sig *data_in, vs_sig *data_out, vs_sig *memclk2, vs_sig *rw2, vs_sig *address2, vs_sig *data_in2, vs_sig *data_out2, vs_sig *valid_addr, vs_sig *valid_addr2, vs_sig *data_n1, vs_sig *data_n2, vs_sig *data_n3);
 
 #endif

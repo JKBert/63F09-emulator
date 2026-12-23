@@ -56,6 +56,12 @@ One line per file, in compilation order : `library logical-name`.
 
 Add a new VHDL file to the design by adding a line here, after the files it depends on.
 
+`tools/vhdl2c/extract.sh` (run by `make gen`, `census` and `test`) copies to `build/extract` the entities that share a
+file with entities that are not translated : `L2_BE_TO_LINK`, at the end of `63F22A.vhd`.
+
+The hand-written RAM models take the generic `SYNC_B` of `RAM_61F16x1` (`RAMB18E2`, common clock, data of port B two
+edges after the sampling one).
+
 ## Source compatibility rewrites : `tools/vhdl2c/compat.py`
 
 The sources are written for Vivado, which accepts a few constructs that GHDL (like the VHDL-2008

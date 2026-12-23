@@ -46,6 +46,7 @@ typedef struct l2_be_to_link
     vs_sig *p_wa_valid;
     vs_sig *p_wa_id;
     vs_sig *p_wa_err;
+    vs_sig s_fence;
     vs_sig s_st;
     vs_sig s_we;
     vs_sig s_nw;

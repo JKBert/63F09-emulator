@@ -214,6 +214,63 @@ package vcomponents is
             LOCKED : out std_logic
         );
     end component;
+    component RAMB18E2
+        generic
+        (
+            CLOCK_DOMAINS : string := "INDEPENDENT";
+            DOA_REG : integer := 1;
+            DOB_REG : integer := 1;
+            READ_WIDTH_A : integer := 0;
+            READ_WIDTH_B : integer := 0;
+            WRITE_WIDTH_A : integer := 0;
+            WRITE_WIDTH_B : integer := 0;
+            WRITE_MODE_A : string := "NO_CHANGE";
+            WRITE_MODE_B : string := "NO_CHANGE";
+            SIM_COLLISION_CHECK : string := "ALL"
+        );
+        port
+        (
+            ADDRARDADDR : in std_logic_vector(13 downto 0);
+            ADDRBWRADDR : in std_logic_vector(13 downto 0);
+            ADDRENA : in std_logic;
+            ADDRENB : in std_logic;
+            CASDIMUXA : in std_logic;
+            CASDIMUXB : in std_logic;
+            CASDINA : in std_logic_vector(15 downto 0);
+            CASDINB : in std_logic_vector(15 downto 0);
+            CASDINPA : in std_logic_vector(1 downto 0);
+            CASDINPB : in std_logic_vector(1 downto 0);
+            CASDOMUXA : in std_logic;
+            CASDOMUXB : in std_logic;
+            CASDOMUXEN_A : in std_logic;
+            CASDOMUXEN_B : in std_logic;
+            CASOREGIMUXA : in std_logic;
+            CASOREGIMUXB : in std_logic;
+            CASOREGIMUXEN_A : in std_logic;
+            CASOREGIMUXEN_B : in std_logic;
+            CLKARDCLK : in std_logic;
+            CLKBWRCLK : in std_logic;
+            DINADIN : in std_logic_vector(15 downto 0);
+            DINBDIN : in std_logic_vector(15 downto 0);
+            DINPADINP : in std_logic_vector(1 downto 0);
+            DINPBDINP : in std_logic_vector(1 downto 0);
+            ENARDEN : in std_logic;
+            ENBWREN : in std_logic;
+            REGCEAREGCE : in std_logic;
+            REGCEB : in std_logic;
+            RSTRAMARSTRAM : in std_logic;
+            RSTRAMB : in std_logic;
+            RSTREGARSTREG : in std_logic;
+            RSTREGB : in std_logic;
+            SLEEP : in std_logic;
+            WEA : in std_logic_vector(1 downto 0);
+            WEBWE : in std_logic_vector(3 downto 0);
+            DOUTADOUT : out std_logic_vector(15 downto 0);
+            DOUTBDOUT : out std_logic_vector(15 downto 0);
+            DOUTPADOUTP : out std_logic_vector(1 downto 0);
+            DOUTPBDOUTP : out std_logic_vector(1 downto 0)
+        );
+    end component;
     component RAMB18E1
         generic
         (

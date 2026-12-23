@@ -11,12 +11,12 @@ static uint64_t f_parity_0(ps2_ch_63f20 *self, uint64_t a_v);
 
 static uint64_t f_parity_0(ps2_ch_63f20 *self, uint64_t a_v)
 {
-    uint64_t v_p_26768 = 0;
+    uint64_t v_p_2832 = 0;
     for (int64_t i_1 = INT64_C(0); i_1 <= INT64_C(7); i_1++)
     {
-        v_p_26768 = (v_p_26768 ^ ((a_v >> ((i_1) - 0)) & 1));
+        v_p_2832 = (v_p_2832 ^ ((a_v >> ((i_1) - 0)) & 1));
     }
-    return v_p_26768;
+    return v_p_2832;
 }
 
 static void ps2_ch_63f20_p0(void *inst)

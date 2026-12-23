@@ -22,9 +22,9 @@ TOKEN = re.compile(r'''
   | (?P<nib>case\s+A\(15\s+downto\s+12\)\s+is)
   | (?P<off>case\s+A\(11\s+downto\s+0\)\s+is)
   | (?P<end>end\s+case)
-  | (?P<mmu>MMU_CS\(\s*(?P<mmuidx>\d+)\s*\)\s*<=\s*'1')
+  | (?P<mmu>\b(?:MMU_CS|mmu)\(\s*(?P<mmuidx>\d+)\s*\)\s*(?:<=|:=)\s*'1')
   | (?P<when>when\s+(?P<list>x"[0-9A-Fa-f]+"(?:\s*\|\s*x"[0-9A-Fa-f]+")*)\s*=>)
-  | (?P<cs>CS\(\s*MUX_(?P<dev>\w+?)\s*\)\s*<=\s*'1')
+  | (?P<cs>\b(?:CS|cs)\(\s*MUX_(?P<dev>\w+?)\s*\)\s*(?:<=|:=)\s*'1')
 ''', re.X)
 
 NAMES = {"EPROM0": "ROM", "INTRAM0": "INTRAM"}
@@ -38,7 +38,9 @@ def source(vhdl_dir):
             if f.lower().endswith((".vhd", ".vhdl")) and (f[:-4] == name or f[:-4].endswith("-" + name)):
                 text = open(os.path.join(vhdl_dir, f), encoding="utf-8", errors="replace").read()
                 if re.search(r'A\(35\s+downto\s+16\)\s*=\s*x"', text):
-                    return re.sub(r"--[^\n]*", "", text)
+                    text = re.sub(r"--[^\n]*", "", text)
+                    if parse(text):             # not a file that only compares the address
+                        return text
     sys.exit("memmap.py : no file of %s has the address decoding" % vhdl_dir)
 
 

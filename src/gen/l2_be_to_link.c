@@ -107,8 +107,15 @@ static void l2_be_to_link_p8(void *inst)
                         vs_drive(&(*self->p_req_addr), (*self->p_be_addr).cur);
                         vs_drive(&(*self->p_req_mask), (*self->p_be_mask).cur);
                         vs_drive(&self->s_req_v, 1);
-                        if (((*self->p_be_nw).cur == UINT64_C(0x1)))
+                        if (((*self->p_be_nw).cur == UINT64_C(0x0)))
                         {
+                            vs_drive(&self->s_fence, 1);
+                            vs_drive(&(*self->p_req_len), UINT64_C(0x0));
+                            vs_drive(&(*self->p_req_op), UINT64_C(0x5));
+                        }
+                        else if (((*self->p_be_nw).cur == UINT64_C(0x1)))
+                        {
+                            vs_drive(&self->s_fence, 0);
                             vs_drive(&(*self->p_req_len), UINT64_C(0x0));
                             if (((*self->p_be_we).cur == 1))
                             {
@@ -121,6 +128,7 @@ static void l2_be_to_link_p8(void *inst)
                         }
                         else
                         {
+                            vs_drive(&self->s_fence, 0);
                             vs_drive(&(*self->p_req_len), UINT64_C(0x7));
                             if (((*self->p_be_we).cur == 1))
                             {
@@ -140,7 +148,11 @@ static void l2_be_to_link_p8(void *inst)
                     if (((*self->p_req_ready).cur == 1))
                     {
                         vs_drive(&self->s_req_v, 0);
-                        if ((self->s_we.cur == 1))
+                        if ((self->s_fence.cur == 1))
+                        {
+                            vs_drive(&self->s_st, 4);
+                        }
+                        else if ((self->s_we.cur == 1))
                         {
                             vs_drive(&self->s_st, 2);
                         }
@@ -157,7 +169,7 @@ static void l2_be_to_link_p8(void *inst)
                     {
                         if ((((int64_t) self->s_k.cur + INT64_C(1)) == (int64_t) self->s_nw.cur))
                         {
-                            vs_drive(&self->s_st, 4);
+                            vs_drive(&self->s_st, 5);
                         }
                         else
                         {
@@ -174,17 +186,26 @@ static void l2_be_to_link_p8(void *inst)
                         vs_drive(&(*self->p_be_rd_data), (*self->p_rd_data).cur);
                         if (((*self->p_rd_last).cur == 1))
                         {
-                            vs_drive(&self->s_st, 4);
+                            vs_drive(&self->s_st, 5);
                         }
                     }
                     else if (((*self->p_wa_valid).cur == 1))
                     {
                         vs_drive(&self->s_err_r, (*self->p_wa_err).cur);
-                        vs_drive(&self->s_st, 4);
+                        vs_drive(&self->s_st, 5);
                     }
                     break;
                 }
                 case 4:
+                {
+                    if (((*self->p_wa_valid).cur == 1))
+                    {
+                        vs_drive(&self->s_err_r, (*self->p_wa_err).cur);
+                        vs_drive(&self->s_st, 5);
+                    }
+                    break;
+                }
+                case 5:
                 {
                     vs_drive(&(*self->p_be_done), 1);
                     vs_drive(&(*self->p_be_err), self->s_err_r.cur);
@@ -234,6 +255,8 @@ void l2_be_to_link_create(vs_kernel *k, l2_be_to_link *self, const char *path, v
     self->p_wa_valid = wa_valid;
     self->p_wa_id = wa_id;
     self->p_wa_err = wa_err;
+    vs_register_signal(k, &self->s_fence, (uint64_t) (0));
+    vs_name(k, &self->s_fence, path, "fence", 1);
     vs_register_signal(k, &self->s_st, (uint64_t) (0));
     vs_name(k, &self->s_st, path, "st", 32);
     vs_register_signal(k, &self->s_we, (uint64_t) (0));

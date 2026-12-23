@@ -11,6 +11,24 @@
 struct ram_61f64x1_q_g0
 {
     struct ram_61f64x1_q *up;
+};
+typedef struct ram_61f64x1_q_g0 ram_61f64x1_q_g0;
+
+struct ram_61f64x1_q_g1
+{
+    struct ram_61f64x1_q *up;
+};
+typedef struct ram_61f64x1_q_g1 ram_61f64x1_q_g1;
+
+struct ram_61f64x1_q_g2
+{
+    struct ram_61f64x1_q *up;
+};
+typedef struct ram_61f64x1_q_g2 ram_61f64x1_q_g2;
+
+struct ram_61f64x1_q_g3
+{
+    struct ram_61f64x1_q *up;
     int64_t gp_j;
     ram_61f16x1_t c_bank_0;
     vs_sig x1_tie_rw;
@@ -19,28 +37,149 @@ struct ram_61f64x1_q_g0
     vs_sig x4_tie_data_out;
     vs_sig x5_tie_data_out2;
 };
-typedef struct ram_61f64x1_q_g0 ram_61f64x1_q_g0;
+typedef struct ram_61f64x1_q_g3 ram_61f64x1_q_g3;
+
+struct ram_61f64x1_q_g4
+{
+    struct ram_61f64x1_q *up;
+};
+typedef struct ram_61f64x1_q_g4 ram_61f64x1_q_g4;
+
+struct ram_61f64x1_q_g5
+{
+    struct ram_61f64x1_q *up;
+};
+typedef struct ram_61f64x1_q_g5 ram_61f64x1_q_g5;
 
 
 static void ram_61f64x1_q_g0_p0(void *inst)
 {
     ram_61f64x1_q_g0 *self = inst;
-    if ((((*self->up->p_address).cur & UINT64_C(0x3)) > (uint64_t)(self->gp_j)))
+    if (vs_rising(&(*self->up->p_memclk)))
     {
-        vs_drive(&self->up->s_aj.a[(self->gp_j) - 0], (((((*self->up->p_address).cur >> (2)) & UINT64_C(0x3FFF)) + (uint64_t)(INT64_C(1))) & UINT64_C(0x3FFF)));
-    }
-    else
-    {
-        vs_drive(&self->up->s_aj.a[(self->gp_j) - 0], (((*self->up->p_address).cur >> (2)) & UINT64_C(0x3FFF)));
+        vs_drive(&self->up->s_addr_a, (*self->up->p_address).cur);
+        vs_drive(&self->up->s_en_a, (*self->up->p_valid_addr).cur);
+        vs_drive(&self->up->s_rw_a, (*self->up->p_rw).cur);
+        vs_drive(&self->up->s_din_a, (*self->up->p_data_in).cur);
     }
 }
 
-static void ram_61f64x1_q_g0_p1(void *inst)
+static void ram_61f64x1_q_g0_create(vs_kernel *k, ram_61f64x1_q_g0 *self, const char *path)
 {
-    ram_61f64x1_q_g0 *self = inst;
-    if ((((*self->up->p_address).cur & UINT64_C(0x3)) == (uint64_t)(self->gp_j)))
+
     {
-        vs_drive_bits(&self->up->s_rw_j, (3 - (self->gp_j)), (UINT64_C(1)), (*self->up->p_rw).cur);
+        vs_sig *sens[1];
+        uint8_t edges[1];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 1;
+        sens[n++] = &(*self->up->p_memclk);
+        vs_register_process_edges(k, ram_61f64x1_q_g0_p0, self, sens, NULL, edges, n);
+    }
+}
+
+static void ram_61f64x1_q_g1_p0(void *inst)
+{
+    ram_61f64x1_q_g1 *self = inst;
+    vs_drive(&self->up->s_addr_a, (*self->up->p_address).cur);
+}
+
+static void ram_61f64x1_q_g1_p1(void *inst)
+{
+    ram_61f64x1_q_g1 *self = inst;
+    vs_drive(&self->up->s_en_a, (*self->up->p_valid_addr).cur);
+}
+
+static void ram_61f64x1_q_g1_p2(void *inst)
+{
+    ram_61f64x1_q_g1 *self = inst;
+    vs_drive(&self->up->s_rw_a, (*self->up->p_rw).cur);
+}
+
+static void ram_61f64x1_q_g1_p3(void *inst)
+{
+    ram_61f64x1_q_g1 *self = inst;
+    vs_drive(&self->up->s_din_a, (*self->up->p_data_in).cur);
+}
+
+static void ram_61f64x1_q_g1_create(vs_kernel *k, ram_61f64x1_q_g1 *self, const char *path)
+{
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &(*self->up->p_address);
+        vs_register_process(k, ram_61f64x1_q_g1_p0, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &(*self->up->p_valid_addr);
+        vs_register_process(k, ram_61f64x1_q_g1_p1, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &(*self->up->p_rw);
+        vs_register_process(k, ram_61f64x1_q_g1_p2, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &(*self->up->p_data_in);
+        vs_register_process(k, ram_61f64x1_q_g1_p3, self, sens, n);
+    }
+}
+
+static void ram_61f64x1_q_g2_p0(void *inst)
+{
+    ram_61f64x1_q_g2 *self = inst;
+    if (vs_rising(&(*self->up->p_memclk)))
+    {
+        if (((*self->up->p_valid_addr2).cur == 1))
+        {
+            vs_drive(&self->up->s_o2_s1, (uint64_t)((int64_t) self->up->s_o2.cur));
+        }
+        vs_drive(&self->up->s_o2_s2, (uint64_t)((int64_t) self->up->s_o2_s1.cur));
+    }
+}
+
+static void ram_61f64x1_q_g2_create(vs_kernel *k, ram_61f64x1_q_g2 *self, const char *path)
+{
+
+    {
+        vs_sig *sens[1];
+        uint8_t edges[1];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 1;
+        sens[n++] = &(*self->up->p_memclk);
+        vs_register_process_edges(k, ram_61f64x1_q_g2_p0, self, sens, NULL, edges, n);
+    }
+}
+
+static void ram_61f64x1_q_g3_p0(void *inst)
+{
+    ram_61f64x1_q_g3 *self = inst;
+    if (((self->up->s_addr_a.cur & UINT64_C(0x3)) > (uint64_t)(self->gp_j)))
+    {
+        vs_drive(&self->up->s_aj.a[(self->gp_j) - 0], ((((self->up->s_addr_a.cur >> (2)) & UINT64_C(0x3FFF)) + (uint64_t)(INT64_C(1))) & UINT64_C(0x3FFF)));
+    }
+    else
+    {
+        vs_drive(&self->up->s_aj.a[(self->gp_j) - 0], ((self->up->s_addr_a.cur >> (2)) & UINT64_C(0x3FFF)));
+    }
+}
+
+static void ram_61f64x1_q_g3_p1(void *inst)
+{
+    ram_61f64x1_q_g3 *self = inst;
+    if (((self->up->s_addr_a.cur & UINT64_C(0x3)) == (uint64_t)(self->gp_j)))
+    {
+        vs_drive_bits(&self->up->s_rw_j, (3 - (self->gp_j)), (UINT64_C(1)), self->up->s_rw_a.cur);
     }
     else
     {
@@ -48,9 +187,9 @@ static void ram_61f64x1_q_g0_p1(void *inst)
     }
 }
 
-static void ram_61f64x1_q_g0_p2(void *inst)
+static void ram_61f64x1_q_g3_p2(void *inst)
 {
-    ram_61f64x1_q_g0 *self = inst;
+    ram_61f64x1_q_g3 *self = inst;
     if (((int64_t) self->up->s_o2.cur == self->gp_j))
     {
         vs_drive_bits(&self->up->s_en2_j, (3 - (self->gp_j)), (UINT64_C(1)), (*self->up->p_valid_addr2).cur);
@@ -61,7 +200,7 @@ static void ram_61f64x1_q_g0_p2(void *inst)
     }
 }
 
-static void ram_61f64x1_q_g0_create(vs_kernel *k, ram_61f64x1_q_g0 *self, const char *path)
+static void ram_61f64x1_q_g3_create(vs_kernel *k, ram_61f64x1_q_g3 *self, const char *path)
 {
     vs_register_signal(k, &self->x1_tie_rw, (uint64_t) (0));
     vs_name(k, &self->x1_tie_rw, path, "tie_rw", 1);
@@ -78,7 +217,7 @@ static void ram_61f64x1_q_g0_create(vs_kernel *k, ram_61f64x1_q_g0 *self, const 
     vs_register_signal(k, &self->x5_tie_data_out2, (uint64_t) (0));
     vs_name(k, &self->x5_tie_data_out2, path, "tie_data_out2", 1);
     vs_tie_fields(&self->x5_tie_data_out2, 0, &self->up->s_out_b, ((0) + ((3 - (self->gp_j)))) % 64, 1);
-    ram_61f16x1_create(k, &self->c_bank_0, vs_join(k, path, "bank"), self->up->p_memclk, self->up->p_memclk2, &self->x1_tie_rw, self->up->p_rw2, &self->up->s_aj.a[(self->gp_j) - 0], &self->x2_tie_address2, self->up->p_valid_addr, &self->x3_tie_valid_addr2, self->up->p_data_in, &self->x4_tie_data_out, self->up->p_data_in2, &self->x5_tie_data_out2);
+    ram_61f16x1_create(k, &self->c_bank_0, vs_join(k, path, "bank"), self->up->g_sync_b, self->up->p_memclk, self->up->p_memclk2, &self->x1_tie_rw, self->up->p_rw2, &self->up->s_aj.a[(self->gp_j) - 0], &self->x2_tie_address2, &self->up->s_en_a, &self->x3_tie_valid_addr2, &self->up->s_din_a, &self->x4_tie_data_out, self->up->p_data_in2, &self->x5_tie_data_out2);
 
     {
         vs_sig *sens[2];
@@ -86,10 +225,10 @@ static void ram_61f64x1_q_g0_create(vs_kernel *k, ram_61f64x1_q_g0 *self, const 
         { size_t j; for (j = 0; j < 2; j++) { masks[j] = UINT64_MAX; } }
         size_t n = 0;
         masks[n] = UINT64_C(0xFFFC);
-        sens[n++] = &(*self->up->p_address);
+        sens[n++] = &self->up->s_addr_a;
         masks[n] = UINT64_C(0x3);
-        sens[n++] = &(*self->up->p_address);
-        vs_register_process_masked(k, ram_61f64x1_q_g0_p0, self, sens, masks, n);
+        sens[n++] = &self->up->s_addr_a;
+        vs_register_process_masked(k, ram_61f64x1_q_g3_p0, self, sens, masks, n);
     }
 
     {
@@ -97,10 +236,10 @@ static void ram_61f64x1_q_g0_create(vs_kernel *k, ram_61f64x1_q_g0 *self, const 
         uint64_t masks[2];
         { size_t j; for (j = 0; j < 2; j++) { masks[j] = UINT64_MAX; } }
         size_t n = 0;
-        sens[n++] = &(*self->up->p_rw);
+        sens[n++] = &self->up->s_rw_a;
         masks[n] = UINT64_C(0x3);
-        sens[n++] = &(*self->up->p_address);
-        vs_register_process_masked(k, ram_61f64x1_q_g0_p1, self, sens, masks, n);
+        sens[n++] = &self->up->s_addr_a;
+        vs_register_process_masked(k, ram_61f64x1_q_g3_p1, self, sens, masks, n);
     }
 
     {
@@ -108,55 +247,99 @@ static void ram_61f64x1_q_g0_create(vs_kernel *k, ram_61f64x1_q_g0 *self, const 
         size_t n = 0;
         sens[n++] = &(*self->up->p_valid_addr2);
         sens[n++] = &self->up->s_o2;
-        vs_register_process(k, ram_61f64x1_q_g0_p2, self, sens, n);
+        vs_register_process(k, ram_61f64x1_q_g3_p2, self, sens, n);
+    }
+}
+
+static void ram_61f64x1_q_g4_p0(void *inst)
+{
+    ram_61f64x1_q_g4 *self = inst;
+    vs_drive(&(*self->up->p_data_out2), ((self->up->s_out_b.cur >> (3 - ((int64_t) self->up->s_o2.cur))) & 1));
+}
+
+static void ram_61f64x1_q_g4_create(vs_kernel *k, ram_61f64x1_q_g4 *self, const char *path)
+{
+
+    {
+        vs_sig *sens[2];
+        size_t n = 0;
+        sens[n++] = &self->up->s_out_b;
+        sens[n++] = &self->up->s_o2;
+        vs_register_process(k, ram_61f64x1_q_g4_p0, self, sens, n);
+    }
+}
+
+static void ram_61f64x1_q_g5_p0(void *inst)
+{
+    ram_61f64x1_q_g5 *self = inst;
+    vs_drive(&(*self->up->p_data_out2), ((self->up->s_out_b.cur >> (3 - ((int64_t) self->up->s_o2_s2.cur))) & 1));
+}
+
+static void ram_61f64x1_q_g5_create(vs_kernel *k, ram_61f64x1_q_g5 *self, const char *path)
+{
+
+    {
+        vs_sig *sens[2];
+        size_t n = 0;
+        sens[n++] = &self->up->s_out_b;
+        sens[n++] = &self->up->s_o2_s2;
+        vs_register_process(k, ram_61f64x1_q_g5_p0, self, sens, n);
     }
 }
 
 static void ram_61f64x1_q_p0(void *inst)
 {
     ram_61f64x1_q *self = inst;
-    vs_drive(&self->s_o, (uint64_t)((int64_t)(((*self->p_address).cur & UINT64_C(0x3)))));
+    vs_drive(&self->s_o, (uint64_t)((int64_t)((self->s_addr_a.cur & UINT64_C(0x3)))));
 }
 
 static void ram_61f64x1_q_p1(void *inst)
 {
     ram_61f64x1_q *self = inst;
-    vs_drive(&self->s_o2, (uint64_t)((int64_t)(((*self->p_address2).cur & UINT64_C(0x3)))));
+    if (vs_rising(&(*self->p_memclk)))
+    {
+        if ((self->s_en_a.cur == 1))
+        {
+            vs_drive(&self->s_o_q, (uint64_t)((int64_t) self->s_o.cur));
+        }
+    }
 }
 
 static void ram_61f64x1_q_p2(void *inst)
 {
     ram_61f64x1_q *self = inst;
-    vs_drive(&(*self->p_data_out), ((self->s_out_a.cur >> (3 - ((int64_t) self->s_o.cur))) & 1));
+    vs_drive(&self->s_o2, (uint64_t)((int64_t)(((*self->p_address2).cur & UINT64_C(0x3)))));
 }
 
 static void ram_61f64x1_q_p3(void *inst)
 {
     ram_61f64x1_q *self = inst;
-    vs_drive(&(*self->p_data_n1), ((self->s_out_a.cur >> (3 - (vs_mod(((int64_t) self->s_o.cur + INT64_C(1)), INT64_C(4))))) & 1));
+    vs_drive(&(*self->p_data_out), ((self->s_out_a.cur >> (3 - ((int64_t) self->s_o_q.cur))) & 1));
 }
 
 static void ram_61f64x1_q_p4(void *inst)
 {
     ram_61f64x1_q *self = inst;
-    vs_drive(&(*self->p_data_n2), ((self->s_out_a.cur >> (3 - (vs_mod(((int64_t) self->s_o.cur + INT64_C(2)), INT64_C(4))))) & 1));
+    vs_drive(&(*self->p_data_n1), ((self->s_out_a.cur >> (3 - (vs_mod(((int64_t) self->s_o_q.cur + INT64_C(1)), INT64_C(4))))) & 1));
 }
 
 static void ram_61f64x1_q_p5(void *inst)
 {
     ram_61f64x1_q *self = inst;
-    vs_drive(&(*self->p_data_n3), ((self->s_out_a.cur >> (3 - (vs_mod(((int64_t) self->s_o.cur + INT64_C(3)), INT64_C(4))))) & 1));
+    vs_drive(&(*self->p_data_n2), ((self->s_out_a.cur >> (3 - (vs_mod(((int64_t) self->s_o_q.cur + INT64_C(2)), INT64_C(4))))) & 1));
 }
 
 static void ram_61f64x1_q_p6(void *inst)
 {
     ram_61f64x1_q *self = inst;
-    vs_drive(&(*self->p_data_out2), ((self->s_out_b.cur >> (3 - ((int64_t) self->s_o2.cur))) & 1));
+    vs_drive(&(*self->p_data_n3), ((self->s_out_a.cur >> (3 - (vs_mod(((int64_t) self->s_o_q.cur + INT64_C(3)), INT64_C(4))))) & 1));
 }
 
-void ram_61f64x1_q_create(vs_kernel *k, ram_61f64x1_q *self, const char *path, vs_sig *memclk, vs_sig *memclk2, vs_sig *rw, vs_sig *rw2, vs_sig *address, vs_sig *address2, vs_sig *valid_addr, vs_sig *valid_addr2, vs_sig *data_in, vs_sig *data_out, vs_sig *data_in2, vs_sig *data_out2, vs_sig *data_n1, vs_sig *data_n2, vs_sig *data_n3)
+void ram_61f64x1_q_create(vs_kernel *k, ram_61f64x1_q *self, const char *path, uint64_t g_sync_b, uint64_t g_a_reg, vs_sig *memclk, vs_sig *memclk2, vs_sig *rw, vs_sig *rw2, vs_sig *address, vs_sig *address2, vs_sig *valid_addr, vs_sig *valid_addr2, vs_sig *data_in, vs_sig *data_out, vs_sig *data_in2, vs_sig *data_out2, vs_sig *data_n1, vs_sig *data_n2, vs_sig *data_n3)
 {
     (void) path;
+    self->g_sync_b = g_sync_b;
+    self->g_a_reg = g_a_reg;
     self->p_memclk = memclk;
     self->p_memclk2 = memclk2;
     self->p_rw = rw;
@@ -185,22 +368,66 @@ void ram_61f64x1_q_create(vs_kernel *k, ram_61f64x1_q *self, const char *path, v
     vs_name(k, &self->s_o, path, "o", 64);
     vs_register_signal(k, &self->s_o2, (uint64_t) (INT64_C(0)));
     vs_name(k, &self->s_o2, path, "o2", 64);
+    vs_register_signal(k, &self->s_o_q, (uint64_t) (INT64_C(0)));
+    vs_name(k, &self->s_o_q, path, "o_q", 64);
+    vs_register_signal(k, &self->s_o2_s1, (uint64_t) (INT64_C(0)));
+    vs_name(k, &self->s_o2_s1, path, "o2_s1", 64);
+    vs_register_signal(k, &self->s_o2_s2, (uint64_t) (INT64_C(0)));
+    vs_name(k, &self->s_o2_s2, path, "o2_s2", 64);
+    vs_register_signal(k, &self->s_addr_a, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_addr_a, path, "addr_a", 16);
+    vs_register_signal(k, &self->s_en_a, (uint64_t) (0));
+    vs_name(k, &self->s_en_a, path, "en_a", 1);
+    vs_register_signal(k, &self->s_rw_a, (uint64_t) (0));
+    vs_name(k, &self->s_rw_a, path, "rw_a", 1);
+    vs_register_signal(k, &self->s_din_a, (uint64_t) (0));
+    vs_name(k, &self->s_din_a, path, "din_a", 1);
+    if (self->g_a_reg)
+    {
+        self->g_areg_on_0 = vs_alloc(k, sizeof(*self->g_areg_on_0));
+        self->g_areg_on_0->up = self;
+        ram_61f64x1_q_g0_create(k, self->g_areg_on_0, vs_join(k, path, "areg_on"));
+    }
+    if (((self->g_a_reg ^ UINT64_C(0x1)) & UINT64_C(0x1)))
+    {
+        self->g_areg_off_1 = vs_alloc(k, sizeof(*self->g_areg_off_1));
+        self->g_areg_off_1->up = self;
+        ram_61f64x1_q_g1_create(k, self->g_areg_off_1, vs_join(k, path, "areg_off"));
+    }
+    if (self->g_sync_b)
+    {
+        self->g_sel_b_2 = vs_alloc(k, sizeof(*self->g_sel_b_2));
+        self->g_sel_b_2->up = self;
+        ram_61f64x1_q_g2_create(k, self->g_sel_b_2, vs_join(k, path, "sel_b"));
+    }
 
     {
         int64_t l = INT64_C(0), r = INT64_C(3), i, n;
         n = r >= l ? r - l + 1 : 0;
-        self->n_g_banks_0 = n;
-        self->g_banks_0 = vs_alloc(k, (size_t) (n > 0 ? n : 1) * sizeof(*self->g_banks_0));
+        self->n_g_banks_3 = n;
+        self->g_banks_3 = vs_alloc(k, (size_t) (n > 0 ? n : 1) * sizeof(*self->g_banks_3));
         for (i = 0; i < n; i++)
         {
             char name[64];
-            struct ram_61f64x1_q_g0 *b = &self->g_banks_0[i];
+            struct ram_61f64x1_q_g3 *b = &self->g_banks_3[i];
             int64_t v = l + i;
             snprintf(name, sizeof(name), "banks(%lld)", (long long) v);
             b->up = self;
             b->gp_j = v;
-            ram_61f64x1_q_g0_create(k, b, vs_join(k, path, name));
+            ram_61f64x1_q_g3_create(k, b, vs_join(k, path, name));
         }
+    }
+    if (((self->g_sync_b ^ UINT64_C(0x1)) & UINT64_C(0x1)))
+    {
+        self->g_async_out_b_4 = vs_alloc(k, sizeof(*self->g_async_out_b_4));
+        self->g_async_out_b_4->up = self;
+        ram_61f64x1_q_g4_create(k, self->g_async_out_b_4, vs_join(k, path, "async_out_b"));
+    }
+    if (self->g_sync_b)
+    {
+        self->g_sync_out_b_5 = vs_alloc(k, sizeof(*self->g_sync_out_b_5));
+        self->g_sync_out_b_5->up = self;
+        ram_61f64x1_q_g5_create(k, self->g_sync_out_b_5, vs_join(k, path, "sync_out_b"));
     }
 
     {
@@ -209,8 +436,18 @@ void ram_61f64x1_q_create(vs_kernel *k, ram_61f64x1_q *self, const char *path, v
         { size_t j; for (j = 0; j < 1; j++) { masks[j] = UINT64_MAX; } }
         size_t n = 0;
         masks[n] = UINT64_C(0x3);
-        sens[n++] = &(*self->p_address);
+        sens[n++] = &self->s_addr_a;
         vs_register_process_masked(k, ram_61f64x1_q_p0, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        uint8_t edges[1];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 1;
+        sens[n++] = &(*self->p_memclk);
+        vs_register_process_edges(k, ram_61f64x1_q_p1, self, sens, NULL, edges, n);
     }
 
     {
@@ -220,22 +457,14 @@ void ram_61f64x1_q_create(vs_kernel *k, ram_61f64x1_q *self, const char *path, v
         size_t n = 0;
         masks[n] = UINT64_C(0x3);
         sens[n++] = &(*self->p_address2);
-        vs_register_process_masked(k, ram_61f64x1_q_p1, self, sens, masks, n);
+        vs_register_process_masked(k, ram_61f64x1_q_p2, self, sens, masks, n);
     }
 
     {
         vs_sig *sens[2];
         size_t n = 0;
         sens[n++] = &self->s_out_a;
-        sens[n++] = &self->s_o;
-        vs_register_process(k, ram_61f64x1_q_p2, self, sens, n);
-    }
-
-    {
-        vs_sig *sens[2];
-        size_t n = 0;
-        sens[n++] = &self->s_out_a;
-        sens[n++] = &self->s_o;
+        sens[n++] = &self->s_o_q;
         vs_register_process(k, ram_61f64x1_q_p3, self, sens, n);
     }
 
@@ -243,7 +472,7 @@ void ram_61f64x1_q_create(vs_kernel *k, ram_61f64x1_q *self, const char *path, v
         vs_sig *sens[2];
         size_t n = 0;
         sens[n++] = &self->s_out_a;
-        sens[n++] = &self->s_o;
+        sens[n++] = &self->s_o_q;
         vs_register_process(k, ram_61f64x1_q_p4, self, sens, n);
     }
 
@@ -251,15 +480,15 @@ void ram_61f64x1_q_create(vs_kernel *k, ram_61f64x1_q *self, const char *path, v
         vs_sig *sens[2];
         size_t n = 0;
         sens[n++] = &self->s_out_a;
-        sens[n++] = &self->s_o;
+        sens[n++] = &self->s_o_q;
         vs_register_process(k, ram_61f64x1_q_p5, self, sens, n);
     }
 
     {
         vs_sig *sens[2];
         size_t n = 0;
-        sens[n++] = &self->s_out_b;
-        sens[n++] = &self->s_o2;
+        sens[n++] = &self->s_out_a;
+        sens[n++] = &self->s_o_q;
         vs_register_process(k, ram_61f64x1_q_p6, self, sens, n);
     }
 }

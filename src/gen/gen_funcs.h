@@ -11,6 +11,7 @@
 uint64_t f_and_reduce_0(uint64_t a_arg);
 uint64_t f_and_reduce_1(uint64_t a_arg);
 uint64_t f_and_reduce_2(uint64_t a_arg);
+uint64_t f_decode_a_0(uint64_t a_a, uint64_t a_ext_cach);
 uint64_t f_nor_reduce_0(uint64_t a_arg);
 uint64_t f_nor_reduce_1(uint64_t a_arg);
 uint64_t f_nor_reduce_2(uint64_t a_arg);

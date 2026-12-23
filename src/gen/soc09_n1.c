@@ -131,6 +131,20 @@ struct soc09_n1_g9
 };
 typedef struct soc09_n1_g9 soc09_n1_g9;
 
+struct soc09_n1_g10
+{
+    struct soc09_n1 *up;
+    int64_t gp_i;
+};
+typedef struct soc09_n1_g10 soc09_n1_g10;
+
+struct soc09_n1_g11
+{
+    struct soc09_n1 *up;
+    int64_t gp_k;
+};
+typedef struct soc09_n1_g11 soc09_n1_g11;
+
 
 static void soc09_n1_g0_create(vs_kernel *k, soc09_n1_g0 *self, const char *path)
 {
@@ -393,7 +407,7 @@ static void soc09_n1_g8_create(vs_kernel *k, soc09_n1_g8 *self, const char *path
     vs_name(k, &self->x9_open_tx_training, path, "open_tx_training", 1);
     vs_register_signal(k, &self->x10_open_lrst_n, (uint64_t) (0));
     vs_name(k, &self->x10_open_lrst_n, path, "open_lrst_n", 1);
-    link_soc_63f22_create(k, &self->c_lnk_0, vs_join(k, path, "lnk"), INT64_C(2), INT64_C(4), INT64_C(4), INT64_C(16384), INT64_C(8192), 0, self->up->p_extal, &self->x1_imp_sys_rst_n, self->up->p_cpuclk, &self->x2_imp_link_rst_req, self->up->p_link_ready, &self->up->s_link_ready_i, &self->up->s_link_up_i, &self->x3_open_st_crc_err, &self->x4_open_st_retx, &self->up->s_lk_req_valid, &self->up->s_lk_req_ready, &self->up->s_lk_req_op, &self->up->s_lk_req_addr, &self->up->s_lk_req_len, &self->up->s_lk_req_cwf, &self->up->s_lk_req_id, &self->up->s_lk_req_mask, &self->up->s_lk_req_ackreq, &self->up->s_lk_wd_valid, &self->up->s_lk_wd_ready, &self->up->s_lk_wd_data, &self->up->s_lk_rd_valid, &self->up->s_lk_rd_data, &self->up->s_lk_rd_id, &self->up->s_lk_rd_idx, &self->up->s_lk_rd_last, &self->up->s_lk_wa_valid, &self->up->s_lk_wa_id, &self->up->s_lk_wa_err, &self->x5_open_trained, &self->x6_open_phy_failed, &self->x7_open_fifo_err, &self->x8_open_locked, &self->x9_open_tx_training, &self->x10_open_lrst_n, self->up->p_link_tx_p, self->up->p_link_tx_n, self->up->p_link_txclk_p, self->up->p_link_txclk_n, self->up->p_link_rx_p, self->up->p_link_rx_n, self->up->p_link_rxclk_p, self->up->p_link_rxclk_n);
+    link_soc_63f22_create(k, &self->c_lnk_0, vs_join(k, path, "lnk"), INT64_C(1), INT64_C(4), INT64_C(4), INT64_C(16384), INT64_C(8192), 0, self->up->p_extal, &self->x1_imp_sys_rst_n, self->up->p_cpuclk, &self->x2_imp_link_rst_req, self->up->p_link_ready, &self->up->s_link_ready_i, &self->up->s_link_up_i, &self->x3_open_st_crc_err, &self->x4_open_st_retx, &self->up->s_lk_req_valid, &self->up->s_lk_req_ready, &self->up->s_lk_req_op, &self->up->s_lk_req_addr, &self->up->s_lk_req_len, &self->up->s_lk_req_cwf, &self->up->s_lk_req_id, &self->up->s_lk_req_mask, &self->up->s_lk_req_ackreq, &self->up->s_lk_wd_valid, &self->up->s_lk_wd_ready, &self->up->s_lk_wd_data, &self->up->s_lk_rd_valid, &self->up->s_lk_rd_data, &self->up->s_lk_rd_id, &self->up->s_lk_rd_idx, &self->up->s_lk_rd_last, &self->up->s_lk_wa_valid, &self->up->s_lk_wa_id, &self->up->s_lk_wa_err, &self->x5_open_trained, &self->x6_open_phy_failed, &self->x7_open_fifo_err, &self->x8_open_locked, &self->x9_open_tx_training, &self->x10_open_lrst_n, self->up->p_link_tx_p, self->up->p_link_tx_n, self->up->p_link_txclk_p, self->up->p_link_txclk_n, self->up->p_link_rx_p, self->up->p_link_rx_n, self->up->p_link_rxclk_p, self->up->p_link_rxclk_n);
 
     {
         vs_sig *sens[2];
@@ -499,7 +513,7 @@ static void soc09_n1_g9_p12(void *inst)
 static void soc09_n1_g9_p13(void *inst)
 {
     soc09_n1_g9 *self = inst;
-    vs_drive(&(*self->up->p_link_tx_n), UINT64_C(0x3F));
+    vs_drive(&(*self->up->p_link_tx_n), UINT64_C(0x1F));
 }
 
 static void soc09_n1_g9_p14(void *inst)
@@ -539,6 +553,48 @@ static void soc09_n1_g9_create(vs_kernel *k, soc09_n1_g9 *self, const char *path
     vs_register_process(k, soc09_n1_g9_p14, self, NULL, 0);
     vs_register_process(k, soc09_n1_g9_p15, self, NULL, 0);
     vs_register_process(k, soc09_n1_g9_p16, self, NULL, 0);
+}
+
+static void soc09_n1_g10_p0(void *inst)
+{
+    soc09_n1_g10 *self = inst;
+    vs_drive_bits(&self->up->s_cs, (22 - (self->gp_i)), (UINT64_C(1)), ((self->up->s_dec_bac.cur >> (((self->gp_i - INT64_C(1))) - 0)) & 1));
+}
+
+static void soc09_n1_g10_create(vs_kernel *k, soc09_n1_g10 *self, const char *path)
+{
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &self->up->s_dec_bac;
+        vs_register_process(k, soc09_n1_g10_p0, self, sens, n);
+    }
+}
+
+static void soc09_n1_g11_p0(void *inst)
+{
+    soc09_n1_g11 *self = inst;
+    if (((((self->up->s_dec_bac.cur >> (((((INT64_C(22))) + self->gp_k)) - 0)) & 1) == 1) & ((int64_t) self->up->s_bus_master.cur == self->gp_k)))
+    {
+        vs_drive_bits(&self->up->s_mmu_cs, ((self->gp_k) - 0), (UINT64_C(1)), 1);
+    }
+    else
+    {
+        vs_drive_bits(&self->up->s_mmu_cs, ((self->gp_k) - 0), (UINT64_C(1)), 0);
+    }
+}
+
+static void soc09_n1_g11_create(vs_kernel *k, soc09_n1_g11 *self, const char *path)
+{
+
+    {
+        vs_sig *sens[2];
+        size_t n = 0;
+        sens[n++] = &self->up->s_dec_bac;
+        sens[n++] = &self->up->s_bus_master;
+        vs_register_process(k, soc09_n1_g11_p0, self, sens, n);
+    }
 }
 
 static void soc09_n1_p0(void *inst)
@@ -673,43 +729,96 @@ static void soc09_n1_i21(void *inst)
     vs_drive(&self->x118_imp_reset_n, (uint64_t)(((*self->p_reset_n).cur & self->s_watchdog_reset_n.cur)));
 }
 
-static void soc09_n1_i22(void *inst)
+static void soc09_n1_p22(void *inst)
 {
     soc09_n1 *self = inst;
-    vs_drive(&self->x125_imp_rw, (uint64_t)(((self->s_rw_n_bus.cur ^ UINT64_C(0x1)) & UINT64_C(0x1))));
+    vs_drive(&self->s_dma_inv_valid, (self->s_dma_inv_valid_o.cur | self->s_mnt_inv_valid.cur));
 }
 
-static void soc09_n1_i23(void *inst)
+static void soc09_n1_p23(void *inst)
 {
     soc09_n1 *self = inst;
-    vs_drive(&self->x132_imp_valid_addr, (uint64_t)((self->s_vma_bus.cur & ((self->s_cs.cur >> 8) & 1))));
+    if ((self->s_dma_inv_valid_o.cur == 1))
+    {
+        vs_drive(&self->s_dma_inv_base, self->s_dma_inv_base_o.cur);
+    }
+    else
+    {
+        vs_drive(&self->s_dma_inv_base, self->s_mnt_inv_base.cur);
+    }
 }
 
 static void soc09_n1_p24(void *inst)
 {
     soc09_n1 *self = inst;
-    vs_drive(&(*self->p_e), self->s_e_64.cur);
+    if ((self->s_dma_inv_valid_o.cur == 1))
+    {
+        vs_drive(&self->s_dma_inv_len, self->s_dma_inv_len_o.cur);
+    }
+    else
+    {
+        vs_drive(&self->s_dma_inv_len, self->s_mnt_inv_len.cur);
+    }
 }
 
 static void soc09_n1_p25(void *inst)
 {
     soc09_n1 *self = inst;
-    vs_drive(&(*self->p_q), self->s_q_64.cur);
+    vs_drive(&self->s_mnt_inv_nack, (self->s_mnt_inv_valid.cur & self->s_dma_inv_valid_o.cur));
 }
 
 static void soc09_n1_p26(void *inst)
 {
     soc09_n1 *self = inst;
-    vs_drive(&(*self->p_rw_n), self->s_rw_n_64.cur);
+    vs_drive(&self->s_dma_inv_busy_d, (self->s_dma_inv_busy_r.cur | self->s_mnt_inv_hold.cur));
 }
 
 static void soc09_n1_p27(void *inst)
 {
     soc09_n1 *self = inst;
+    if (vs_rising(&(*self->p_cpuclk)))
+    {
+        vs_drive(&self->s_dma_inv_busy_r, self->s_dma_inv_busy.cur);
+    }
+}
+
+static void soc09_n1_i28(void *inst)
+{
+    soc09_n1 *self = inst;
+    vs_drive(&self->x125_imp_rw, (uint64_t)(((self->s_rw_n_bus.cur ^ UINT64_C(0x1)) & UINT64_C(0x1))));
+}
+
+static void soc09_n1_i29(void *inst)
+{
+    soc09_n1 *self = inst;
+    vs_drive(&self->x132_imp_valid_addr, (uint64_t)((self->s_vma_bus.cur & ((self->s_cs.cur >> 8) & 1))));
+}
+
+static void soc09_n1_p30(void *inst)
+{
+    soc09_n1 *self = inst;
+    vs_drive(&(*self->p_e), self->s_e_64.cur);
+}
+
+static void soc09_n1_p31(void *inst)
+{
+    soc09_n1 *self = inst;
+    vs_drive(&(*self->p_q), self->s_q_64.cur);
+}
+
+static void soc09_n1_p32(void *inst)
+{
+    soc09_n1 *self = inst;
+    vs_drive(&(*self->p_rw_n), self->s_rw_n_64.cur);
+}
+
+static void soc09_n1_p33(void *inst)
+{
+    soc09_n1 *self = inst;
     vs_drive(&(*self->p_vma), self->s_vma_64.cur);
 }
 
-static void soc09_n1_p28(void *inst)
+static void soc09_n1_p34(void *inst)
 {
     soc09_n1 *self = inst;
     if ((((self->s_dma_active.cur == 1) & (self->s_rw_n_64.cur == 0)) | (((self->s_dma_active.cur == 0) & (self->s_rw_n_bus.cur == 0)) & (((self->s_cs.cur >> 0) & 1) == 1))))
@@ -722,49 +831,43 @@ static void soc09_n1_p28(void *inst)
     }
 }
 
-static void soc09_n1_p29(void *inst)
+static void soc09_n1_p35(void *inst)
 {
     soc09_n1 *self = inst;
     vs_drive_bits(&self->s_mrdy_mux, 0, UINT64_C(0x1), self->s_mrdy_64.cur);
 }
 
-static void soc09_n1_p30(void *inst)
+static void soc09_n1_p36(void *inst)
 {
     soc09_n1 *self = inst;
     vs_drive_bits(&self->s_mrdy_mux, 1, UINT64_C(0x1), 1);
 }
 
-static void soc09_n1_p31(void *inst)
+static void soc09_n1_p37(void *inst)
 {
     soc09_n1 *self = inst;
     vs_drive_bits(&self->s_mrdy_mux, 8, UINT64_C(0x1), 1);
 }
 
-static void soc09_n1_p32(void *inst)
+static void soc09_n1_p38(void *inst)
 {
     soc09_n1 *self = inst;
     vs_drive(&self->s_d_mux_in.a[14], self->s_mmu_d_out.cur);
 }
 
-static void soc09_n1_p33(void *inst)
+static void soc09_n1_p39(void *inst)
 {
     soc09_n1 *self = inst;
     vs_drive_bits(&self->s_mrdy_mux, 7, UINT64_C(0x1), self->s_mmu_mrdy.cur);
 }
 
-static void soc09_n1_p34(void *inst)
-{
-    soc09_n1 *self = inst;
-    vs_drive(&self->s_dummy, self->s_d_mux_out.a[0].cur);
-}
-
-static void soc09_n1_p35(void *inst)
+static void soc09_n1_p40(void *inst)
 {
     soc09_n1 *self = inst;
     vs_drive_bits(&self->s_wake_rxd, 0, UINT64_C(0x1), (((*self->p_acia_rx).cur >> 1) & 1));
 }
 
-static void soc09_n1_p36(void *inst)
+static void soc09_n1_p41(void *inst)
 {
     soc09_n1 *self = inst;
     if ((self->g_number_of_acia > INT64_C(1)))
@@ -777,7 +880,7 @@ static void soc09_n1_p36(void *inst)
     }
 }
 
-static void soc09_n1_p37(void *inst)
+static void soc09_n1_p42(void *inst)
 {
     soc09_n1 *self = inst;
     if (vs_rising(&(*self->p_sysclk)))
@@ -786,7 +889,7 @@ static void soc09_n1_p37(void *inst)
     }
 }
 
-static void soc09_n1_p38(void *inst)
+static void soc09_n1_p43(void *inst)
 {
     soc09_n1 *self = inst;
     if ((((self->s_acia1_sel.cur >> 1) & 1) == 0))
@@ -799,7 +902,7 @@ static void soc09_n1_p38(void *inst)
     }
 }
 
-static void soc09_n1_p39(void *inst)
+static void soc09_n1_p44(void *inst)
 {
     soc09_n1 *self = inst;
     if ((((self->s_acia1_sel.cur >> 1) & 1) == 0))
@@ -812,7 +915,7 @@ static void soc09_n1_p39(void *inst)
     }
 }
 
-static void soc09_n1_p40(void *inst)
+static void soc09_n1_p45(void *inst)
 {
     soc09_n1 *self = inst;
     if ((((self->s_acia1_sel.cur >> 1) & 1) == 0))
@@ -825,7 +928,7 @@ static void soc09_n1_p40(void *inst)
     }
 }
 
-static void soc09_n1_p41(void *inst)
+static void soc09_n1_p46(void *inst)
 {
     soc09_n1 *self = inst;
     if ((((self->s_acia1_sel.cur >> 1) & 1) == 0))
@@ -838,7 +941,7 @@ static void soc09_n1_p41(void *inst)
     }
 }
 
-static void soc09_n1_p42(void *inst)
+static void soc09_n1_p47(void *inst)
 {
     soc09_n1 *self = inst;
     if ((((self->s_acia1_sel.cur >> 1) & 1) == 0))
@@ -851,7 +954,7 @@ static void soc09_n1_p42(void *inst)
     }
 }
 
-static void soc09_n1_p43(void *inst)
+static void soc09_n1_p48(void *inst)
 {
     soc09_n1 *self = inst;
     if ((((self->s_acia1_sel.cur >> 1) & 1) == 1))
@@ -864,7 +967,7 @@ static void soc09_n1_p43(void *inst)
     }
 }
 
-static void soc09_n1_p44(void *inst)
+static void soc09_n1_p49(void *inst)
 {
     soc09_n1 *self = inst;
     if ((((self->s_acia1_sel.cur >> 1) & 1) == 1))
@@ -877,447 +980,43 @@ static void soc09_n1_p44(void *inst)
     }
 }
 
-static void soc09_n1_p45(void *inst)
+static void soc09_n1_p50(void *inst)
 {
     soc09_n1 *self = inst;
     vs_drive_bits(&self->s_eirq_n, 14, UINT64_C(0x1), self->s_sleep_irq_n.cur);
 }
 
-static void soc09_n1_p46(void *inst)
+static void soc09_n1_p51(void *inst)
 {
     soc09_n1 *self = inst;
     vs_drive_bits(&self->s_eirq_n, 0, UINT64_C(0xFF), ((*self->p_ext_eirq_n).cur & UINT64_C(0xFF)));
 }
 
-static void soc09_n1_p47(void *inst)
+static void soc09_n1_p52(void *inst)
 {
     soc09_n1 *self = inst;
-    vs_drive(&self->s_cs, UINT64_C(0x0));
-    vs_drive(&self->s_mmu_cs, UINT64_C(0x0));
-    vs_drive(&self->s_dma_cs_ctrl, 0);
-    vs_drive(&self->s_dma_cs_ch, UINT64_C(0x0));
-    if ((((self->s_a.cur >> (16)) & UINT64_C(0xFFFFF)) == UINT64_C(0xFFFFF)))
-    {
-        vs_drive(&self->s_cacheable, 1);
-        vs_drive_bits(&self->s_cs, 21, UINT64_C(0x1), 1);
-    }
-    else if ((((self->s_a.cur >> (16)) & UINT64_C(0xFFFFF)) == UINT64_C(0xFFFFE)))
-    {
-        switch (((self->s_a.cur >> (12)) & UINT64_C(0xF)))
-        {
-            case UINT64_C(0x1):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                vs_drive_bits(&self->s_cs, 1, UINT64_C(0x1), 1);
-                break;
-            }
-            case UINT64_C(0xF):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                switch ((self->s_a.cur & UINT64_C(0xFFF)))
-                {
-                    case UINT64_C(0x0):
-                    case UINT64_C(0x1):
-                    {
-                        vs_drive_bits(&self->s_cs, 20, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    case UINT64_C(0x2):
-                    case UINT64_C(0x3):
-                    {
-                        vs_drive_bits(&self->s_cs, 19, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    case UINT64_C(0x4):
-                    case UINT64_C(0x5):
-                    {
-                        vs_drive_bits(&self->s_cs, 18, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    case UINT64_C(0x6):
-                    case UINT64_C(0x7):
-                    {
-                        vs_drive_bits(&self->s_cs, 17, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    case UINT64_C(0x8):
-                    case UINT64_C(0x9):
-                    {
-                        vs_drive_bits(&self->s_cs, 16, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    default:
-                    {
-                        ;
-                        break;
-                    }
-                }
-                break;
-            }
-            case UINT64_C(0xE):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                switch ((self->s_a.cur & UINT64_C(0xFFF)))
-                {
-                    case UINT64_C(0x0):
-                    case UINT64_C(0x1):
-                    case UINT64_C(0x2):
-                    case UINT64_C(0x3):
-                    case UINT64_C(0x8):
-                    case UINT64_C(0x9):
-                    case UINT64_C(0xA):
-                    case UINT64_C(0xB):
-                    case UINT64_C(0xC):
-                    case UINT64_C(0xD):
-                    case UINT64_C(0xE):
-                    case UINT64_C(0xF):
-                    {
-                        vs_drive_bits(&self->s_cs, 15, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    case UINT64_C(0x4):
-                    case UINT64_C(0x5):
-                    case UINT64_C(0x6):
-                    case UINT64_C(0x7):
-                    case UINT64_C(0x10):
-                    case UINT64_C(0x11):
-                    case UINT64_C(0x12):
-                    case UINT64_C(0x13):
-                    case UINT64_C(0x14):
-                    case UINT64_C(0x15):
-                    case UINT64_C(0x16):
-                    case UINT64_C(0x17):
-                    {
-                        vs_drive_bits(&self->s_cs, 14, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    default:
-                    {
-                        ;
-                        break;
-                    }
-                }
-                break;
-            }
-            case UINT64_C(0xD):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                switch ((self->s_a.cur & UINT64_C(0xFFF)))
-                {
-                    case UINT64_C(0x0):
-                    case UINT64_C(0x1):
-                    case UINT64_C(0x2):
-                    case UINT64_C(0x3):
-                    case UINT64_C(0x4):
-                    case UINT64_C(0x5):
-                    case UINT64_C(0x6):
-                    case UINT64_C(0x7):
-                    {
-                        vs_drive_bits(&self->s_cs, 13, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    case UINT64_C(0x8):
-                    case UINT64_C(0x9):
-                    case UINT64_C(0xA):
-                    case UINT64_C(0xB):
-                    case UINT64_C(0xC):
-                    case UINT64_C(0xD):
-                    case UINT64_C(0xE):
-                    case UINT64_C(0xF):
-                    {
-                        vs_drive_bits(&self->s_cs, 12, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    default:
-                    {
-                        ;
-                        break;
-                    }
-                }
-                break;
-            }
-            case UINT64_C(0xC):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                switch ((self->s_a.cur & UINT64_C(0xFFF)))
-                {
-                    case UINT64_C(0x0):
-                    case UINT64_C(0x1):
-                    case UINT64_C(0x2):
-                    case UINT64_C(0x3):
-                    {
-                        vs_drive_bits(&self->s_cs, 11, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    default:
-                    {
-                        ;
-                        break;
-                    }
-                }
-                break;
-            }
-            case UINT64_C(0xB):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                switch ((self->s_a.cur & UINT64_C(0xFFF)))
-                {
-                    case UINT64_C(0x0):
-                    case UINT64_C(0x1):
-                    case UINT64_C(0x2):
-                    case UINT64_C(0x3):
-                    case UINT64_C(0x4):
-                    case UINT64_C(0x5):
-                    case UINT64_C(0x6):
-                    case UINT64_C(0x7):
-                    {
-                        vs_drive_bits(&self->s_cs, 10, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    default:
-                    {
-                        ;
-                        break;
-                    }
-                }
-                break;
-            }
-            case UINT64_C(0x2):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                switch ((self->s_a.cur & UINT64_C(0xFFF)))
-                {
-                    case UINT64_C(0x0):
-                    case UINT64_C(0x1):
-                    case UINT64_C(0x2):
-                    case UINT64_C(0x3):
-                    case UINT64_C(0x4):
-                    case UINT64_C(0x5):
-                    case UINT64_C(0x6):
-                    case UINT64_C(0x7):
-                    {
-                        vs_drive_bits(&self->s_cs, 3, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    default:
-                    {
-                        ;
-                        break;
-                    }
-                }
-                break;
-            }
-            case UINT64_C(0x0):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                if ((((self->s_a.cur >> (6)) & UINT64_C(0x3F)) == UINT64_C(0x0)))
-                {
-                    vs_drive_bits(&self->s_cs, 2, UINT64_C(0x1), 1);
-                }
-                break;
-            }
-            case UINT64_C(0x3):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                switch ((self->s_a.cur & UINT64_C(0xFFF)))
-                {
-                    case UINT64_C(0x0):
-                    case UINT64_C(0x1):
-                    case UINT64_C(0x2):
-                    case UINT64_C(0x3):
-                    case UINT64_C(0x4):
-                    case UINT64_C(0x5):
-                    case UINT64_C(0x6):
-                    case UINT64_C(0x7):
-                    {
-                        vs_drive_bits(&self->s_cs, 4, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    default:
-                    {
-                        ;
-                        break;
-                    }
-                }
-                break;
-            }
-            case UINT64_C(0xA):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                if ((((self->s_a.cur >> (6)) & UINT64_C(0x3F)) == UINT64_C(0x0)))
-                {
-                    vs_drive_bits(&self->s_cs, 9, UINT64_C(0x1), 1);
-                }
-                break;
-            }
-            case UINT64_C(0x8):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                vs_drive_bits(&self->s_cs, 5, UINT64_C(0x1), 1);
-                vs_drive(&self->s_dma_cs_ctrl, 1);
-                break;
-            }
-            case UINT64_C(0x7):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                vs_drive_bits(&self->s_cs, 5, UINT64_C(0x1), 1);
-                vs_drive_bits(&self->s_dma_cs_ch, 0, UINT64_C(0x1), 1);
-                break;
-            }
-            case UINT64_C(0x6):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                vs_drive_bits(&self->s_cs, 5, UINT64_C(0x1), 1);
-                vs_drive_bits(&self->s_dma_cs_ch, 1, UINT64_C(0x1), 1);
-                break;
-            }
-            case UINT64_C(0x5):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                vs_drive_bits(&self->s_cs, 5, UINT64_C(0x1), 1);
-                vs_drive_bits(&self->s_dma_cs_ch, 2, UINT64_C(0x1), 1);
-                break;
-            }
-            case UINT64_C(0x4):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                vs_drive_bits(&self->s_cs, 5, UINT64_C(0x1), 1);
-                vs_drive_bits(&self->s_dma_cs_ch, 3, UINT64_C(0x1), 1);
-                break;
-            }
-            case UINT64_C(0x9):
-            {
-                vs_drive(&self->s_cacheable, 0);
-                switch ((self->s_a.cur & UINT64_C(0xFFF)))
-                {
-                    case UINT64_C(0x0):
-                    case UINT64_C(0x1):
-                    case UINT64_C(0x2):
-                    case UINT64_C(0x3):
-                    case UINT64_C(0x4):
-                    {
-                        vs_drive_bits(&self->s_cs, 6, UINT64_C(0x1), 1);
-                        break;
-                    }
-                    default:
-                    {
-                        ;
-                        break;
-                    }
-                }
-                break;
-            }
-            default:
-            {
-                vs_drive(&self->s_cacheable, 0);
-                break;
-            }
-        }
-    }
-    else if ((((self->s_a.cur >> (16)) & UINT64_C(0xFFFFF)) == UINT64_C(0xFFFFD)))
-    {
-        vs_drive_bits(&self->s_cs, 7, UINT64_C(0x1), 1);
-        switch (((self->s_a.cur >> (12)) & UINT64_C(0xF)))
-        {
-            case UINT64_C(0x0):
-            {
-                if (((int64_t) self->s_bus_master.cur == INT64_C(0)))
-                {
-                    vs_drive_bits(&self->s_mmu_cs, 0, UINT64_C(0x1), 1);
-                }
-                vs_drive(&self->s_cacheable, 0);
-                break;
-            }
-            case UINT64_C(0x1):
-            {
-                if (((int64_t) self->s_bus_master.cur == INT64_C(1)))
-                {
-                    vs_drive_bits(&self->s_mmu_cs, 1, UINT64_C(0x1), 1);
-                }
-                vs_drive(&self->s_cacheable, 0);
-                break;
-            }
-            case UINT64_C(0x2):
-            {
-                if (((int64_t) self->s_bus_master.cur == INT64_C(2)))
-                {
-                    vs_drive_bits(&self->s_mmu_cs, 2, UINT64_C(0x1), 1);
-                }
-                vs_drive(&self->s_cacheable, 0);
-                break;
-            }
-            case UINT64_C(0x3):
-            {
-                if (((int64_t) self->s_bus_master.cur == INT64_C(3)))
-                {
-                    vs_drive_bits(&self->s_mmu_cs, 3, UINT64_C(0x1), 1);
-                }
-                vs_drive(&self->s_cacheable, 0);
-                break;
-            }
-            case UINT64_C(0x4):
-            {
-                if (((int64_t) self->s_bus_master.cur == INT64_C(4)))
-                {
-                    vs_drive_bits(&self->s_mmu_cs, 4, UINT64_C(0x1), 1);
-                }
-                vs_drive(&self->s_cacheable, 0);
-                break;
-            }
-            case UINT64_C(0x5):
-            {
-                if (((int64_t) self->s_bus_master.cur == INT64_C(5)))
-                {
-                    vs_drive_bits(&self->s_mmu_cs, 5, UINT64_C(0x1), 1);
-                }
-                vs_drive(&self->s_cacheable, 0);
-                break;
-            }
-            case UINT64_C(0x6):
-            {
-                if (((int64_t) self->s_bus_master.cur == INT64_C(6)))
-                {
-                    vs_drive_bits(&self->s_mmu_cs, 6, UINT64_C(0x1), 1);
-                }
-                vs_drive(&self->s_cacheable, 0);
-                break;
-            }
-            case UINT64_C(0x7):
-            {
-                if (((int64_t) self->s_bus_master.cur == INT64_C(7)))
-                {
-                    vs_drive_bits(&self->s_mmu_cs, 7, UINT64_C(0x1), 1);
-                }
-                vs_drive(&self->s_cacheable, 0);
-                break;
-            }
-            default:
-            {
-                vs_drive(&self->s_cacheable, 0);
-                break;
-            }
-        }
-    }
-    else if ((((self->s_a.cur >> (16)) & UINT64_C(0xFFFFF)) == UINT64_C(0xFFFFC)))
-    {
-        vs_drive(&self->s_cacheable, 1);
-        vs_drive_bits(&self->s_cs, 8, UINT64_C(0x1), 1);
-    }
-    else
-    {
-        if ((0))
-        {
-            vs_drive(&self->s_cacheable, 1);
-        }
-        else
-        {
-            vs_drive(&self->s_cacheable, 0);
-        }
-        vs_drive_bits(&self->s_cs, 0, UINT64_C(0x1), 1);
-    }
+    vs_drive(&self->s_dma_cs_ctrl, ((self->s_dec_bac.cur >> 30) & 1));
 }
 
-void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_number_of_pia, int64_t g_number_of_acia, int64_t g_number_of_ptm, uint64_t g_link_present, uint64_t g_fpu_by_core, int64_t g_ncpus, vs_sig *extal, vs_sig *reset_n, vs_sig *nmi_n, vs_sig *firq_n, vs_sig *irq_n, vs_sig *mrdy, vs_sig *dma_breq_n, vs_sig *halt_n, vs_sig *e, vs_sig *ba, vs_sig *bs, vs_sig *rw_n, vs_sig *q, vs_sig *addr, vs_sig *bdata, vs_sig *b8, vs_sig *data, vs_sig *ext_eirq_n, vs_sig *cpuclk, vs_sig *sysclk, vs_sig *memclk, vs_sig *fic, vs_sig *vma, vs_sig *byte_mask, std_logic_matrix_28_s *pia_port_data, vs_sig *pia_c1, vs_sig *pia_c2, vs_sig *acia_rx, vs_sig *acia_tx, vs_sig *acia_rts_n, vs_sig *acia_cts_n, vs_sig *acia_dcd_n, vs_sig *acia1_ext_rx, vs_sig *acia1_ext_tx, vs_sig *acia1_ext_rts_n, vs_sig *acia1_ext_cts_n, vs_sig *acia1_ext_dcd_n, vs_sig *link_alert_n, vs_sig *link_tx_p, vs_sig *link_tx_n, vs_sig *link_txclk_p, vs_sig *link_txclk_n, vs_sig *link_rx_p, vs_sig *link_rx_n, vs_sig *link_rxclk_p, vs_sig *link_rxclk_n, vs_sig *link_ready, vs_sig *link_rst_n, statb_t_2_s *ptm_o, statb_t_2_s *ptm_c_n, statb_t_2_s *ptm_g_n, vs_sig *spi_miso, vs_sig *spi_mosi, vs_sig *spi_ss, vs_sig *spi_sclk, vs_sig *twi_sda, vs_sig *twi_scl, vs_sig *i2s_bclk, vs_sig *i2s_lrclk, vs_sig *i2s_sd_out, vs_sig *i2s_sd_in, vs_sig *i2s_mclk, vs_sig *i2s_bclk_in, vs_sig *i2s_lrclk_in, vs_sig *i2s_slave, vs_sig *ps2_kb_clk_in, vs_sig *ps2_kb_dat_in, vs_sig *ps2_kb_clk_low, vs_sig *ps2_kb_dat_low, vs_sig *ps2_ms_clk_in, vs_sig *ps2_ms_dat_in, vs_sig *ps2_ms_clk_low, vs_sig *ps2_ms_dat_low, vs_sig *eth_refclk, vs_sig *eth_txd, vs_sig *eth_tx_en, vs_sig *eth_rxd, vs_sig *eth_crs_dv, vs_sig *eth_rx_er, vs_sig *eth_mdc, vs_sig *eth_mdio, vs_sig *eth_rst_n)
+static void soc09_n1_p53(void *inst)
+{
+    soc09_n1 *self = inst;
+    vs_drive(&self->s_dma_cs_ch, ((self->s_dec_bac.cur >> (31)) & UINT64_C(0xF)));
+}
+
+static void soc09_n1_p54(void *inst)
+{
+    soc09_n1 *self = inst;
+    vs_drive(&self->s_dec_c_v, f_decode_a_0(self->s_a.cur, (0)));
+}
+
+static void soc09_n1_p55(void *inst)
+{
+    soc09_n1 *self = inst;
+    vs_drive(&self->s_cacheable, ((self->s_dec_c_v.cur >> 35) & 1));
+}
+
+void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_number_of_pia, int64_t g_number_of_acia, int64_t g_number_of_ptm, uint64_t g_link_present, uint64_t g_fpu_by_core, int64_t g_ncpus, vs_sig *extal, vs_sig *reset_n, vs_sig *nmi_n, vs_sig *firq_n, vs_sig *irq_n, vs_sig *mrdy, vs_sig *dma_breq_n, vs_sig *halt_n, vs_sig *e, vs_sig *ba, vs_sig *bs, vs_sig *rw_n, vs_sig *q, vs_sig *addr, vs_sig *bdata, vs_sig *b8, vs_sig *data, vs_sig *ext_eirq_n, vs_sig *cpuclk, vs_sig *sysclk, vs_sig *memclk, vs_sig *fic, vs_sig *vma, vs_sig *byte_mask, std_logic_matrix_17_s *pia_port_data, vs_sig *pia_c1, vs_sig *pia_c2, vs_sig *acia_rx, vs_sig *acia_tx, vs_sig *acia_rts_n, vs_sig *acia_cts_n, vs_sig *acia_dcd_n, vs_sig *acia1_ext_rx, vs_sig *acia1_ext_tx, vs_sig *acia1_ext_rts_n, vs_sig *acia1_ext_cts_n, vs_sig *acia1_ext_dcd_n, vs_sig *link_alert_n, vs_sig *link_tx_p, vs_sig *link_tx_n, vs_sig *link_txclk_p, vs_sig *link_txclk_n, vs_sig *link_rx_p, vs_sig *link_rx_n, vs_sig *link_rxclk_p, vs_sig *link_rxclk_n, vs_sig *link_ready, vs_sig *link_rst_n, statb_t_2_s *ptm_o, statb_t_2_s *ptm_c_n, statb_t_2_s *ptm_g_n, vs_sig *spi_miso, vs_sig *spi_mosi, vs_sig *spi_ss, vs_sig *spi_sclk, vs_sig *twi_sda, vs_sig *twi_scl, vs_sig *i2s_bclk, vs_sig *i2s_lrclk, vs_sig *i2s_sd_out, vs_sig *i2s_sd_in, vs_sig *i2s_mclk, vs_sig *i2s_bclk_in, vs_sig *i2s_lrclk_in, vs_sig *i2s_slave, vs_sig *ps2_kb_clk_in, vs_sig *ps2_kb_dat_in, vs_sig *ps2_kb_clk_low, vs_sig *ps2_kb_dat_low, vs_sig *ps2_ms_clk_in, vs_sig *ps2_ms_dat_in, vs_sig *ps2_ms_clk_low, vs_sig *ps2_ms_dat_low, vs_sig *eth_refclk, vs_sig *eth_txd, vs_sig *eth_tx_en, vs_sig *eth_rxd, vs_sig *eth_crs_dv, vs_sig *eth_rx_er, vs_sig *eth_mdc, vs_sig *eth_mdio, vs_sig *eth_rst_n)
 {
     (void) path;
     self->g_number_of_pia = g_number_of_pia;
@@ -1420,6 +1119,10 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
     std_logic_matrix_register(k, &self->s_d_mux_out, std_logic_matrix_zero());
     vs_register_signal(k, &self->s_cs, (uint64_t) (0));
     vs_name(k, &self->s_cs, path, "cs", 22);
+    vs_register_signal(k, &self->s_dec_c_v, (uint64_t) (0));
+    vs_name(k, &self->s_dec_c_v, path, "dec_c_v", 36);
+    vs_register_signal(k, &self->s_dec_bac, (uint64_t) (0));
+    vs_name(k, &self->s_dec_bac, path, "dec_bac", 36);
     vs_register_signal(k, &self->s_mmu_cs, (uint64_t) (0));
     vs_name(k, &self->s_mmu_cs, path, "mmu_cs", 8);
     vs_register_signal(k, &self->s_mmu_mrdy, (uint64_t) (0));
@@ -1556,6 +1259,26 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
     vs_name(k, &self->s_dma_inv_len, path, "dma_inv_len", 32);
     vs_register_signal(k, &self->s_dma_inv_busy, (uint64_t) (0));
     vs_name(k, &self->s_dma_inv_busy, path, "dma_inv_busy", 1);
+    vs_register_signal(k, &self->s_dma_inv_valid_o, (uint64_t) (0));
+    vs_name(k, &self->s_dma_inv_valid_o, path, "dma_inv_valid_o", 1);
+    vs_register_signal(k, &self->s_dma_inv_base_o, (uint64_t) (0));
+    vs_name(k, &self->s_dma_inv_base_o, path, "dma_inv_base_o", 36);
+    vs_register_signal(k, &self->s_dma_inv_len_o, (uint64_t) (0));
+    vs_name(k, &self->s_dma_inv_len_o, path, "dma_inv_len_o", 32);
+    vs_register_signal(k, &self->s_dma_inv_busy_d, (uint64_t) (0));
+    vs_name(k, &self->s_dma_inv_busy_d, path, "dma_inv_busy_d", 1);
+    vs_register_signal(k, &self->s_dma_inv_busy_r, (uint64_t) (0));
+    vs_name(k, &self->s_dma_inv_busy_r, path, "dma_inv_busy_r", 1);
+    vs_register_signal(k, &self->s_mnt_inv_valid, (uint64_t) (0));
+    vs_name(k, &self->s_mnt_inv_valid, path, "mnt_inv_valid", 1);
+    vs_register_signal(k, &self->s_mnt_inv_base, (uint64_t) (0));
+    vs_name(k, &self->s_mnt_inv_base, path, "mnt_inv_base", 36);
+    vs_register_signal(k, &self->s_mnt_inv_len, (uint64_t) (0));
+    vs_name(k, &self->s_mnt_inv_len, path, "mnt_inv_len", 32);
+    vs_register_signal(k, &self->s_mnt_inv_nack, (uint64_t) (0));
+    vs_name(k, &self->s_mnt_inv_nack, path, "mnt_inv_nack", 1);
+    vs_register_signal(k, &self->s_mnt_inv_hold, (uint64_t) (0));
+    vs_name(k, &self->s_mnt_inv_hold, path, "mnt_inv_hold", 1);
     vs_register_signal(k, &self->s_dma_ctx_req, (uint64_t) (0));
     vs_name(k, &self->s_dma_ctx_req, path, "dma_ctx_req", 1);
     vs_register_signal(k, &self->s_dma_ctx_wr, (uint64_t) (0));
@@ -1626,8 +1349,6 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
     vs_name(k, &self->s_a1_cts_n, path, "a1_cts_n", 1);
     vs_register_signal(k, &self->s_a1_dcd_n, (uint64_t) (0));
     vs_name(k, &self->s_a1_dcd_n, path, "a1_dcd_n", 1);
-    vs_register_signal(k, &self->s_dummy, (uint64_t) (0));
-    vs_name(k, &self->s_dummy, path, "dummy", 8);
 
     {
         int64_t l = INT64_C(0), r = INT64_C(63), i, n;
@@ -1736,7 +1457,7 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
     vs_tie_fields(&self->x14_tie_mux_mrdy, 0, &self->s_mrdy_mux, 9, 1);
     vs_register_signal(k, &self->x15_imp_wake_ps2, (uint64_t) (0));
     vs_name(k, &self->x15_imp_wake_ps2, path, "imp_wake_ps2", 1);
-    bac_63f81_n1_create(k, &self->c_bac0_7, vs_join(k, path, "bac0"), self->g_ncpus, self->g_fpu_by_core, (0), self->p_extal, &self->x8_imp_reset_n, self->p_nmi_n, self->p_firq_n, &self->x9_imp_irq_n, &self->s_d_mrdy, self->p_dma_breq_n, self->p_halt_n, &self->s_e_bus, &self->x10_open_e_n, &self->s_q_bus, self->p_ba, self->p_bs, &self->s_rw_n_bus, &self->s_vma_bus, &self->s_e_d_bus, &self->s_a, &self->s_d_out, &self->s_d_in, &self->s_eirq_n, self->p_fic, &self->s_cacheable, &self->s_acc_cacheable_s, &self->x11_tie_mrdy_eprom, &self->s_mrdy_64, self->p_sysclk, &self->s_eth_clk, &self->s_perclk, self->p_cpuclk, self->p_memclk, &self->x12_tie_cs, &self->x13_tie_mmu_cs, &self->s_mmu_mrdy, &self->s_d_mux_out.a[12], &self->s_d_mux_in.a[12], &self->x14_tie_mux_mrdy, &self->s_bus_master, &self->s_mmu_d_out, &self->s_dma_inv_valid, &self->s_dma_inv_base, &self->s_dma_inv_len, &self->s_dma_inv_busy, &self->s_dma_ctx_req, &self->s_dma_ctx_wr, &self->s_dma_ctx_addr, &self->s_dma_ctx_idx, &self->s_dma_ctx_rd, &self->s_dma_ctx_rdata, &self->s_dma_ctx_rvalid, &self->s_dma_ctx_we, &self->s_dma_ctx_wdata, &self->s_dma_ctx_done, &self->s_dma_ctx_err, &self->s_dma_ctx_cause, &self->s_wake_rxd, &self->x15_imp_wake_ps2, &self->s_dma_busy, &self->s_sleep_irq_n);
+    bac_63f81_n1_create(k, &self->c_bac0_7, vs_join(k, path, "bac0"), self->g_ncpus, self->g_fpu_by_core, (0), self->p_extal, &self->x8_imp_reset_n, self->p_nmi_n, self->p_firq_n, &self->x9_imp_irq_n, &self->s_d_mrdy, self->p_dma_breq_n, self->p_halt_n, &self->s_e_bus, &self->x10_open_e_n, &self->s_q_bus, self->p_ba, self->p_bs, &self->s_rw_n_bus, &self->s_vma_bus, &self->s_e_d_bus, &self->s_a, &self->s_dec_bac, &self->s_d_out, &self->s_d_in, &self->s_eirq_n, self->p_fic, &self->s_cacheable, &self->s_acc_cacheable_s, &self->x11_tie_mrdy_eprom, &self->s_mrdy_64, self->p_sysclk, &self->s_eth_clk, &self->s_perclk, self->p_cpuclk, self->p_memclk, &self->x12_tie_cs, &self->x13_tie_mmu_cs, &self->s_mmu_mrdy, &self->s_d_mux_out.a[12], &self->s_d_mux_in.a[12], &self->x14_tie_mux_mrdy, &self->s_bus_master, &self->s_mmu_d_out, &self->s_dma_inv_valid, &self->s_dma_inv_base, &self->s_dma_inv_len, &self->s_dma_inv_busy, &self->s_dma_ctx_req, &self->s_dma_ctx_wr, &self->s_dma_ctx_addr, &self->s_dma_ctx_idx, &self->s_dma_ctx_rd, &self->s_dma_ctx_rdata, &self->s_dma_ctx_rvalid, &self->s_dma_ctx_we, &self->s_dma_ctx_wdata, &self->s_dma_ctx_done, &self->s_dma_ctx_err, &self->s_dma_ctx_cause, &self->s_wake_rxd, &self->x15_imp_wake_ps2, &self->s_dma_busy, &self->s_sleep_irq_n);
     vs_register_signal(k, &self->x17_tie_rom_enable, (uint64_t) (0));
     vs_name(k, &self->x17_tie_rom_enable, path, "tie_rom_enable", 1);
     vs_tie_fields(&self->s_cs, 21, &self->x17_tie_rom_enable, 0, 1);
@@ -2013,7 +1734,7 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
     vs_register_signal(k, &self->x116_tie_irq_n, (uint64_t) (0));
     vs_name(k, &self->x116_tie_irq_n, path, "tie_irq_n", 1);
     vs_tie_fields(&self->x116_tie_irq_n, 0, &self->s_eirq_n, 15, 1);
-    dma_63f44_create(k, &self->c_dma0_112, vs_join(k, path, "dma0"), (INT64_C(4)), INT64_C(512), 1, 1, self->p_cpuclk, &self->x113_imp_rst_n, &self->s_e_d_bus, &self->s_dma_cs_ctrl, &self->s_dma_cs_ch, &self->x114_tie_addr, &self->s_d_mux_out.a[16], &self->s_d_mux_in.a[16], &self->s_rw_n_bus, &self->x115_tie_mrdy, &self->x116_tie_irq_n, &self->s_dma_m_req, &self->s_dma_m_ready, &self->s_dma_m_wr, &self->s_dma_m_addr, &self->s_dma_m_mask, &self->s_dma_m_wdata, &self->s_dma_m_rsp_valid, &self->s_dma_m_rsp_data, &self->s_dma_m_rsp_err, &self->s_dma_m_rsp_cacheable, &self->s_dma_m_cach, &self->s_dma_inv_valid, &self->s_dma_inv_base, &self->s_dma_inv_len, &self->s_dma_inv_busy, &self->s_dma_ctx_req, &self->s_dma_ctx_wr, &self->s_dma_ctx_addr, &self->s_dma_ctx_idx, &self->s_dma_ctx_rd, &self->s_dma_ctx_rdata, &self->s_dma_ctx_rvalid, &self->s_dma_ctx_we, &self->s_dma_ctx_wdata, &self->s_dma_ctx_done, &self->s_dma_ctx_err, &self->s_dma_ctx_cause, &self->s_dma_busy);
+    dma_63f44_create(k, &self->c_dma0_112, vs_join(k, path, "dma0"), (INT64_C(4)), INT64_C(512), 1, 1, self->p_cpuclk, &self->x113_imp_rst_n, &self->s_e_d_bus, &self->s_dma_cs_ctrl, &self->s_dma_cs_ch, &self->x114_tie_addr, &self->s_d_mux_out.a[16], &self->s_d_mux_in.a[16], &self->s_rw_n_bus, &self->x115_tie_mrdy, &self->x116_tie_irq_n, &self->s_dma_m_req, &self->s_dma_m_ready, &self->s_dma_m_wr, &self->s_dma_m_addr, &self->s_dma_m_mask, &self->s_dma_m_wdata, &self->s_dma_m_rsp_valid, &self->s_dma_m_rsp_data, &self->s_dma_m_rsp_err, &self->s_dma_m_rsp_cacheable, &self->s_dma_m_cach, &self->s_dma_inv_valid_o, &self->s_dma_inv_base_o, &self->s_dma_inv_len_o, &self->s_dma_inv_busy_d, &self->s_dma_ctx_req, &self->s_dma_ctx_wr, &self->s_dma_ctx_addr, &self->s_dma_ctx_idx, &self->s_dma_ctx_rd, &self->s_dma_ctx_rdata, &self->s_dma_ctx_rvalid, &self->s_dma_ctx_we, &self->s_dma_ctx_wdata, &self->s_dma_ctx_done, &self->s_dma_ctx_err, &self->s_dma_ctx_cause, &self->s_dma_busy);
     vs_register_signal(k, &self->x118_imp_reset_n, (uint64_t) (0));
     vs_name(k, &self->x118_imp_reset_n, path, "imp_reset_n", 1);
     vs_register_signal(k, &self->x119_tie_reg_cs, (uint64_t) (0));
@@ -2023,7 +1744,7 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
     vs_name(k, &self->x120_imp_l2_flush, path, "imp_l2_flush", 1);
     vs_register_signal(k, &self->x121_open_l2_flush_busy, (uint64_t) (0));
     vs_name(k, &self->x121_open_l2_flush_busy, path, "open_l2_flush_busy", 1);
-    amc_63f42_create(k, &self->c_amc0_117, vs_join(k, path, "amc0"), (1), INT64_C(256), INT64_C(4), 1, 0, INT64_C(4), self->g_link_present, &self->x118_imp_reset_n, self->p_mrdy, &self->s_mrdy_64, &self->s_e_64, &self->s_q_64, &self->s_rw_n_64, &self->s_vma_64, &self->s_e_d_bus, &self->s_q_bus, &self->s_rw_n_bus, &self->s_vma_bus, &self->s_a, &self->s_a_64, &self->s_d_mux_out.a[21], &self->s_d_mux_in.a[21], &self->s_d_in_64, &self->s_d_out_64, &self->s_byte_mask_64, &self->s_a_lo_64, &self->s_b8_64, &self->s_bd_in_64, &self->s_bd_out_64, &self->x119_tie_reg_cs, &self->s_d_mux_out.a[20], &self->s_d_mux_in.a[20], &self->s_link_ready_i, &self->s_link_rst_n_i, &self->s_link_up_i, &self->s_lk_req_valid, &self->s_lk_req_ready, &self->s_lk_req_op, &self->s_lk_req_addr, &self->s_lk_req_len, &self->s_lk_req_cwf, &self->s_lk_req_id, &self->s_lk_req_mask, &self->s_lk_req_ackreq, &self->s_lk_wd_valid, &self->s_lk_wd_ready, &self->s_lk_wd_data, &self->s_lk_rd_valid, &self->s_lk_rd_data, &self->s_lk_rd_id, &self->s_lk_rd_idx, &self->s_lk_rd_last, &self->s_lk_wa_valid, &self->s_lk_wa_id, &self->s_lk_wa_err, &self->s_acia1_to_ext, self->p_cpuclk, &self->s_dma_m_req, &self->s_dma_m_wr, &self->s_dma_m_addr, &self->s_dma_m_mask, &self->s_dma_m_wdata, &self->s_dma_m_ready, &self->s_dma_m_rsp_valid, &self->s_dma_m_rsp_data, &self->s_dma_m_rsp_err, &self->s_dma_m_rsp_cacheable, &self->s_dma_active, &self->s_acc_cacheable_s, &self->s_dma_m_cach, &self->x120_imp_l2_flush, &self->x121_open_l2_flush_busy);
+    amc_63f42_create(k, &self->c_amc0_117, vs_join(k, path, "amc0"), (1), INT64_C(256), INT64_C(4), 1, 0, INT64_C(4), self->g_link_present, &self->x118_imp_reset_n, self->p_mrdy, &self->s_mrdy_64, &self->s_e_64, &self->s_q_64, &self->s_rw_n_64, &self->s_vma_64, &self->s_e_d_bus, &self->s_q_bus, &self->s_rw_n_bus, &self->s_vma_bus, &self->s_a, &self->s_a_64, &self->s_d_mux_out.a[21], &self->s_d_mux_in.a[21], &self->s_d_in_64, &self->s_d_out_64, &self->s_byte_mask_64, &self->s_a_lo_64, &self->s_b8_64, &self->s_bd_in_64, &self->s_bd_out_64, &self->x119_tie_reg_cs, &self->s_d_mux_out.a[20], &self->s_d_mux_in.a[20], &self->s_link_ready_i, &self->s_link_rst_n_i, &self->s_link_up_i, &self->s_lk_req_valid, &self->s_lk_req_ready, &self->s_lk_req_op, &self->s_lk_req_addr, &self->s_lk_req_len, &self->s_lk_req_cwf, &self->s_lk_req_id, &self->s_lk_req_mask, &self->s_lk_req_ackreq, &self->s_lk_wd_valid, &self->s_lk_wd_ready, &self->s_lk_wd_data, &self->s_lk_rd_valid, &self->s_lk_rd_data, &self->s_lk_rd_id, &self->s_lk_rd_idx, &self->s_lk_rd_last, &self->s_lk_wa_valid, &self->s_lk_wa_id, &self->s_lk_wa_err, &self->s_acia1_to_ext, self->p_cpuclk, &self->s_dma_m_req, &self->s_dma_m_wr, &self->s_dma_m_addr, &self->s_dma_m_mask, &self->s_dma_m_wdata, &self->s_dma_m_ready, &self->s_dma_m_rsp_valid, &self->s_dma_m_rsp_data, &self->s_dma_m_rsp_err, &self->s_dma_m_rsp_cacheable, &self->s_dma_active, &self->s_acc_cacheable_s, &self->s_dma_m_cach, &self->x120_imp_l2_flush, &self->x121_open_l2_flush_busy, &self->s_mnt_inv_valid, &self->s_mnt_inv_base, &self->s_mnt_inv_len, &self->s_dma_inv_busy, &self->s_mnt_inv_nack, &self->s_mnt_inv_hold);
     if (self->g_link_present)
     {
         self->g_link_on_122 = vs_alloc(k, sizeof(*self->g_link_on_122));
@@ -2056,6 +1777,40 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
     vs_register_signal(k, &self->x133_imp_valid_addr2, (uint64_t) (0));
     vs_name(k, &self->x133_imp_valid_addr2, path, "imp_valid_addr2", 1);
     ram_61f512_create(k, &self->c_intram0_124, vs_join(k, path, "intram0"), self->p_memclk, &self->x125_imp_rw, &self->x126_tie_address, &self->s_d_mux_out.a[13], &self->s_d_mux_in.a[13], &self->x127_imp_memclk2, &self->x128_imp_rw2, &self->x129_imp_address2, &self->x130_imp_data_in2, &self->x131_open_data_out2, &self->x132_imp_valid_addr, &self->x133_imp_valid_addr2);
+
+    {
+        int64_t l = INT64_C(1), r = (INT64_C(22)), i, n;
+        n = r >= l ? r - l + 1 : 0;
+        self->n_g_sel_g_134 = n;
+        self->g_sel_g_134 = vs_alloc(k, (size_t) (n > 0 ? n : 1) * sizeof(*self->g_sel_g_134));
+        for (i = 0; i < n; i++)
+        {
+            char name[64];
+            struct soc09_n1_g10 *b = &self->g_sel_g_134[i];
+            int64_t v = l + i;
+            snprintf(name, sizeof(name), "sel_g(%lld)", (long long) v);
+            b->up = self;
+            b->gp_i = v;
+            soc09_n1_g10_create(k, b, vs_join(k, path, name));
+        }
+    }
+
+    {
+        int64_t l = INT64_C(0), r = INT64_C(7), i, n;
+        n = r >= l ? r - l + 1 : 0;
+        self->n_g_mmus_g_135 = n;
+        self->g_mmus_g_135 = vs_alloc(k, (size_t) (n > 0 ? n : 1) * sizeof(*self->g_mmus_g_135));
+        for (i = 0; i < n; i++)
+        {
+            char name[64];
+            struct soc09_n1_g11 *b = &self->g_mmus_g_135[i];
+            int64_t v = l + i;
+            snprintf(name, sizeof(name), "mmus_g(%lld)", (long long) v);
+            b->up = self;
+            b->gp_k = v;
+            soc09_n1_g11_create(k, b, vs_join(k, path, name));
+        }
+    }
 
     {
         vs_sig *sens[2];
@@ -2230,10 +1985,62 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
     }
 
     {
+        vs_sig *sens[2];
+        size_t n = 0;
+        sens[n++] = &self->s_dma_inv_valid_o;
+        sens[n++] = &self->s_mnt_inv_valid;
+        vs_register_process(k, soc09_n1_p22, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[3];
+        size_t n = 0;
+        sens[n++] = &self->s_dma_inv_base_o;
+        sens[n++] = &self->s_dma_inv_valid_o;
+        sens[n++] = &self->s_mnt_inv_base;
+        vs_register_process(k, soc09_n1_p23, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[3];
+        size_t n = 0;
+        sens[n++] = &self->s_dma_inv_len_o;
+        sens[n++] = &self->s_dma_inv_valid_o;
+        sens[n++] = &self->s_mnt_inv_len;
+        vs_register_process(k, soc09_n1_p24, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[2];
+        size_t n = 0;
+        sens[n++] = &self->s_mnt_inv_valid;
+        sens[n++] = &self->s_dma_inv_valid_o;
+        vs_register_process(k, soc09_n1_p25, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[2];
+        size_t n = 0;
+        sens[n++] = &self->s_dma_inv_busy_r;
+        sens[n++] = &self->s_mnt_inv_hold;
+        vs_register_process(k, soc09_n1_p26, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        uint8_t edges[1];
+        memset(edges, 0, sizeof(edges));
+        size_t n = 0;
+        edges[n] = 1;
+        sens[n++] = &(*self->p_cpuclk);
+        vs_register_process_edges(k, soc09_n1_p27, self, sens, NULL, edges, n);
+    }
+
+    {
         vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_rw_n_bus;
-        vs_register_process(k, soc09_n1_i22, self, sens, n);
+        vs_register_process(k, soc09_n1_i28, self, sens, n);
     }
 
     {
@@ -2241,35 +2048,35 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         size_t n = 0;
         sens[n++] = &self->s_vma_bus;
         sens[n++] = &self->s_cs;
-        vs_register_process(k, soc09_n1_i23, self, sens, n);
+        vs_register_process(k, soc09_n1_i29, self, sens, n);
     }
 
     {
         vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_e_64;
-        vs_register_process(k, soc09_n1_p24, self, sens, n);
+        vs_register_process(k, soc09_n1_p30, self, sens, n);
     }
 
     {
         vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_q_64;
-        vs_register_process(k, soc09_n1_p25, self, sens, n);
+        vs_register_process(k, soc09_n1_p31, self, sens, n);
     }
 
     {
         vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_rw_n_64;
-        vs_register_process(k, soc09_n1_p26, self, sens, n);
+        vs_register_process(k, soc09_n1_p32, self, sens, n);
     }
 
     {
         vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_vma_64;
-        vs_register_process(k, soc09_n1_p27, self, sens, n);
+        vs_register_process(k, soc09_n1_p33, self, sens, n);
     }
 
     {
@@ -2282,40 +2089,30 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         sens[n++] = &self->s_rw_n_bus;
         masks[n] = UINT64_C(0x1);
         sens[n++] = &self->s_cs;
-        vs_register_process_masked(k, soc09_n1_p28, self, sens, masks, n);
+        vs_register_process_masked(k, soc09_n1_p34, self, sens, masks, n);
     }
 
     {
         vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_mrdy_64;
-        vs_register_process(k, soc09_n1_p29, self, sens, n);
+        vs_register_process(k, soc09_n1_p35, self, sens, n);
     }
-    vs_register_process(k, soc09_n1_p30, self, NULL, 0);
-    vs_register_process(k, soc09_n1_p31, self, NULL, 0);
+    vs_register_process(k, soc09_n1_p36, self, NULL, 0);
+    vs_register_process(k, soc09_n1_p37, self, NULL, 0);
 
     {
         vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_mmu_d_out;
-        vs_register_process(k, soc09_n1_p32, self, sens, n);
+        vs_register_process(k, soc09_n1_p38, self, sens, n);
     }
 
     {
         vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_mmu_mrdy;
-        vs_register_process(k, soc09_n1_p33, self, sens, n);
-    }
-
-    {
-        vs_sig *sens[1];
-        uint64_t masks[1];
-        { size_t j; for (j = 0; j < 1; j++) { masks[j] = UINT64_MAX; } }
-        size_t n = 0;
-        masks[n] = UINT64_C(0xFF);
-        sens[n++] = &self->s_d_mux_out.a[0];
-        vs_register_process_masked(k, soc09_n1_p34, self, sens, masks, n);
+        vs_register_process(k, soc09_n1_p39, self, sens, n);
     }
 
     {
@@ -2325,14 +2122,14 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         size_t n = 0;
         masks[n] = UINT64_C(0x2);
         sens[n++] = &(*self->p_acia_rx);
-        vs_register_process_masked(k, soc09_n1_p35, self, sens, masks, n);
+        vs_register_process_masked(k, soc09_n1_p40, self, sens, masks, n);
     }
 
     {
         vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_a1_rx;
-        vs_register_process(k, soc09_n1_p36, self, sens, n);
+        vs_register_process(k, soc09_n1_p41, self, sens, n);
     }
 
     {
@@ -2342,7 +2139,7 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         size_t n = 0;
         edges[n] = 1;
         sens[n++] = &(*self->p_sysclk);
-        vs_register_process_edges(k, soc09_n1_p37, self, sens, NULL, edges, n);
+        vs_register_process_edges(k, soc09_n1_p42, self, sens, NULL, edges, n);
     }
 
     {
@@ -2355,7 +2152,7 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         masks[n] = UINT64_C(0x2);
         sens[n++] = &self->s_acia1_sel;
         sens[n++] = &(*self->p_acia1_ext_rx);
-        vs_register_process_masked(k, soc09_n1_p38, self, sens, masks, n);
+        vs_register_process_masked(k, soc09_n1_p43, self, sens, masks, n);
     }
 
     {
@@ -2368,7 +2165,7 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         masks[n] = UINT64_C(0x2);
         sens[n++] = &self->s_acia1_sel;
         sens[n++] = &(*self->p_acia1_ext_cts_n);
-        vs_register_process_masked(k, soc09_n1_p39, self, sens, masks, n);
+        vs_register_process_masked(k, soc09_n1_p44, self, sens, masks, n);
     }
 
     {
@@ -2381,7 +2178,7 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         masks[n] = UINT64_C(0x2);
         sens[n++] = &self->s_acia1_sel;
         sens[n++] = &(*self->p_acia1_ext_dcd_n);
-        vs_register_process_masked(k, soc09_n1_p40, self, sens, masks, n);
+        vs_register_process_masked(k, soc09_n1_p45, self, sens, masks, n);
     }
 
     {
@@ -2392,7 +2189,7 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         sens[n++] = &self->s_a1_tx;
         masks[n] = UINT64_C(0x2);
         sens[n++] = &self->s_acia1_sel;
-        vs_register_process_masked(k, soc09_n1_p41, self, sens, masks, n);
+        vs_register_process_masked(k, soc09_n1_p46, self, sens, masks, n);
     }
 
     {
@@ -2403,7 +2200,7 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         sens[n++] = &self->s_a1_rts_n;
         masks[n] = UINT64_C(0x2);
         sens[n++] = &self->s_acia1_sel;
-        vs_register_process_masked(k, soc09_n1_p42, self, sens, masks, n);
+        vs_register_process_masked(k, soc09_n1_p47, self, sens, masks, n);
     }
 
     {
@@ -2414,7 +2211,7 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         sens[n++] = &self->s_a1_tx;
         masks[n] = UINT64_C(0x2);
         sens[n++] = &self->s_acia1_sel;
-        vs_register_process_masked(k, soc09_n1_p43, self, sens, masks, n);
+        vs_register_process_masked(k, soc09_n1_p48, self, sens, masks, n);
     }
 
     {
@@ -2425,14 +2222,14 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         sens[n++] = &self->s_a1_rts_n;
         masks[n] = UINT64_C(0x2);
         sens[n++] = &self->s_acia1_sel;
-        vs_register_process_masked(k, soc09_n1_p44, self, sens, masks, n);
+        vs_register_process_masked(k, soc09_n1_p49, self, sens, masks, n);
     }
 
     {
         vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_sleep_irq_n;
-        vs_register_process(k, soc09_n1_p45, self, sens, n);
+        vs_register_process(k, soc09_n1_p50, self, sens, n);
     }
 
     {
@@ -2442,15 +2239,44 @@ void soc09_n1_create(vs_kernel *k, soc09_n1 *self, const char *path, int64_t g_n
         size_t n = 0;
         masks[n] = UINT64_C(0xFF);
         sens[n++] = &(*self->p_ext_eirq_n);
-        vs_register_process_masked(k, soc09_n1_p46, self, sens, masks, n);
+        vs_register_process_masked(k, soc09_n1_p51, self, sens, masks, n);
     }
 
     {
-        vs_sig *sens[2];
+        vs_sig *sens[1];
+        uint64_t masks[1];
+        { size_t j; for (j = 0; j < 1; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        masks[n] = UINT64_C(0x40000000);
+        sens[n++] = &self->s_dec_bac;
+        vs_register_process_masked(k, soc09_n1_p52, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        uint64_t masks[1];
+        { size_t j; for (j = 0; j < 1; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        masks[n] = UINT64_C(0x780000000);
+        sens[n++] = &self->s_dec_bac;
+        vs_register_process_masked(k, soc09_n1_p53, self, sens, masks, n);
+    }
+
+    {
+        vs_sig *sens[1];
         size_t n = 0;
         sens[n++] = &self->s_a;
-        sens[n++] = &self->s_bus_master;
-        vs_register_process(k, soc09_n1_p47, self, sens, n);
+        vs_register_process(k, soc09_n1_p54, self, sens, n);
+    }
+
+    {
+        vs_sig *sens[1];
+        uint64_t masks[1];
+        { size_t j; for (j = 0; j < 1; j++) { masks[j] = UINT64_MAX; } }
+        size_t n = 0;
+        masks[n] = UINT64_C(0x800000000);
+        sens[n++] = &self->s_dec_c_v;
+        vs_register_process_masked(k, soc09_n1_p55, self, sens, masks, n);
     }
 }
 

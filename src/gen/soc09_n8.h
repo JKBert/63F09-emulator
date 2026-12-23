@@ -31,6 +31,8 @@ struct soc09_n8_g6;
 struct soc09_n8_g7;
 struct soc09_n8_g8;
 struct soc09_n8_g9;
+struct soc09_n8_g10;
+struct soc09_n8_g11;
 typedef struct soc09_n8
 {
     int64_t g_number_of_pia;
@@ -63,7 +65,7 @@ typedef struct soc09_n8
     vs_sig *p_fic;
     vs_sig *p_vma;
     vs_sig *p_byte_mask;
-    std_logic_matrix_28_s *p_pia_port_data;
+    std_logic_matrix_17_s *p_pia_port_data;
     vs_sig *p_pia_c1;
     vs_sig *p_pia_c2;
     vs_sig *p_acia_rx;
@@ -128,6 +130,8 @@ typedef struct soc09_n8
     std_logic_matrix_s s_d_mux_in;
     std_logic_matrix_s s_d_mux_out;
     vs_sig s_cs;
+    vs_sig s_dec_c_v;
+    vs_sig s_dec_bac;
     vs_sig s_mmu_cs;
     vs_sig s_mmu_mrdy;
     vs_sig s_mmu_d_out;
@@ -196,6 +200,16 @@ typedef struct soc09_n8
     vs_sig s_dma_inv_base;
     vs_sig s_dma_inv_len;
     vs_sig s_dma_inv_busy;
+    vs_sig s_dma_inv_valid_o;
+    vs_sig s_dma_inv_base_o;
+    vs_sig s_dma_inv_len_o;
+    vs_sig s_dma_inv_busy_d;
+    vs_sig s_dma_inv_busy_r;
+    vs_sig s_mnt_inv_valid;
+    vs_sig s_mnt_inv_base;
+    vs_sig s_mnt_inv_len;
+    vs_sig s_mnt_inv_nack;
+    vs_sig s_mnt_inv_hold;
     vs_sig s_dma_ctx_req;
     vs_sig s_dma_ctx_wr;
     vs_sig s_dma_ctx_rd;
@@ -231,7 +245,6 @@ typedef struct soc09_n8
     vs_sig s_a1_rts_n;
     vs_sig s_a1_cts_n;
     vs_sig s_a1_dcd_n;
-    vs_sig s_dummy;
     struct soc09_n8_g0 *g_data_iobuffer_0;
     int64_t n_g_data_iobuffer_0;
     struct soc09_n8_g1 *g_address_obuffer_1;
@@ -371,8 +384,12 @@ typedef struct soc09_n8
     vs_sig x131_open_data_out2;
     vs_sig x132_imp_valid_addr;
     vs_sig x133_imp_valid_addr2;
+    struct soc09_n8_g10 *g_sel_g_134;
+    int64_t n_g_sel_g_134;
+    struct soc09_n8_g11 *g_mmus_g_135;
+    int64_t n_g_mmus_g_135;
 } soc09_n8;
 
-void soc09_n8_create(vs_kernel *k, soc09_n8 *self, const char *path, int64_t g_number_of_pia, int64_t g_number_of_acia, int64_t g_number_of_ptm, uint64_t g_link_present, uint64_t g_fpu_by_core, int64_t g_ncpus, vs_sig *extal, vs_sig *reset_n, vs_sig *nmi_n, vs_sig *firq_n, vs_sig *irq_n, vs_sig *mrdy, vs_sig *dma_breq_n, vs_sig *halt_n, vs_sig *e, vs_sig *ba, vs_sig *bs, vs_sig *rw_n, vs_sig *q, vs_sig *addr, vs_sig *bdata, vs_sig *b8, vs_sig *data, vs_sig *ext_eirq_n, vs_sig *cpuclk, vs_sig *sysclk, vs_sig *memclk, vs_sig *fic, vs_sig *vma, vs_sig *byte_mask, std_logic_matrix_28_s *pia_port_data, vs_sig *pia_c1, vs_sig *pia_c2, vs_sig *acia_rx, vs_sig *acia_tx, vs_sig *acia_rts_n, vs_sig *acia_cts_n, vs_sig *acia_dcd_n, vs_sig *acia1_ext_rx, vs_sig *acia1_ext_tx, vs_sig *acia1_ext_rts_n, vs_sig *acia1_ext_cts_n, vs_sig *acia1_ext_dcd_n, vs_sig *link_alert_n, vs_sig *link_tx_p, vs_sig *link_tx_n, vs_sig *link_txclk_p, vs_sig *link_txclk_n, vs_sig *link_rx_p, vs_sig *link_rx_n, vs_sig *link_rxclk_p, vs_sig *link_rxclk_n, vs_sig *link_ready, vs_sig *link_rst_n, statb_t_2_s *ptm_o, statb_t_2_s *ptm_c_n, statb_t_2_s *ptm_g_n, vs_sig *spi_miso, vs_sig *spi_mosi, vs_sig *spi_ss, vs_sig *spi_sclk, vs_sig *twi_sda, vs_sig *twi_scl, vs_sig *i2s_bclk, vs_sig *i2s_lrclk, vs_sig *i2s_sd_out, vs_sig *i2s_sd_in, vs_sig *i2s_mclk, vs_sig *i2s_bclk_in, vs_sig *i2s_lrclk_in, vs_sig *i2s_slave, vs_sig *ps2_kb_clk_in, vs_sig *ps2_kb_dat_in, vs_sig *ps2_kb_clk_low, vs_sig *ps2_kb_dat_low, vs_sig *ps2_ms_clk_in, vs_sig *ps2_ms_dat_in, vs_sig *ps2_ms_clk_low, vs_sig *ps2_ms_dat_low, vs_sig *eth_refclk, vs_sig *eth_txd, vs_sig *eth_tx_en, vs_sig *eth_rxd, vs_sig *eth_crs_dv, vs_sig *eth_rx_er, vs_sig *eth_mdc, vs_sig *eth_mdio, vs_sig *eth_rst_n);
+void soc09_n8_create(vs_kernel *k, soc09_n8 *self, const char *path, int64_t g_number_of_pia, int64_t g_number_of_acia, int64_t g_number_of_ptm, uint64_t g_link_present, uint64_t g_fpu_by_core, int64_t g_ncpus, vs_sig *extal, vs_sig *reset_n, vs_sig *nmi_n, vs_sig *firq_n, vs_sig *irq_n, vs_sig *mrdy, vs_sig *dma_breq_n, vs_sig *halt_n, vs_sig *e, vs_sig *ba, vs_sig *bs, vs_sig *rw_n, vs_sig *q, vs_sig *addr, vs_sig *bdata, vs_sig *b8, vs_sig *data, vs_sig *ext_eirq_n, vs_sig *cpuclk, vs_sig *sysclk, vs_sig *memclk, vs_sig *fic, vs_sig *vma, vs_sig *byte_mask, std_logic_matrix_17_s *pia_port_data, vs_sig *pia_c1, vs_sig *pia_c2, vs_sig *acia_rx, vs_sig *acia_tx, vs_sig *acia_rts_n, vs_sig *acia_cts_n, vs_sig *acia_dcd_n, vs_sig *acia1_ext_rx, vs_sig *acia1_ext_tx, vs_sig *acia1_ext_rts_n, vs_sig *acia1_ext_cts_n, vs_sig *acia1_ext_dcd_n, vs_sig *link_alert_n, vs_sig *link_tx_p, vs_sig *link_tx_n, vs_sig *link_txclk_p, vs_sig *link_txclk_n, vs_sig *link_rx_p, vs_sig *link_rx_n, vs_sig *link_rxclk_p, vs_sig *link_rxclk_n, vs_sig *link_ready, vs_sig *link_rst_n, statb_t_2_s *ptm_o, statb_t_2_s *ptm_c_n, statb_t_2_s *ptm_g_n, vs_sig *spi_miso, vs_sig *spi_mosi, vs_sig *spi_ss, vs_sig *spi_sclk, vs_sig *twi_sda, vs_sig *twi_scl, vs_sig *i2s_bclk, vs_sig *i2s_lrclk, vs_sig *i2s_sd_out, vs_sig *i2s_sd_in, vs_sig *i2s_mclk, vs_sig *i2s_bclk_in, vs_sig *i2s_lrclk_in, vs_sig *i2s_slave, vs_sig *ps2_kb_clk_in, vs_sig *ps2_kb_dat_in, vs_sig *ps2_kb_clk_low, vs_sig *ps2_kb_dat_low, vs_sig *ps2_ms_clk_in, vs_sig *ps2_ms_dat_in, vs_sig *ps2_ms_clk_low, vs_sig *ps2_ms_dat_low, vs_sig *eth_refclk, vs_sig *eth_txd, vs_sig *eth_tx_en, vs_sig *eth_rxd, vs_sig *eth_crs_dv, vs_sig *eth_rx_er, vs_sig *eth_mdc, vs_sig *eth_mdio, vs_sig *eth_rst_n);
 
 #endif

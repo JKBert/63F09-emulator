@@ -16,15 +16,15 @@ static uint64_t f_crc8_0(eth_63f62 *self, uint64_t a_c, uint64_t a_d);
 
 static int64_t f_idx_2(eth_63f62 *self, uint64_t a_p, int64_t a_n)
 {
-    int64_t v_r_63440 = INT64_C(0);
+    int64_t v_r_35920 = INT64_C(0);
     for (int64_t i_1 = INT64_C(0); i_1 <= INT64_C(15); i_1++)
     {
         if (((i_1 < a_n) & (((a_p >> ((i_1) - 0)) & 1) == 1)))
         {
-            v_r_63440 = (v_r_63440 + vs_ipow(INT64_C(2), i_1));
+            v_r_35920 = (v_r_35920 + vs_ipow(INT64_C(2), i_1));
         }
     }
-    return v_r_63440;
+    return v_r_35920;
 }
 
 static uint64_t f_lo_0(eth_63f62 *self, uint64_t a_v)
@@ -39,44 +39,44 @@ static uint64_t f_hi_0(eth_63f62 *self, uint64_t a_v)
 
 static uint64_t f_bin_2(eth_63f62 *self, uint64_t a_g)
 {
-    uint64_t v_b_25872 = 0;
-    uint64_t v_p_25744 = 0;
-    v_p_25744 = 0;
+    uint64_t v_b_35120 = 0;
+    uint64_t v_p_14320 = 0;
+    v_p_14320 = 0;
     for (int64_t i_5 = INT64_C(15); i_5 >= INT64_C(0); i_5--)
     {
-        v_p_25744 = (v_p_25744 ^ ((a_g >> ((i_5) - 0)) & 1));
-        v_b_25872 = (v_b_25872 & ~((UINT64_C(1)) << ((i_5) - 0))) | (((uint64_t)(v_p_25744) << ((i_5) - 0)) & ((UINT64_C(1)) << ((i_5) - 0)));
+        v_p_14320 = (v_p_14320 ^ ((a_g >> ((i_5) - 0)) & 1));
+        v_b_35120 = (v_b_35120 & ~((UINT64_C(1)) << ((i_5) - 0))) | (((uint64_t)(v_p_14320) << ((i_5) - 0)) & ((UINT64_C(1)) << ((i_5) - 0)));
     }
-    return v_b_25872;
+    return v_b_35120;
 }
 
 static uint64_t f_gray_2(eth_63f62 *self, uint64_t a_b)
 {
-    uint64_t v_g_23664 = 0;
+    uint64_t v_g_11248 = 0;
     for (int64_t i_11 = INT64_C(0); i_11 <= INT64_C(14); i_11++)
     {
-        v_g_23664 = (v_g_23664 & ~((UINT64_C(1)) << ((i_11) - 0))) | (((uint64_t)((((a_b >> ((i_11) - 0)) & 1) ^ ((a_b >> (((i_11 + INT64_C(1))) - 0)) & 1))) << ((i_11) - 0)) & ((UINT64_C(1)) << ((i_11) - 0)));
+        v_g_11248 = (v_g_11248 & ~((UINT64_C(1)) << ((i_11) - 0))) | (((uint64_t)((((a_b >> ((i_11) - 0)) & 1) ^ ((a_b >> (((i_11 + INT64_C(1))) - 0)) & 1))) << ((i_11) - 0)) & ((UINT64_C(1)) << ((i_11) - 0)));
     }
-    v_g_23664 = (v_g_23664 & ~(UINT64_C(0x1) << 15)) | (((uint64_t)(((a_b >> 15) & 1)) << 15) & (UINT64_C(0x1) << 15));
-    return v_g_23664;
+    v_g_11248 = (v_g_11248 & ~(UINT64_C(0x1) << 15)) | (((uint64_t)(((a_b >> 15) & 1)) << 15) & (UINT64_C(0x1) << 15));
+    return v_g_11248;
 }
 
 static uint64_t f_crc8_0(eth_63f62 *self, uint64_t a_c, uint64_t a_d)
 {
-    uint64_t v_r_23440 = 0;
-    v_r_23440 = a_c;
+    uint64_t v_r_11792 = 0;
+    v_r_11792 = a_c;
     for (int64_t i_13 = INT64_C(0); i_13 <= INT64_C(7); i_13++)
     {
-        if (((((v_r_23440 >> 0) & 1) ^ ((a_d >> ((i_13) - 0)) & 1)) == 1))
+        if (((((v_r_11792 >> 0) & 1) ^ ((a_d >> ((i_13) - 0)) & 1)) == 1))
         {
-            v_r_23440 = ((((uint64_t)(0) << 31) | ((v_r_23440 >> (1)) & UINT64_C(0x7FFFFFFF))) ^ UINT64_C(0xEDB88320));
+            v_r_11792 = ((((uint64_t)(0) << 31) | ((v_r_11792 >> (1)) & UINT64_C(0x7FFFFFFF))) ^ UINT64_C(0xEDB88320));
         }
         else
         {
-            v_r_23440 = (((uint64_t)(0) << 31) | ((v_r_23440 >> (1)) & UINT64_C(0x7FFFFFFF)));
+            v_r_11792 = (((uint64_t)(0) << 31) | ((v_r_11792 >> (1)) & UINT64_C(0x7FFFFFFF)));
         }
     }
-    return v_r_23440;
+    return v_r_11792;
 }
 
 static void eth_63f62_p0(void *inst)

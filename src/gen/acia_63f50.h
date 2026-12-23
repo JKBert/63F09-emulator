@@ -88,7 +88,6 @@ typedef struct acia_63f50
     vs_sig s_txie;
     vs_sig s_rxie;
     vs_sig s_status_rxr_set;
-    vs_sig s_status_txr_set;
     vs_sig s_status_fer_set;
     vs_sig s_status_fer_clr;
     vs_sig s_status_oer_set;
@@ -130,8 +129,6 @@ typedef struct acia_63f50
     vs_sig s_rx_data_ctrl;
     vs_sig s_rx_shift_ctrl;
     vs_sig s_tx_shift_ctrl;
-    vs_sig s_rx_count_ctrl;
-    vs_sig s_tx_count_ctrl;
     vs_sig s_rxc;
     vs_sig s_txc;
     vs_sig s_clockdiv;

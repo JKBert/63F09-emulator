@@ -1219,7 +1219,6 @@ static void acia_63f50_p62(void *inst)
 static void acia_63f50_p63(void *inst)
 {
     acia_63f50 *self = inst;
-    vs_drive(&self->s_status_txr_set, 0);
     switch ((uint32_t) self->s_tx_current_state.cur)
     {
         case 0:
@@ -1282,14 +1281,12 @@ static void acia_63f50_p63(void *inst)
         {
             vs_drive(&self->s_txout, 1);
             vs_drive(&self->s_tx_shift_ctrl, 3);
-            vs_drive(&self->s_status_txr_set, 1);
             vs_drive(&self->s_tx_next_state, 4);
             break;
         }
         default:
         {
             vs_drive(&self->s_txout, 1);
-            vs_drive(&self->s_status_txr_set, 1);
             vs_drive(&self->s_tx_shift_ctrl, 3);
             if ((self->s_tx_pend.cur == 1))
             {
@@ -1652,8 +1649,6 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
     vs_name(k, &self->s_rxie, path, "rxie", 1);
     vs_register_signal(k, &self->s_status_rxr_set, (uint64_t) (0));
     vs_name(k, &self->s_status_rxr_set, path, "status_rxr_set", 1);
-    vs_register_signal(k, &self->s_status_txr_set, (uint64_t) (0));
-    vs_name(k, &self->s_status_txr_set, path, "status_txr_set", 1);
     vs_register_signal(k, &self->s_status_fer_set, (uint64_t) (0));
     vs_name(k, &self->s_status_fer_set, path, "status_fer_set", 1);
     vs_register_signal(k, &self->s_status_fer_clr, (uint64_t) (0));
@@ -1736,10 +1731,6 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
     vs_name(k, &self->s_rx_shift_ctrl, path, "rx_shift_ctrl", 32);
     vs_register_signal(k, &self->s_tx_shift_ctrl, (uint64_t) (0));
     vs_name(k, &self->s_tx_shift_ctrl, path, "tx_shift_ctrl", 32);
-    vs_register_signal(k, &self->s_rx_count_ctrl, (uint64_t) (0));
-    vs_name(k, &self->s_rx_count_ctrl, path, "rx_count_ctrl", 32);
-    vs_register_signal(k, &self->s_tx_count_ctrl, (uint64_t) (0));
-    vs_name(k, &self->s_tx_count_ctrl, path, "tx_count_ctrl", 32);
     vs_register_signal(k, &self->s_rxc, (uint64_t) (0));
     vs_name(k, &self->s_rxc, path, "rxc", 1);
     vs_register_signal(k, &self->s_txc, (uint64_t) (0));

@@ -85,6 +85,12 @@ typedef struct amc_63f42
     vs_sig *p_cacheable_dma;
     vs_sig *p_l2_flush;
     vs_sig *p_l2_flush_busy;
+    vs_sig *p_mnt_inv_valid;
+    vs_sig *p_mnt_inv_base;
+    vs_sig *p_mnt_inv_len;
+    vs_sig *p_mnt_inv_busy;
+    vs_sig *p_mnt_inv_nack;
+    vs_sig *p_mnt_inv_hold;
     vs_sig s_dma_state;
     vs_sig s_dma_t;
     vs_sig s_l_wr;
@@ -127,6 +133,29 @@ typedef struct amc_63f42
     vs_sig s_link_en;
     vs_sig s_link_rst_r;
     vs_sig s_acia1_ext_r;
+    vs_sig s_ms;
+    vs_sig s_m_addr_r;
+    vs_sig s_m_len_r;
+    vs_sig s_m_base;
+    vs_sig s_m_lenc;
+    vs_sig s_m_cmd;
+    vs_sig s_m_sum;
+    vs_sig s_m_busy;
+    vs_sig s_m_done;
+    vs_sig s_m_refused;
+    vs_sig s_m_errf;
+    vs_sig s_m_cause;
+    vs_sig s_m_firstl;
+    vs_sig s_m_lastl;
+    vs_sig s_m_l2_req;
+    vs_sig s_l2_mbusy;
+    vs_sig s_l2_mdone;
+    vs_sig s_l2_merr;
+    vs_sig s_l2s;
+    vs_sig s_l1s;
+    vs_sig s_l1cnt;
+    vs_sig s_m_l2e;
+    vs_sig s_mnt_valid_r;
     vs_sig s_cw_dec;
     vs_sig s_cw_addr;
     vs_sig s_cw_b8;
@@ -153,10 +182,12 @@ typedef struct amc_63f42
     int64_t v34_k;
     int64_t v35_n;
     int64_t v35_k;
+    uint64_t v36_refuse;
+    uint64_t v36_cause;
     struct amc_63f42_g0 *g_nol2_0;
     struct amc_63f42_g1 *g_withl2_1;
 } amc_63f42;
 
-void amc_63f42_create(vs_kernel *k, amc_63f42 *self, const char *path, uint64_t g_cached_memory, int64_t g_l2_size_kb, int64_t g_l2_ways, uint64_t g_l2_alloc_core, uint64_t g_l2_alloc_dma, int64_t g_number_of_windows, uint64_t g_link_present, vs_sig *reset_n, vs_sig *mrdy_ext, vs_sig *mrdy_int, vs_sig *e_ext, vs_sig *q_ext, vs_sig *rw_n_ext, vs_sig *vma_ext, vs_sig *e_int, vs_sig *q_int, vs_sig *rw_n_int, vs_sig *vma_int, vs_sig *a_int, vs_sig *a_ext, vs_sig *d_in_int, vs_sig *d_out_int, vs_sig *d_in_ext, vs_sig *d_out_ext, vs_sig *byte_mask, vs_sig *a_ext_lo, vs_sig *b8, vs_sig *bd_in, vs_sig *bd_out, vs_sig *reg_cs, vs_sig *reg_d_in, vs_sig *reg_d_out, vs_sig *link_ready, vs_sig *link_rst_n, vs_sig *link_up, vs_sig *lk_req_valid, vs_sig *lk_req_ready, vs_sig *lk_req_op, vs_sig *lk_req_addr, vs_sig *lk_req_len, vs_sig *lk_req_cwf, vs_sig *lk_req_id, vs_sig *lk_req_mask, vs_sig *lk_req_ackreq, vs_sig *lk_wd_valid, vs_sig *lk_wd_ready, vs_sig *lk_wd_data, vs_sig *lk_rd_valid, vs_sig *lk_rd_data, vs_sig *lk_rd_id, vs_sig *lk_rd_idx, vs_sig *lk_rd_last, vs_sig *lk_wa_valid, vs_sig *lk_wa_id, vs_sig *lk_wa_err, vs_sig *acia1_to_ext, vs_sig *clk, vs_sig *dma_req, vs_sig *dma_wr, vs_sig *dma_addr, vs_sig *dma_mask, vs_sig *dma_wdata, vs_sig *dma_ready, vs_sig *dma_rsp_valid, vs_sig *dma_rsp_data, vs_sig *dma_rsp_err, vs_sig *dma_rsp_cacheable, vs_sig *dma_active, vs_sig *cacheable_core, vs_sig *cacheable_dma, vs_sig *l2_flush, vs_sig *l2_flush_busy);
+void amc_63f42_create(vs_kernel *k, amc_63f42 *self, const char *path, uint64_t g_cached_memory, int64_t g_l2_size_kb, int64_t g_l2_ways, uint64_t g_l2_alloc_core, uint64_t g_l2_alloc_dma, int64_t g_number_of_windows, uint64_t g_link_present, vs_sig *reset_n, vs_sig *mrdy_ext, vs_sig *mrdy_int, vs_sig *e_ext, vs_sig *q_ext, vs_sig *rw_n_ext, vs_sig *vma_ext, vs_sig *e_int, vs_sig *q_int, vs_sig *rw_n_int, vs_sig *vma_int, vs_sig *a_int, vs_sig *a_ext, vs_sig *d_in_int, vs_sig *d_out_int, vs_sig *d_in_ext, vs_sig *d_out_ext, vs_sig *byte_mask, vs_sig *a_ext_lo, vs_sig *b8, vs_sig *bd_in, vs_sig *bd_out, vs_sig *reg_cs, vs_sig *reg_d_in, vs_sig *reg_d_out, vs_sig *link_ready, vs_sig *link_rst_n, vs_sig *link_up, vs_sig *lk_req_valid, vs_sig *lk_req_ready, vs_sig *lk_req_op, vs_sig *lk_req_addr, vs_sig *lk_req_len, vs_sig *lk_req_cwf, vs_sig *lk_req_id, vs_sig *lk_req_mask, vs_sig *lk_req_ackreq, vs_sig *lk_wd_valid, vs_sig *lk_wd_ready, vs_sig *lk_wd_data, vs_sig *lk_rd_valid, vs_sig *lk_rd_data, vs_sig *lk_rd_id, vs_sig *lk_rd_idx, vs_sig *lk_rd_last, vs_sig *lk_wa_valid, vs_sig *lk_wa_id, vs_sig *lk_wa_err, vs_sig *acia1_to_ext, vs_sig *clk, vs_sig *dma_req, vs_sig *dma_wr, vs_sig *dma_addr, vs_sig *dma_mask, vs_sig *dma_wdata, vs_sig *dma_ready, vs_sig *dma_rsp_valid, vs_sig *dma_rsp_data, vs_sig *dma_rsp_err, vs_sig *dma_rsp_cacheable, vs_sig *dma_active, vs_sig *cacheable_core, vs_sig *cacheable_dma, vs_sig *l2_flush, vs_sig *l2_flush_busy, vs_sig *mnt_inv_valid, vs_sig *mnt_inv_base, vs_sig *mnt_inv_len, vs_sig *mnt_inv_busy, vs_sig *mnt_inv_nack, vs_sig *mnt_inv_hold);
 
 #endif
