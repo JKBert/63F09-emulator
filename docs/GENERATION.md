@@ -177,6 +177,10 @@ with the emulator (planned, see the project notes).
   written as the *origin* of the literal. The translator uses the origin when it can translate it.
 * Static `if generate` conditions (on NCPUS) are decided when the variant is generated : the branches that do not
   exist in the variant are not translated.
+* Width generic : the masks of the C are those of one value of the generic. An entity instantiated with several values of
+  `AW` (`FIFO_63F35` : PS/2 4, ACIA 5, I2S 12) is listed in `AW_VARIANTS` of `gen.py` and generated once per value ; a
+  value that is not listed stops the emulator when the design is built. Before 2026-12-23 the 12-bit masks served all of
+  them : the transmit FIFO of the ACIA replayed its content for ever after 64 characters.
 * `inout` ports connected to a part of a vector are tied in both directions.
 * Hand-written models of the vendor primitives : IOBUF, OBUF, OBUFT, BUFG, BUFHCE, BUFGCE, BUFGCTRL, PLLE2_BASE ; of the memories :
   RAM_61F64x1, RAM_61F512, RAM_61F32x64, ROM_27F512 (their content is reachable by the loader through

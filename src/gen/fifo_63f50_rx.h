@@ -23,7 +23,7 @@ typedef struct fifo_63f50_rx
     vs_sig *p_rdata;
     vs_sig *p_rempty;
     vs_sig *p_rlevel;
-    ram_t_2_s s_ram;
+    ram_t_4_s s_ram;
     vs_sig s_wptr;
     vs_sig s_dptr;
     vs_sig s_rptr;

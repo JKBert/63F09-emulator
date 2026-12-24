@@ -7,45 +7,45 @@
 #include "fifo_63f50_rx.h"
 #include "gen_funcs.h"
 
-static uint64_t f_bin_1(fifo_63f50_rx *self, uint64_t a_g);
-static int64_t f_idx_1(fifo_63f50_rx *self, uint64_t a_p);
-static uint64_t f_gray_1(fifo_63f50_rx *self, uint64_t a_b);
+static uint64_t f_bin_3(fifo_63f50_rx *self, uint64_t a_g);
+static int64_t f_idx_3(fifo_63f50_rx *self, uint64_t a_p);
+static uint64_t f_gray_3(fifo_63f50_rx *self, uint64_t a_b);
 
-static uint64_t f_bin_1(fifo_63f50_rx *self, uint64_t a_g)
+static uint64_t f_bin_3(fifo_63f50_rx *self, uint64_t a_g)
 {
-    uint64_t v_b_96880 = 0;
-    uint64_t v_p_37712 = 0;
-    v_p_37712 = 0;
+    uint64_t v_b_73584 = 0;
+    uint64_t v_p_73392 = 0;
+    v_p_73392 = 0;
     for (int64_t i_1 = INT64_C(6); i_1 >= INT64_C(0); i_1--)
     {
-        v_p_37712 = (v_p_37712 ^ ((a_g >> ((i_1) - 0)) & 1));
-        v_b_96880 = (v_b_96880 & ~((UINT64_C(1)) << ((i_1) - 0))) | (((uint64_t)(v_p_37712) << ((i_1) - 0)) & ((UINT64_C(1)) << ((i_1) - 0)));
+        v_p_73392 = (v_p_73392 ^ ((a_g >> ((i_1) - 0)) & 1));
+        v_b_73584 = (v_b_73584 & ~((UINT64_C(1)) << ((i_1) - 0))) | (((uint64_t)(v_p_73392) << ((i_1) - 0)) & ((UINT64_C(1)) << ((i_1) - 0)));
     }
-    return v_b_96880;
+    return v_b_73584;
 }
 
-static int64_t f_idx_1(fifo_63f50_rx *self, uint64_t a_p)
+static int64_t f_idx_3(fifo_63f50_rx *self, uint64_t a_p)
 {
-    int64_t v_r_38160 = INT64_C(0);
+    int64_t v_r_74992 = INT64_C(0);
     for (int64_t i_3 = INT64_C(0); i_3 <= INT64_C(5); i_3++)
     {
         if ((((a_p >> ((i_3) - 0)) & 1) == 1))
         {
-            v_r_38160 = (v_r_38160 + vs_ipow(INT64_C(2), i_3));
+            v_r_74992 = (v_r_74992 + vs_ipow(INT64_C(2), i_3));
         }
     }
-    return v_r_38160;
+    return v_r_74992;
 }
 
-static uint64_t f_gray_1(fifo_63f50_rx *self, uint64_t a_b)
+static uint64_t f_gray_3(fifo_63f50_rx *self, uint64_t a_b)
 {
-    uint64_t v_g_37776 = 0;
+    uint64_t v_g_75120 = 0;
     for (int64_t i_5 = INT64_C(0); i_5 <= INT64_C(5); i_5++)
     {
-        v_g_37776 = (v_g_37776 & ~((UINT64_C(1)) << ((i_5) - 0))) | (((uint64_t)((((a_b >> ((i_5) - 0)) & 1) ^ ((a_b >> (((i_5 + INT64_C(1))) - 0)) & 1))) << ((i_5) - 0)) & ((UINT64_C(1)) << ((i_5) - 0)));
+        v_g_75120 = (v_g_75120 & ~((UINT64_C(1)) << ((i_5) - 0))) | (((uint64_t)((((a_b >> ((i_5) - 0)) & 1) ^ ((a_b >> (((i_5 + INT64_C(1))) - 0)) & 1))) << ((i_5) - 0)) & ((UINT64_C(1)) << ((i_5) - 0)));
     }
-    v_g_37776 = (v_g_37776 & ~(UINT64_C(0x1) << 6)) | (((uint64_t)(((a_b >> 6) & 1)) << 6) & (UINT64_C(0x1) << 6));
-    return v_g_37776;
+    v_g_75120 = (v_g_75120 & ~(UINT64_C(0x1) << 6)) | (((uint64_t)(((a_b >> 6) & 1)) << 6) & (UINT64_C(0x1) << 6));
+    return v_g_75120;
 }
 
 static void fifo_63f50_rx_p0(void *inst)
@@ -96,16 +96,16 @@ static void fifo_63f50_rx_p2(void *inst)
     else if (vs_rising(&(*self->p_wclk)))
     {
         vs_drive(&(*self->p_wdrop), 0);
-        self->v2_lw = ((((self->s_wptr.cur - self->s_dptr.cur) & UINT64_C(0x7F)) - f_bin_1(self, self->s_rg2.cur)) & UINT64_C(0x7F));
+        self->v2_lw = ((((self->s_wptr.cur - self->s_dptr.cur) & UINT64_C(0x7F)) - f_bin_3(self, self->s_rg2.cur)) & UINT64_C(0x7F));
         if (((*self->p_we).cur == 1))
         {
-            vs_drive(&self->s_ram.a[(f_idx_1(self, self->s_wptr.cur)) - 0], (*self->p_wdata).cur);
+            vs_drive(&self->s_ram.a[(f_idx_3(self, self->s_wptr.cur)) - 0], (*self->p_wdata).cur);
             vs_drive(&self->s_wptr, ((self->s_wptr.cur + (uint64_t)(INT64_C(1))) & UINT64_C(0x7F)));
-            vs_drive(&self->s_wgray, f_gray_1(self, ((self->s_wptr.cur + (uint64_t)(INT64_C(1))) & UINT64_C(0x7F))));
+            vs_drive(&self->s_wgray, f_gray_3(self, ((self->s_wptr.cur + (uint64_t)(INT64_C(1))) & UINT64_C(0x7F))));
             if (((((self->v2_lw >> 6) & 1) == 1) | (((self->v2_lw >> 5) & 1) == 1)))
             {
                 vs_drive(&self->s_dptr, ((self->s_dptr.cur + (uint64_t)(INT64_C(1))) & UINT64_C(0x7F)));
-                vs_drive(&self->s_dgray, f_gray_1(self, ((self->s_dptr.cur + (uint64_t)(INT64_C(1))) & UINT64_C(0x7F))));
+                vs_drive(&self->s_dgray, f_gray_3(self, ((self->s_dptr.cur + (uint64_t)(INT64_C(1))) & UINT64_C(0x7F))));
                 vs_drive(&(*self->p_wdrop), 1);
             }
         }
@@ -115,13 +115,13 @@ static void fifo_63f50_rx_p2(void *inst)
 static void fifo_63f50_rx_p3(void *inst)
 {
     fifo_63f50_rx *self = inst;
-    vs_drive(&self->s_doff, f_bin_1(self, self->s_dg2.cur));
+    vs_drive(&self->s_doff, f_bin_3(self, self->s_dg2.cur));
 }
 
 static void fifo_63f50_rx_p4(void *inst)
 {
     fifo_63f50_rx *self = inst;
-    vs_drive(&self->s_lraw, ((((f_bin_1(self, self->s_wg2.cur) - self->s_rptr.cur) & UINT64_C(0x7F)) - self->s_doff.cur) & UINT64_C(0x7F)));
+    vs_drive(&self->s_lraw, ((((f_bin_3(self, self->s_wg2.cur) - self->s_rptr.cur) & UINT64_C(0x7F)) - self->s_doff.cur) & UINT64_C(0x7F)));
 }
 
 static void fifo_63f50_rx_p5(void *inst)
@@ -159,7 +159,7 @@ static void fifo_63f50_rx_p7(void *inst)
     fifo_63f50_rx *self = inst;
     if ((self->s_flush_q.cur == 1))
     {
-        vs_drive(&self->s_rptr_n, ((f_bin_1(self, self->s_wg2.cur) - self->s_doff.cur) & UINT64_C(0x7F)));
+        vs_drive(&self->s_rptr_n, ((f_bin_3(self, self->s_wg2.cur) - self->s_doff.cur) & UINT64_C(0x7F)));
     }
     else if ((self->s_pop_q.cur == 1))
     {
@@ -197,7 +197,7 @@ static void fifo_63f50_rx_p9(void *inst)
     else if (vs_falling(&(*self->p_rclk)))
     {
         vs_drive(&self->s_rptr, self->s_rptr_n.cur);
-        vs_drive(&self->s_rgray, f_gray_1(self, self->s_rptr_n.cur));
+        vs_drive(&self->s_rgray, f_gray_3(self, self->s_rptr_n.cur));
     }
 }
 
@@ -216,7 +216,7 @@ static void fifo_63f50_rx_p11(void *inst)
 static void fifo_63f50_rx_p12(void *inst)
 {
     fifo_63f50_rx *self = inst;
-    vs_drive(&(*self->p_rdata), self->s_ram.a[(f_idx_1(self, ((self->s_rptr.cur + self->s_doff.cur) & UINT64_C(0x7F)))) - 0].cur);
+    vs_drive(&(*self->p_rdata), self->s_ram.a[(f_idx_3(self, ((self->s_rptr.cur + self->s_doff.cur) & UINT64_C(0x7F)))) - 0].cur);
 }
 
 void fifo_63f50_rx_create(vs_kernel *k, fifo_63f50_rx *self, const char *path, vs_sig *rst_n, vs_sig *wclk, vs_sig *we, vs_sig *wdata, vs_sig *wdrop, vs_sig *rclk, vs_sig *rsclk, vs_sig *re, vs_sig *flush, vs_sig *rdata, vs_sig *rempty, vs_sig *rlevel)
@@ -234,7 +234,7 @@ void fifo_63f50_rx_create(vs_kernel *k, fifo_63f50_rx *self, const char *path, v
     self->p_rdata = rdata;
     self->p_rempty = rempty;
     self->p_rlevel = rlevel;
-    ram_t_2_register(k, &self->s_ram, ram_t_2_zero());
+    ram_t_4_register(k, &self->s_ram, ram_t_4_zero());
     vs_register_signal(k, &self->s_wptr, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_wptr, path, "wptr", 7);
     vs_register_signal(k, &self->s_dptr, (uint64_t) (UINT64_C(0x0)));
@@ -395,7 +395,7 @@ void fifo_63f50_rx_create(vs_kernel *k, fifo_63f50_rx *self, const char *path, v
     {
         vs_sig *sens[66];
         size_t n = 0;
-        n += ram_t_2_leaves(&self->s_ram, sens + n);
+        n += ram_t_4_leaves(&self->s_ram, sens + n);
         sens[n++] = &self->s_rptr;
         sens[n++] = &self->s_doff;
         vs_register_process(k, fifo_63f50_rx_p12, self, sens, n);

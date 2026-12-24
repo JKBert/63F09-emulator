@@ -102,6 +102,7 @@ typedef struct acia_63f50
     vs_sig s_rxdat;
     vs_sig s_rxddel;
     vs_sig s_rxdedge;
+    vs_sig s_rxresync;
     vs_sig s_rxcdel;
     vs_sig s_rxcedge;
     vs_sig s_rxclkcnt;

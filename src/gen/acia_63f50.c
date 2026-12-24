@@ -1045,6 +1045,11 @@ static void acia_63f50_p55(void *inst)
                 }
             }
         }
+        vs_drive(&self->s_rxresync, (((uint64_t)(((self->s_rxresync.cur >> 0) & 1)) << 1) | self->s_rxdedge.cur));
+        if (((((uint32_t) self->s_rx_current_state.cur == 0) & ((self->s_cr_s.cur & UINT64_C(0x3)) != UINT64_C(0x0))) & ((self->s_rxdedge.cur == 1) | (self->s_rxresync.cur != UINT64_C(0x0)))))
+        {
+            vs_drive(&self->s_rxdat, 1);
+        }
     }
 }
 
@@ -1677,6 +1682,8 @@ void acia_63f50_create(vs_kernel *k, acia_63f50 *self, const char *path, vs_sig 
     vs_name(k, &self->s_rxddel, path, "rxddel", 1);
     vs_register_signal(k, &self->s_rxdedge, (uint64_t) (0));
     vs_name(k, &self->s_rxdedge, path, "rxdedge", 1);
+    vs_register_signal(k, &self->s_rxresync, (uint64_t) (UINT64_C(0x0)));
+    vs_name(k, &self->s_rxresync, path, "rxresync", 2);
     vs_register_signal(k, &self->s_rxcdel, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_rxcdel, path, "rxcdel", 2);
     vs_register_signal(k, &self->s_rxcedge, (uint64_t) (0));

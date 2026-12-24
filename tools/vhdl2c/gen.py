@@ -57,11 +57,11 @@ THREADED_ENTITIES = ("dmc_63f41",)      # the entities that get a partition (and
 class Iface:
     """The interface of an entity : its C name, generics and ports."""
 
-    def __init__(self, entity, ncpus=None):
+    def __init__(self, entity, ncpus=None, aw=None):
         self.entity = entity
         self.ncpus = ncpus
         self.fixed = {}
-        self.name = cid(frontend.ident(entity)) + ("_n%d" % ncpus if ncpus else "")
+        self.name = cid(frontend.ident(entity)) + ("_n%d" % ncpus if ncpus else "") + ("_aw%d" % aw if aw else "")
         self.generics = []      # (cname, ct, decl)
         self.ports = []         # (cname, ct, mode, decl)
         g = nodes.Get_Generic_Chain(entity)
@@ -78,6 +78,10 @@ class Iface:
                     STATIC_GENERICS[g] = ncpus
                     NCPUS_FIXED[g] = ncpus
                     self.fixed[g] = ncpus
+                elif aw and frontend.ident(g).lower() == "aw":
+                    STATIC_GENERICS[g] = aw
+                    NCPUS_FIXED[g] = aw
+                    self.fixed[g] = aw
                 elif frontend.ident(g).lower() in GENERIC_MAX:
                     STATIC_GENERICS[g] = GENERIC_MAX[frontend.ident(g).lower()]
                 elif frontend.ident(g).lower() in FIXED_BY_DEFAULT and nodes.Get_Default_Value(g):
@@ -146,6 +150,9 @@ def has_ncpus(entity):
 GENERIC_MAX = {"ncpus": 8}
 # Integer generics whose DEFAULT is the value the emulator is built for (the entity must carry the production value as its default).
 FIXED_BY_DEFAULT = ("slots", "entries", "par")
+# Entities whose generic AW sizes their signals and that are instantiated with several values : the masks of the C are those of
+# one value, so they are generated once per value.  A value that is not listed stops the emulator when the design is built.
+AW_VARIANTS = {"fifo_63f35": (4, 5, 12)}
 
 
 class Design:
@@ -164,16 +171,16 @@ class Design:
         self.ifaces = {}
         ARCH_OF.update(self.archs)
 
-    def iface(self, entity, ncpus=None):
+    def iface(self, entity, ncpus=None, aw=None):
         """The interface of an entity. An entity with an NCPUS generic is generated once per number of cores : the
         sizes of its signals depend on it."""
         if not has_ncpus(entity):
             ncpus = None
         elif not ncpus:
             raise Unsupported("entity %s depends on NCPUS : it is generated for 1 to %d cores" % (frontend.ident(entity), MAX_NCPUS))
-        if (entity, ncpus) not in self.ifaces:
-            self.ifaces[(entity, ncpus)] = Iface(entity, ncpus)
-        return self.ifaces[(entity, ncpus)]
+        if (entity, ncpus, aw) not in self.ifaces:
+            self.ifaces[(entity, ncpus, aw)] = Iface(entity, ncpus, aw)
+        return self.ifaces[(entity, ncpus, aw)]
 
 
 class Scope:
@@ -194,13 +201,13 @@ class Scope:
 
 
 class EntityGen(Translator):
-    def __init__(self, design, entity, ncpus=None):
+    def __init__(self, design, entity, ncpus=None, aw=None):
         super().__init__()
         self.design = design
         self.entity = entity
         self.ncpus = ncpus
         self.arch = design.archs.get(entity)
-        self.iface = design.iface(entity, ncpus)
+        self.iface = design.iface(entity, ncpus, aw)
         for decl, v in self.iface.fixed.items():
             NCPUS_FIXED[decl] = v
             STATIC_GENERICS[decl] = v
@@ -1018,10 +1025,11 @@ def ncpus_entity(ifaces):
     return len(ifaces) == MAX_NCPUS
 
 
-def write_dispatcher(out_dir, ifaces):
-    """The entity as the rest of the design sees it : one create function that chooses the variant of the core
-    count (the generic NCPUS) when the design is built."""
-    base = ifaces[0].name[:-len("_n1")]
+def write_dispatcher(out_dir, ifaces, generic="ncpus", values=range(1, MAX_NCPUS + 1)):
+    """The entity as the rest of the design sees it : one create function that chooses the variant of a generic (the
+    core count NCPUS, or AW) when the design is built."""
+    base = ifaces[0].name.rsplit("_", 1)[0]
+    member = "n" if generic == "ncpus" else generic
     names = [i.name for i in ifaces]
 
     params = ifaces[0].params(base)
@@ -1032,7 +1040,7 @@ def write_dispatcher(out_dir, ifaces):
     h = [BANNER % base, "#ifndef GEN_%s_H" % base.upper(), "#define GEN_%s_H" % base.upper(), "", '#include "vsim.h"']
     h += ['#include "%s.h"' % n for n in names]
     h += ["", "typedef union %s" % base, "{"]
-    h += ["    %s n%d;" % (n, i + 1) for i, n in enumerate(names)]
+    h += ["    %s %s%d;" % (n, member, v) for v, n in zip(values, names)]
     h += ["} %s;" % base, ""]
     # the composite ports have type names that depend on the order of generation : give them stable ones
     for n, ct, m, d in ifaces[0].ports:
@@ -1040,17 +1048,18 @@ def write_dispatcher(out_dir, ifaces):
             h += ["typedef %s %s_%s_t;" % (ctype_sig(ct), base, n),
                   "static inline void %s_%s_init(vs_kernel *k, %s_%s_t *s)" % (base, n, base, n),
                   "{", "    %s_register(k, s, %s_zero());" % (ct.cname, ct.cname), "}", ""]
-    h += [ "/* returns 0, or -1 when there is no variant for that number of cores */",
+    h += [ "/* returns 0, or -1 when there is no variant for that number of cores ; stops for another generic */",
           "int %s_create(%s);" % (base, params.replace("%s *self" % base, "%s *self" % base)), "", "#endif", ""]
     open(os.path.join(out_dir, base + ".h"), "w").write("\n".join(h))
     # the call passes the generics and ports on, by name
-    call_args = ["k", "&self->n%d", "path"] + ["g_%s" % n for n, ct, d in ifaces[0].generics] + [n for n, ct, m, d in ifaces[0].ports]
-    c = [BANNER % base, '#include "%s.h"' % base, "", "int %s_create(%s)" % (base, params), "{", "    switch (g_ncpus)", "    {"]
-    for i, n in enumerate(names):
+    call_args = ["k", "", "path"] + ["g_%s" % n for n, ct, d in ifaces[0].generics] + [n for n, ct, m, d in ifaces[0].ports]
+    c = [BANNER % base, '#include <stdlib.h>', '#include "%s.h"' % base, "", "int %s_create(%s)" % (base, params), "{",
+         "    switch (g_%s)" % generic, "    {"]
+    for v, n in zip(values, names):
         a = list(call_args)
-        a[1] = "&self->n%d" % (i + 1)
-        c += ["        case %d:" % (i + 1), "            %s_create(%s);" % (n, ", ".join(a)), "            return 0;"]
-    c += ["        default:", "            return -1;", "    }", "}", ""]
+        a[1] = "&self->%s%d" % (member, v)
+        c += ["        case %d:" % v, "            %s_create(%s);" % (n, ", ".join(a)), "            return 0;"]
+    c += ["        default:", "            return -1;" if generic == "ncpus" else "            abort();", "    }", "}", ""]
     open(os.path.join(out_dir, base + ".c"), "w").write("\n".join(c))
     print("%s : dispatcher over %d variants" % (base, len(names)))
 
@@ -1076,12 +1085,16 @@ def main(argv):
                 print("%s : not in the VHDL files, skipped" % name)
                 continue
             sys.exit("no entity " + name)
-        variants = range(1, MAX_NCPUS + 1) if has_ncpus(entity) else [None]
+        aws = AW_VARIANTS.get(name.lower())
+        if aws:
+            variants = [(None, aw) for aw in aws]
+        else:
+            variants = [(n, None) for n in (range(1, MAX_NCPUS + 1) if has_ncpus(entity) else [None])]
         done = []
-        for ncpus in variants:
-            label = name if ncpus is None else "%s (%d cores)" % (name, ncpus)
+        for ncpus, aw in variants:
+            label = name if ncpus is None and aw is None else "%s (%s)" % (name, "AW = %d" % aw if aw else "%d cores" % ncpus)
             try:
-                gen = EntityGen(design, entity, ncpus)
+                gen = EntityGen(design, entity, ncpus, aw)
                 h, c = gen.generate()
             except Unsupported as e:
                 if os.environ.get("VHDL2C_DEBUG"):
@@ -1103,7 +1116,9 @@ def main(argv):
             open(os.path.join(out_dir, base + ".c"), "w").write(c)
             done.append(gen.iface)
             print("%s : generated %s.c/.h" % (label, base))
-        if ncpus_entity(done):
+        if aws and len(done) == len(aws):
+            write_dispatcher(out_dir, done, "aw", aws)
+        elif not aws and ncpus_entity(done):
             write_dispatcher(out_dir, done)
     open(os.path.join(out_dir, "gen_types.h"), "w").write(tdefs.header())
     write_funcs(out_dir)

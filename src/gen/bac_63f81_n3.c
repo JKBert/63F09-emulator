@@ -1381,16 +1381,16 @@ static void bac_63f81_n3_g7_create(vs_kernel *k, bac_63f81_n3_g7 *self, const ch
 
 static uint64_t f_make_cpu_mask_1(bac_63f81_n3_g1 *self, int64_t a_n)
 {
-    uint64_t v_m_37136 = 0;
-    v_m_37136 = UINT64_C(0x0);
+    uint64_t v_m_41104 = 0;
+    v_m_41104 = UINT64_C(0x0);
     for (int64_t i_3 = INT64_C(0); i_3 <= INT64_C(7); i_3++)
     {
         if ((i_3 < a_n))
         {
-            v_m_37136 = (v_m_37136 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)(1) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
+            v_m_41104 = (v_m_41104 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)(1) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
         }
     }
-    return v_m_37136;
+    return v_m_41104;
 }
 
 static uint64_t f_bool_to_bit_1(bac_63f81_n3_g1 *self, uint64_t a_b)

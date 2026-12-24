@@ -2047,14 +2047,14 @@ static void mmu_63f29_g34_create(vs_kernel *k, mmu_63f29_g34 *self, const char *
 
 static int64_t f_log2i_0(mmu_63f29_g2 *self, int64_t a_n)
 {
-    int64_t v_r_94160 = INT64_C(0);
-    int64_t v_v_94224 = INT64_C(1);
-    while ((v_v_94224 < a_n))
+    int64_t v_r_64656 = INT64_C(0);
+    int64_t v_v_64720 = INT64_C(1);
+    while ((v_v_64720 < a_n))
     {
-        v_v_94224 = (v_v_94224 * INT64_C(2));
-        v_r_94160 = (v_r_94160 + INT64_C(1));
+        v_v_64720 = (v_v_64720 * INT64_C(2));
+        v_r_64656 = (v_r_64656 + INT64_C(1));
     }
-    return v_r_94160;
+    return v_r_64656;
 }
 
 static void mmu_63f29_g2_p0(void *inst)

@@ -12,13 +12,13 @@ static uint64_t f_acc_on_block_6(l1_drain_new_n7 *self, uint64_t a_b);
 
 static uint64_t f_near4_6(l1_drain_new_n7 *self, uint64_t a_a, uint64_t a_c)
 {
-    uint64_t v_am1_88208 = 0;
-    v_am1_88208 = ((((a_a >> (2)) & UINT64_C(0x3FFF)) - (uint64_t)(INT64_C(1))) & UINT64_C(0x3FFF));
+    uint64_t v_am1_58928 = 0;
+    v_am1_58928 = ((((a_a >> (2)) & UINT64_C(0x3FFF)) - (uint64_t)(INT64_C(1))) & UINT64_C(0x3FFF));
     if (((((a_a >> (2)) & UINT64_C(0x3FFF)) == ((a_c >> (2)) & UINT64_C(0x3FFF))) & ((a_a & UINT64_C(0x3)) >= (a_c & UINT64_C(0x3)))))
     {
         return 1;
     }
-    if (((v_am1_88208 == ((a_c >> (2)) & UINT64_C(0x3FFF))) & ((a_a & UINT64_C(0x3)) < (a_c & UINT64_C(0x3)))))
+    if (((v_am1_58928 == ((a_c >> (2)) & UINT64_C(0x3FFF))) & ((a_a & UINT64_C(0x3)) < (a_c & UINT64_C(0x3)))))
     {
         return 1;
     }

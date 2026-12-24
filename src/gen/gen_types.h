@@ -11,11 +11,11 @@
 
 typedef struct ram_t
 {
-    uint64_t a[4096];
+    uint64_t a[16];
 } ram_t;
 typedef struct ram_t_s
 {
-    vs_sig a[4096];
+    vs_sig a[16];
 } ram_t_s;
 
 static inline ram_t ram_t_zero(void)
@@ -29,7 +29,7 @@ static inline ram_t ram_t_fill(uint64_t e)
 {
     size_t i;
     ram_t v;
-    for (i = 0; i < 4096; i++)
+    for (i = 0; i < 16; i++)
     {
         v.a[i] = e;
     }
@@ -46,7 +46,7 @@ static inline ram_t ram_t_get(const ram_t_s *s)
 {
     size_t i;
     ram_t v;
-    for (i = 0; i < 4096; i++)
+    for (i = 0; i < 16; i++)
     {
         v.a[i] = s->a[i].cur;
     }
@@ -56,7 +56,7 @@ static inline ram_t ram_t_get(const ram_t_s *s)
 static inline void ram_t_drive(ram_t_s *s, ram_t v)
 {
     size_t i;
-    for (i = 0; i < 4096; i++)
+    for (i = 0; i < 16; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
@@ -65,7 +65,7 @@ static inline void ram_t_drive(ram_t_s *s, ram_t v)
 static inline void ram_t_register(vs_kernel *k, ram_t_s *s, ram_t v)
 {
     size_t i;
-    for (i = 0; i < 4096; i++)
+    for (i = 0; i < 16; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
@@ -75,7 +75,7 @@ static inline size_t ram_t_leaves(ram_t_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
-    for (i = 0; i < 4096; i++)
+    for (i = 0; i < 16; i++)
     {
         out[n++] = &s->a[i];
     }
@@ -85,7 +85,7 @@ static inline size_t ram_t_leaves(ram_t_s *s, vs_sig **out)
 static inline int ram_t_eq(ram_t a, ram_t b)
 {
     size_t i;
-    for (i = 0; i < 4096; i++)
+    for (i = 0; i < 16; i++)
     {
         if (!(a.a[i] == b.a[i])) { return 0; }
     }
@@ -94,11 +94,11 @@ static inline int ram_t_eq(ram_t a, ram_t b)
 
 typedef struct ram_t_2
 {
-    uint64_t a[64];
+    uint64_t a[32];
 } ram_t_2;
 typedef struct ram_t_2_s
 {
-    vs_sig a[64];
+    vs_sig a[32];
 } ram_t_2_s;
 
 static inline ram_t_2 ram_t_2_zero(void)
@@ -112,7 +112,7 @@ static inline ram_t_2 ram_t_2_fill(uint64_t e)
 {
     size_t i;
     ram_t_2 v;
-    for (i = 0; i < 64; i++)
+    for (i = 0; i < 32; i++)
     {
         v.a[i] = e;
     }
@@ -129,7 +129,7 @@ static inline ram_t_2 ram_t_2_get(const ram_t_2_s *s)
 {
     size_t i;
     ram_t_2 v;
-    for (i = 0; i < 64; i++)
+    for (i = 0; i < 32; i++)
     {
         v.a[i] = s->a[i].cur;
     }
@@ -139,7 +139,7 @@ static inline ram_t_2 ram_t_2_get(const ram_t_2_s *s)
 static inline void ram_t_2_drive(ram_t_2_s *s, ram_t_2 v)
 {
     size_t i;
-    for (i = 0; i < 64; i++)
+    for (i = 0; i < 32; i++)
     {
         vs_drive(&s->a[i], (uint64_t) (v.a[i]));
     }
@@ -148,13 +148,179 @@ static inline void ram_t_2_drive(ram_t_2_s *s, ram_t_2 v)
 static inline void ram_t_2_register(vs_kernel *k, ram_t_2_s *s, ram_t_2 v)
 {
     size_t i;
-    for (i = 0; i < 64; i++)
+    for (i = 0; i < 32; i++)
     {
         vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
     }
 }
 
 static inline size_t ram_t_2_leaves(ram_t_2_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 32; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int ram_t_2_eq(ram_t_2 a, ram_t_2 b)
+{
+    size_t i;
+    for (i = 0; i < 32; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ram_t_3
+{
+    uint64_t a[4096];
+} ram_t_3;
+typedef struct ram_t_3_s
+{
+    vs_sig a[4096];
+} ram_t_3_s;
+
+static inline ram_t_3 ram_t_3_zero(void)
+{
+    ram_t_3 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ram_t_3 ram_t_3_fill(uint64_t e)
+{
+    size_t i;
+    ram_t_3 v;
+    for (i = 0; i < 4096; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ram_t_3 ram_t_3_put(ram_t_3 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ram_t_3 ram_t_3_get(const ram_t_3_s *s)
+{
+    size_t i;
+    ram_t_3 v;
+    for (i = 0; i < 4096; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void ram_t_3_drive(ram_t_3_s *s, ram_t_3 v)
+{
+    size_t i;
+    for (i = 0; i < 4096; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void ram_t_3_register(vs_kernel *k, ram_t_3_s *s, ram_t_3 v)
+{
+    size_t i;
+    for (i = 0; i < 4096; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t ram_t_3_leaves(ram_t_3_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4096; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int ram_t_3_eq(ram_t_3 a, ram_t_3 b)
+{
+    size_t i;
+    for (i = 0; i < 4096; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct ram_t_4
+{
+    uint64_t a[64];
+} ram_t_4;
+typedef struct ram_t_4_s
+{
+    vs_sig a[64];
+} ram_t_4_s;
+
+static inline ram_t_4 ram_t_4_zero(void)
+{
+    ram_t_4 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ram_t_4 ram_t_4_fill(uint64_t e)
+{
+    size_t i;
+    ram_t_4 v;
+    for (i = 0; i < 64; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ram_t_4 ram_t_4_put(ram_t_4 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ram_t_4 ram_t_4_get(const ram_t_4_s *s)
+{
+    size_t i;
+    ram_t_4 v;
+    for (i = 0; i < 64; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void ram_t_4_drive(ram_t_4_s *s, ram_t_4 v)
+{
+    size_t i;
+    for (i = 0; i < 64; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void ram_t_4_register(vs_kernel *k, ram_t_4_s *s, ram_t_4 v)
+{
+    size_t i;
+    for (i = 0; i < 64; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t ram_t_4_leaves(ram_t_4_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -165,7 +331,7 @@ static inline size_t ram_t_2_leaves(ram_t_2_s *s, vs_sig **out)
     return n;
 }
 
-static inline int ram_t_2_eq(ram_t_2 a, ram_t_2 b)
+static inline int ram_t_4_eq(ram_t_4 a, ram_t_4 b)
 {
     size_t i;
     for (i = 0; i < 64; i++)
