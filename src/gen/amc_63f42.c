@@ -1497,30 +1497,30 @@ static void amc_63f42_g1_create(vs_kernel *k, amc_63f42_g1 *self, const char *pa
 
 static uint64_t f_win_decode_0(amc_63f42 *self, uint64_t a_a, win24_type a_b, win24_type a_m, win8_type a_t)
 {
-    uint64_t v_r_84496 = 0;
-    v_r_84496 = UINT64_C(0x0);
+    uint64_t v_r_43728 = 0;
+    v_r_43728 = UINT64_C(0x0);
     for (int64_t i_1 = (self->g_number_of_windows - INT64_C(1)); i_1 >= INT64_C(0); i_1--)
     {
         if (((((a_t.a[(i_1) - 0] >> 7) & 1) == 1) & (((a_a ^ a_b.a[(i_1) - 0]) & a_m.a[(i_1) - 0]) == UINT64_C(0x0))))
         {
-            v_r_84496 = (((uint64_t)(1) << 6) | (a_t.a[(i_1) - 0] & UINT64_C(0x3F)));
+            v_r_43728 = (((uint64_t)(1) << 6) | (a_t.a[(i_1) - 0] & UINT64_C(0x3F)));
         }
     }
-    return v_r_84496;
+    return v_r_43728;
 }
 
 static uint64_t f_low_lane_0(amc_63f42 *self, uint64_t a_m)
 {
-    uint64_t v_r_84112 = 0;
-    v_r_84112 = UINT64_C(0x0);
+    uint64_t v_r_43344 = 0;
+    v_r_43344 = UINT64_C(0x0);
     for (int64_t i_3 = INT64_C(7); i_3 >= INT64_C(0); i_3--)
     {
         if ((((a_m >> ((i_3) - 0)) & 1) == 1))
         {
-            v_r_84112 = ((uint64_t)i_3 & UINT64_C(0x7));
+            v_r_43344 = ((uint64_t)i_3 & UINT64_C(0x7));
         }
     }
-    return v_r_84112;
+    return v_r_43344;
 }
 
 static void amc_63f42_p0(void *inst)
