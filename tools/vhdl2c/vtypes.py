@@ -476,7 +476,9 @@ def _type_of(t):
             return Vec(width, asc, lo, hi, signed, numeric_kind(base))
         if width is None:
             raise unsupported(t, "unconstrained array")
-        key = ("arr", ct_key(et), width, lo, hi, asc)
+        # the direction and the low index of the elements too : bit positions are computed from them, and two
+        # arrays which differ only there must not share a type
+        key = ("arr", ct_key(et), getattr(et, "asc", None), getattr(et, "lo", None), width, lo, hi, asc)
         if key not in _by_key:
             _by_key[key] = Arr(new_cname(type_name(t) or type_name(base) or "array"), et, width, lo, hi, asc)
             COMPOSITES.append(_by_key[key])

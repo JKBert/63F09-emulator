@@ -233,8 +233,8 @@ struct bac_63f81_n4_g1
     vs_sig s_master_r;
     interrupted_cpu_type_s s_signal_last_interrupted_cpu;
     commutation_matrix_3_s s_ccs_a;
-    std_logic_matrix_15_s s_ccs_rw_n;
-    std_logic_matrix_15_s s_ccs_bus_granted;
+    std_logic_matrix_16_s s_ccs_rw_n;
+    std_logic_matrix_16_s s_ccs_bus_granted;
     std_logic_matrix_12_s s_irq_cpu_mask;
     vs_sig s_irq_sel_v;
     struct bac_63f81_n4_g2 *g_core_0;
@@ -1381,16 +1381,16 @@ static void bac_63f81_n4_g7_create(vs_kernel *k, bac_63f81_n4_g7 *self, const ch
 
 static uint64_t f_make_cpu_mask_2(bac_63f81_n4_g1 *self, int64_t a_n)
 {
-    uint64_t v_m_18640 = 0;
-    v_m_18640 = UINT64_C(0x0);
+    uint64_t v_m_78032 = 0;
+    v_m_78032 = UINT64_C(0x0);
     for (int64_t i_3 = INT64_C(0); i_3 <= INT64_C(7); i_3++)
     {
         if ((i_3 < a_n))
         {
-            v_m_18640 = (v_m_18640 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)(1) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
+            v_m_78032 = (v_m_78032 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)(1) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
         }
     }
-    return v_m_18640;
+    return v_m_78032;
 }
 
 static uint64_t f_bool_to_bit_2(bac_63f81_n4_g1 *self, uint64_t a_b)
@@ -2341,8 +2341,8 @@ static void bac_63f81_n4_g1_create(vs_kernel *k, bac_63f81_n4_g1 *self, const ch
     vs_name(k, &self->s_master_r, path, "master_r", 4);
     interrupted_cpu_type_register(k, &self->s_signal_last_interrupted_cpu, interrupted_cpu_type_zero());
     commutation_matrix_3_register(k, &self->s_ccs_a, commutation_matrix_3_zero());
-    std_logic_matrix_15_register(k, &self->s_ccs_rw_n, std_logic_matrix_15_zero());
-    std_logic_matrix_15_register(k, &self->s_ccs_bus_granted, std_logic_matrix_15_zero());
+    std_logic_matrix_16_register(k, &self->s_ccs_rw_n, std_logic_matrix_16_zero());
+    std_logic_matrix_16_register(k, &self->s_ccs_bus_granted, std_logic_matrix_16_zero());
     std_logic_matrix_12_register(k, &self->s_irq_cpu_mask, std_logic_matrix_12_zero());
     vs_register_signal(k, &self->s_irq_sel_v, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_irq_sel_v, path, "irq_sel_v", 27);

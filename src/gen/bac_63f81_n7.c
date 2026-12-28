@@ -190,11 +190,11 @@ struct bac_63f81_n7_g1
     vs_sig s_cpu_mrdy;
     vs_sig s_cpu_dma_breq_n;
     vs_sig s_cpu_halt_n;
-    std_logic_matrix_21_s s_cpu_eirq_n;
+    std_logic_matrix_22_s s_cpu_eirq_n;
     vs_sig s_cpu_rw_n;
     std_logic_matrix_8_s s_cpu_a;
-    std_logic_matrix_22_s s_cpu_d_in;
-    std_logic_matrix_22_s s_cpu_d_out;
+    std_logic_matrix_23_s s_cpu_d_in;
+    std_logic_matrix_23_s s_cpu_d_out;
     vs_sig s_cpu_ba;
     vs_sig s_cpu_bs;
     vs_sig s_cpu_fic;
@@ -216,7 +216,7 @@ struct bac_63f81_n7_g1
     vs_sig s_rem_e_s;
     vs_sig s_core_vclk_on;
     vs_sig s_core_rem_cs;
-    std_logic_matrix_22_s s_core_rem_d_out;
+    std_logic_matrix_23_s s_core_rem_d_out;
     vs_sig s_cfg_d;
     vs_sig s_stopping;
     vs_sig s_reg_configuration;
@@ -233,8 +233,8 @@ struct bac_63f81_n7_g1
     vs_sig s_master_r;
     interrupted_cpu_type_s s_signal_last_interrupted_cpu;
     commutation_matrix_6_s s_ccs_a;
-    std_logic_matrix_23_s s_ccs_rw_n;
-    std_logic_matrix_23_s s_ccs_bus_granted;
+    std_logic_matrix_24_s s_ccs_rw_n;
+    std_logic_matrix_24_s s_ccs_bus_granted;
     std_logic_matrix_12_s s_irq_cpu_mask;
     vs_sig s_irq_sel_v;
     struct bac_63f81_n7_g2 *g_core_0;
@@ -1381,16 +1381,16 @@ static void bac_63f81_n7_g7_create(vs_kernel *k, bac_63f81_n7_g7 *self, const ch
 
 static uint64_t f_make_cpu_mask_5(bac_63f81_n7_g1 *self, int64_t a_n)
 {
-    uint64_t v_m_43376 = 0;
-    v_m_43376 = UINT64_C(0x0);
+    uint64_t v_m_80560 = 0;
+    v_m_80560 = UINT64_C(0x0);
     for (int64_t i_3 = INT64_C(0); i_3 <= INT64_C(7); i_3++)
     {
         if ((i_3 < a_n))
         {
-            v_m_43376 = (v_m_43376 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)(1) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
+            v_m_80560 = (v_m_80560 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)(1) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
         }
     }
-    return v_m_43376;
+    return v_m_80560;
 }
 
 static uint64_t f_bool_to_bit_5(bac_63f81_n7_g1 *self, uint64_t a_b)
@@ -2264,12 +2264,12 @@ static void bac_63f81_n7_g1_create(vs_kernel *k, bac_63f81_n7_g1 *self, const ch
     vs_name(k, &self->s_cpu_dma_breq_n, path, "cpu_dma_breq_n", 7);
     vs_register_signal(k, &self->s_cpu_halt_n, (uint64_t) (0));
     vs_name(k, &self->s_cpu_halt_n, path, "cpu_halt_n", 7);
-    std_logic_matrix_21_register(k, &self->s_cpu_eirq_n, std_logic_matrix_21_zero());
+    std_logic_matrix_22_register(k, &self->s_cpu_eirq_n, std_logic_matrix_22_zero());
     vs_register_signal(k, &self->s_cpu_rw_n, (uint64_t) (0));
     vs_name(k, &self->s_cpu_rw_n, path, "cpu_rw_n", 7);
     std_logic_matrix_8_register(k, &self->s_cpu_a, std_logic_matrix_8_zero());
-    std_logic_matrix_22_register(k, &self->s_cpu_d_in, std_logic_matrix_22_zero());
-    std_logic_matrix_22_register(k, &self->s_cpu_d_out, std_logic_matrix_22_zero());
+    std_logic_matrix_23_register(k, &self->s_cpu_d_in, std_logic_matrix_23_zero());
+    std_logic_matrix_23_register(k, &self->s_cpu_d_out, std_logic_matrix_23_zero());
     vs_register_signal(k, &self->s_cpu_ba, (uint64_t) (0));
     vs_name(k, &self->s_cpu_ba, path, "cpu_ba", 7);
     vs_register_signal(k, &self->s_cpu_bs, (uint64_t) (0));
@@ -2311,7 +2311,7 @@ static void bac_63f81_n7_g1_create(vs_kernel *k, bac_63f81_n7_g1 *self, const ch
     vs_name(k, &self->s_core_vclk_on, path, "core_vclk_on", 7);
     vs_register_signal(k, &self->s_core_rem_cs, (uint64_t) (0));
     vs_name(k, &self->s_core_rem_cs, path, "core_rem_cs", 7);
-    std_logic_matrix_22_register(k, &self->s_core_rem_d_out, std_logic_matrix_22_zero());
+    std_logic_matrix_23_register(k, &self->s_core_rem_d_out, std_logic_matrix_23_zero());
     vs_register_signal(k, &self->s_cfg_d, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_cfg_d, path, "cfg_d", 7);
     vs_register_signal(k, &self->s_stopping, (uint64_t) (UINT64_C(0x0)));
@@ -2341,8 +2341,8 @@ static void bac_63f81_n7_g1_create(vs_kernel *k, bac_63f81_n7_g1 *self, const ch
     vs_name(k, &self->s_master_r, path, "master_r", 7);
     interrupted_cpu_type_register(k, &self->s_signal_last_interrupted_cpu, interrupted_cpu_type_zero());
     commutation_matrix_6_register(k, &self->s_ccs_a, commutation_matrix_6_zero());
-    std_logic_matrix_23_register(k, &self->s_ccs_rw_n, std_logic_matrix_23_zero());
-    std_logic_matrix_23_register(k, &self->s_ccs_bus_granted, std_logic_matrix_23_zero());
+    std_logic_matrix_24_register(k, &self->s_ccs_rw_n, std_logic_matrix_24_zero());
+    std_logic_matrix_24_register(k, &self->s_ccs_bus_granted, std_logic_matrix_24_zero());
     std_logic_matrix_12_register(k, &self->s_irq_cpu_mask, std_logic_matrix_12_zero());
     vs_register_signal(k, &self->s_irq_sel_v, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_irq_sel_v, path, "irq_sel_v", 27);
@@ -2554,7 +2554,7 @@ static void bac_63f81_n7_g1_create(vs_kernel *k, bac_63f81_n7_g1 *self, const ch
     {
         vs_sig *sens[8];
         size_t n = 0;
-        n += std_logic_matrix_22_leaves(&self->s_cpu_d_out, sens + n);
+        n += std_logic_matrix_23_leaves(&self->s_cpu_d_out, sens + n);
         sens[n++] = &self->s_slac_do;
         vs_register_process(k, bac_63f81_n7_g1_p15, self, sens, n);
     }
@@ -2569,7 +2569,7 @@ static void bac_63f81_n7_g1_create(vs_kernel *k, bac_63f81_n7_g1 *self, const ch
     {
         vs_sig *sens[8];
         size_t n = 0;
-        n += std_logic_matrix_22_leaves(&self->s_cpu_d_out, sens + n);
+        n += std_logic_matrix_23_leaves(&self->s_cpu_d_out, sens + n);
         sens[n++] = &self->s_slac_do;
         vs_register_process(k, bac_63f81_n7_g1_p17, self, sens, n);
     }
@@ -2641,7 +2641,7 @@ static void bac_63f81_n7_g1_create(vs_kernel *k, bac_63f81_n7_g1 *self, const ch
         uint64_t masks[10];
         { size_t j; for (j = 0; j < 10; j++) { masks[j] = UINT64_MAX; } }
         size_t n = 0;
-        n += std_logic_matrix_22_leaves(&self->s_core_rem_d_out, sens + n);
+        n += std_logic_matrix_23_leaves(&self->s_core_rem_d_out, sens + n);
         masks[n] = UINT64_C(0xF000);
         sens[n++] = &self->s_a_bus;
         masks[n] = UINT64_C(0xFFFFF0000);

@@ -403,7 +403,7 @@ struct mmu_63f29_g3
     vs_sig s_ut_w;
     vs_sig s_ut_x;
     vs_sig s_ut_c;
-    trd_t_s s_ut_vpn;
+    ut_vpn_type_s s_ut_vpn;
     win24_type_s s_ut_ppn;
     trdvd_t_s s_ut_ring;
     ut_sel_type_s s_ut_sel;
@@ -2064,14 +2064,14 @@ static void mmu_63f29_g35_create(vs_kernel *k, mmu_63f29_g35 *self, const char *
 
 static int64_t f_log2i_0(mmu_63f29_g3 *self, int64_t a_n)
 {
-    int64_t v_r_7440 = INT64_C(0);
-    int64_t v_v_7248 = INT64_C(1);
-    while ((v_v_7248 < a_n))
+    int64_t v_r_96816 = INT64_C(0);
+    int64_t v_v_96880 = INT64_C(1);
+    while ((v_v_96880 < a_n))
     {
-        v_v_7248 = (v_v_7248 * INT64_C(2));
-        v_r_7440 = (v_r_7440 + INT64_C(1));
+        v_v_96880 = (v_v_96880 * INT64_C(2));
+        v_r_96816 = (v_r_96816 + INT64_C(1));
     }
-    return v_r_7440;
+    return v_r_96816;
 }
 
 static void mmu_63f29_g3_p0(void *inst)
@@ -4330,7 +4330,7 @@ static void mmu_63f29_g3_create(vs_kernel *k, mmu_63f29_g3 *self, const char *pa
     vs_name(k, &self->s_ut_x, path, "ut_x", 4);
     vs_register_signal(k, &self->s_ut_c, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_ut_c, path, "ut_c", 4);
-    trd_t_register(k, &self->s_ut_vpn, trd_t_zero());
+    ut_vpn_type_register(k, &self->s_ut_vpn, ut_vpn_type_zero());
     win24_type_register(k, &self->s_ut_ppn, win24_type_zero());
     trdvd_t_register(k, &self->s_ut_ring, trdvd_t_zero());
     ut_sel_type_register(k, &self->s_ut_sel, ut_sel_type_zero());

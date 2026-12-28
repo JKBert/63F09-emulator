@@ -158,39 +158,39 @@ static void fifo_63f35_aw4_g1_create(vs_kernel *k, fifo_63f35_aw4_g1 *self, cons
 
 static int64_t f_idx_0(fifo_63f35_aw4 *self, uint64_t a_p)
 {
-    int64_t v_r_56784 = INT64_C(0);
+    int64_t v_r_96144 = INT64_C(0);
     for (int64_t i_1 = INT64_C(0); i_1 <= (self->g_aw - INT64_C(1)); i_1++)
     {
         if ((((a_p >> ((i_1) - 0)) & 1) == 1))
         {
-            v_r_56784 = (v_r_56784 + vs_ipow(INT64_C(2), i_1));
+            v_r_96144 = (v_r_96144 + vs_ipow(INT64_C(2), i_1));
         }
     }
-    return v_r_56784;
+    return v_r_96144;
 }
 
 static uint64_t f_gray_0(fifo_63f35_aw4 *self, uint64_t a_b)
 {
-    uint64_t v_g_55248 = 0;
+    uint64_t v_g_92112 = 0;
     for (int64_t i_3 = INT64_C(0); i_3 <= (self->g_aw - INT64_C(1)); i_3++)
     {
-        v_g_55248 = (v_g_55248 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)((((a_b >> ((i_3) - 0)) & 1) ^ ((a_b >> (((i_3 + INT64_C(1))) - 0)) & 1))) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
+        v_g_92112 = (v_g_92112 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)((((a_b >> ((i_3) - 0)) & 1) ^ ((a_b >> (((i_3 + INT64_C(1))) - 0)) & 1))) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
     }
-    v_g_55248 = (v_g_55248 & ~(UINT64_C(0x1) << 4)) | (((uint64_t)(((a_b >> 4) & 1)) << 4) & (UINT64_C(0x1) << 4));
-    return v_g_55248;
+    v_g_92112 = (v_g_92112 & ~(UINT64_C(0x1) << 4)) | (((uint64_t)(((a_b >> 4) & 1)) << 4) & (UINT64_C(0x1) << 4));
+    return v_g_92112;
 }
 
 static uint64_t f_bin_0(fifo_63f35_aw4 *self, uint64_t a_g)
 {
-    uint64_t v_b_48272 = 0;
-    uint64_t v_p_55088 = 0;
-    v_p_55088 = 0;
+    uint64_t v_b_55216 = 0;
+    uint64_t v_p_92048 = 0;
+    v_p_92048 = 0;
     for (int64_t i_5 = self->g_aw; i_5 >= INT64_C(0); i_5--)
     {
-        v_p_55088 = (v_p_55088 ^ ((a_g >> ((i_5) - 0)) & 1));
-        v_b_48272 = (v_b_48272 & ~((UINT64_C(1)) << ((i_5) - 0))) | (((uint64_t)(v_p_55088) << ((i_5) - 0)) & ((UINT64_C(1)) << ((i_5) - 0)));
+        v_p_92048 = (v_p_92048 ^ ((a_g >> ((i_5) - 0)) & 1));
+        v_b_55216 = (v_b_55216 & ~((UINT64_C(1)) << ((i_5) - 0))) | (((uint64_t)(v_p_92048) << ((i_5) - 0)) & ((UINT64_C(1)) << ((i_5) - 0)));
     }
-    return v_b_48272;
+    return v_b_55216;
 }
 
 static void fifo_63f35_aw4_p0(void *inst)

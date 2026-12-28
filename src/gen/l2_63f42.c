@@ -58,103 +58,103 @@ static void l2_63f42_g0_create(vs_kernel *k, l2_63f42_g0 *self, const char *path
 
 static int64_t f_clog2_0(l2_63f42 *self, int64_t a_n)
 {
-    int64_t v_r_53200 = INT64_C(0);
-    int64_t v_v_53456 = INT64_C(1);
-    while ((v_v_53456 < a_n))
+    int64_t v_r_96944 = INT64_C(0);
+    int64_t v_v_88208 = INT64_C(1);
+    while ((v_v_88208 < a_n))
     {
-        v_v_53456 = (v_v_53456 * INT64_C(2));
-        v_r_53200 = (v_r_53200 + INT64_C(1));
+        v_v_88208 = (v_v_88208 * INT64_C(2));
+        v_r_96944 = (v_r_96944 + INT64_C(1));
     }
-    return v_r_53200;
+    return v_r_96944;
 }
 
 static int64_t f_setof_0(l2_63f42 *self, uint64_t a_a)
 {
-    int64_t v_r_57328 = INT64_C(0);
+    int64_t v_r_63152 = INT64_C(0);
     for (int64_t i_2 = INT64_C(0); i_2 <= ((f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))) - INT64_C(1)); i_2++)
     {
         if ((((a_a >> (((i_2 + INT64_C(3))) - 0)) & 1) == 1))
         {
-            v_r_57328 = (v_r_57328 + vs_ipow(INT64_C(2), i_2));
+            v_r_63152 = (v_r_63152 + vs_ipow(INT64_C(2), i_2));
         }
     }
-    return v_r_57328;
+    return v_r_63152;
 }
 
 static int64_t f_setofl_0(l2_63f42 *self, uint64_t a_l)
 {
-    int64_t v_r_57232 = INT64_C(0);
+    int64_t v_r_63088 = INT64_C(0);
     for (int64_t i_4 = INT64_C(0); i_4 <= ((f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))) - INT64_C(1)); i_4++)
     {
         if ((((a_l >> ((i_4) - 0)) & 1) == 1))
         {
-            v_r_57232 = (v_r_57232 + vs_ipow(INT64_C(2), i_4));
+            v_r_63088 = (v_r_63088 + vs_ipow(INT64_C(2), i_4));
         }
     }
-    return v_r_57232;
+    return v_r_63088;
 }
 
 static uint64_t f_tagof_0(l2_63f42 *self, uint64_t a_a)
 {
-    uint64_t v_t_57584 = 0;
+    uint64_t v_t_63216 = 0;
     for (int64_t i_6 = INT64_C(0); i_6 <= ((((INT64_C(33) - (INT64_C(3))) - (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - INT64_C(1)); i_6++)
     {
-        v_t_57584 = (v_t_57584 & ~((UINT64_C(1)) << ((i_6) - 0))) | (((uint64_t)(((a_a >> ((((i_6 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & 1)) << ((i_6) - 0)) & ((UINT64_C(1)) << ((i_6) - 0)));
+        v_t_63216 = (v_t_63216 & ~((UINT64_C(1)) << ((i_6) - 0))) | (((uint64_t)(((a_a >> ((((i_6 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & 1)) << ((i_6) - 0)) & ((UINT64_C(1)) << ((i_6) - 0)));
     }
-    return v_t_57584;
+    return v_t_63216;
 }
 
 static uint64_t f_addrof_0(l2_63f42 *self, uint64_t a_t, int64_t a_st, int64_t a_kw)
 {
-    uint64_t v_a_56464 = 0;
+    uint64_t v_a_62576 = 0;
     for (int64_t i_14 = INT64_C(0); i_14 <= INT64_C(2); i_14++)
     {
         if ((vs_mod((a_kw / vs_ipow(INT64_C(2), i_14)), INT64_C(2)) == INT64_C(1)))
         {
-            v_a_56464 = (v_a_56464 & ~((UINT64_C(1)) << ((i_14) - 0))) | (((uint64_t)(1) << ((i_14) - 0)) & ((UINT64_C(1)) << ((i_14) - 0)));
+            v_a_62576 = (v_a_62576 & ~((UINT64_C(1)) << ((i_14) - 0))) | (((uint64_t)(1) << ((i_14) - 0)) & ((UINT64_C(1)) << ((i_14) - 0)));
         }
         else
         {
-            v_a_56464 = (v_a_56464 & ~((UINT64_C(1)) << ((i_14) - 0))) | (((uint64_t)(0) << ((i_14) - 0)) & ((UINT64_C(1)) << ((i_14) - 0)));
+            v_a_62576 = (v_a_62576 & ~((UINT64_C(1)) << ((i_14) - 0))) | (((uint64_t)(0) << ((i_14) - 0)) & ((UINT64_C(1)) << ((i_14) - 0)));
         }
     }
     for (int64_t i_16 = INT64_C(0); i_16 <= ((f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))) - INT64_C(1)); i_16++)
     {
         if ((vs_mod((a_st / vs_ipow(INT64_C(2), i_16)), INT64_C(2)) == INT64_C(1)))
         {
-            v_a_56464 = (v_a_56464 & ~((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0))) | (((uint64_t)(1) << (((i_16 + INT64_C(3))) - 0)) & ((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0)));
+            v_a_62576 = (v_a_62576 & ~((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0))) | (((uint64_t)(1) << (((i_16 + INT64_C(3))) - 0)) & ((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0)));
         }
         else
         {
-            v_a_56464 = (v_a_56464 & ~((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0))) | (((uint64_t)(0) << (((i_16 + INT64_C(3))) - 0)) & ((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0)));
+            v_a_62576 = (v_a_62576 & ~((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0))) | (((uint64_t)(0) << (((i_16 + INT64_C(3))) - 0)) & ((UINT64_C(1)) << (((i_16 + INT64_C(3))) - 0)));
         }
     }
     for (int64_t i_18 = INT64_C(0); i_18 <= ((((INT64_C(33) - (INT64_C(3))) - (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - INT64_C(1)); i_18++)
     {
-        v_a_56464 = (v_a_56464 & ~((UINT64_C(1)) << ((((i_18 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0))) | (((uint64_t)(((a_t >> ((i_18) - 0)) & 1)) << ((((i_18 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & ((UINT64_C(1)) << ((((i_18 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)));
+        v_a_62576 = (v_a_62576 & ~((UINT64_C(1)) << ((((i_18 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0))) | (((uint64_t)(((a_t >> ((i_18) - 0)) & 1)) << ((((i_18 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & ((UINT64_C(1)) << ((((i_18 + INT64_C(3)) + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)));
     }
-    return v_a_56464;
+    return v_a_62576;
 }
 
 static uint64_t f_lineof_0(l2_63f42 *self, uint64_t a_t, int64_t a_st)
 {
-    uint64_t v_l_58160 = 0;
+    uint64_t v_l_64272 = 0;
     for (int64_t i_20 = INT64_C(0); i_20 <= ((f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))) - INT64_C(1)); i_20++)
     {
         if ((vs_mod((a_st / vs_ipow(INT64_C(2), i_20)), INT64_C(2)) == INT64_C(1)))
         {
-            v_l_58160 = (v_l_58160 & ~((UINT64_C(1)) << ((i_20) - 0))) | (((uint64_t)(1) << ((i_20) - 0)) & ((UINT64_C(1)) << ((i_20) - 0)));
+            v_l_64272 = (v_l_64272 & ~((UINT64_C(1)) << ((i_20) - 0))) | (((uint64_t)(1) << ((i_20) - 0)) & ((UINT64_C(1)) << ((i_20) - 0)));
         }
         else
         {
-            v_l_58160 = (v_l_58160 & ~((UINT64_C(1)) << ((i_20) - 0))) | (((uint64_t)(0) << ((i_20) - 0)) & ((UINT64_C(1)) << ((i_20) - 0)));
+            v_l_64272 = (v_l_64272 & ~((UINT64_C(1)) << ((i_20) - 0))) | (((uint64_t)(0) << ((i_20) - 0)) & ((UINT64_C(1)) << ((i_20) - 0)));
         }
     }
     for (int64_t i_22 = INT64_C(0); i_22 <= ((((INT64_C(33) - (INT64_C(3))) - (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - INT64_C(1)); i_22++)
     {
-        v_l_58160 = (v_l_58160 & ~((UINT64_C(1)) << (((i_22 + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0))) | (((uint64_t)(((a_t >> ((i_22) - 0)) & 1)) << (((i_22 + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & ((UINT64_C(1)) << (((i_22 + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)));
+        v_l_64272 = (v_l_64272 & ~((UINT64_C(1)) << (((i_22 + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0))) | (((uint64_t)(((a_t >> ((i_22) - 0)) & 1)) << (((i_22 + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)) & ((UINT64_C(1)) << (((i_22 + (f_clog2_0(self, (((((self->g_size_kb * INT64_C(1024)) / INT64_C(64))) / self->g_ways)))))) - 0)));
     }
-    return v_l_58160;
+    return v_l_64272;
 }
 
 static void l2_63f42_p0(void *inst)

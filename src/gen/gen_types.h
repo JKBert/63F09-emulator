@@ -9017,6 +9017,89 @@ static inline int payload_array_type_eq(payload_array_type a, payload_array_type
     return 1;
 }
 
+typedef struct ut_vpn_type
+{
+    uint64_t a[4];
+} ut_vpn_type;
+typedef struct ut_vpn_type_s
+{
+    vs_sig a[4];
+} ut_vpn_type_s;
+
+static inline ut_vpn_type ut_vpn_type_zero(void)
+{
+    ut_vpn_type v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline ut_vpn_type ut_vpn_type_fill(uint64_t e)
+{
+    size_t i;
+    ut_vpn_type v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline ut_vpn_type ut_vpn_type_put(ut_vpn_type v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline ut_vpn_type ut_vpn_type_get(const ut_vpn_type_s *s)
+{
+    size_t i;
+    ut_vpn_type v;
+    for (i = 0; i < 4; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void ut_vpn_type_drive(ut_vpn_type_s *s, ut_vpn_type v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void ut_vpn_type_register(vs_kernel *k, ut_vpn_type_s *s, ut_vpn_type v)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t ut_vpn_type_leaves(ut_vpn_type_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 4; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int ut_vpn_type_eq(ut_vpn_type a, ut_vpn_type b)
+{
+    size_t i;
+    for (i = 0; i < 4; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
 typedef struct ut_sel_type
 {
     uint64_t a[4];
@@ -14763,6 +14846,89 @@ static inline int commutation_matrix_2_eq(commutation_matrix_2 a, commutation_ma
     return 1;
 }
 
+typedef struct std_logic_matrix_15
+{
+    uint64_t a[3];
+} std_logic_matrix_15;
+typedef struct std_logic_matrix_15_s
+{
+    vs_sig a[3];
+} std_logic_matrix_15_s;
+
+static inline std_logic_matrix_15 std_logic_matrix_15_zero(void)
+{
+    std_logic_matrix_15 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_15 std_logic_matrix_15_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_15 v;
+    for (i = 0; i < 3; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_15 std_logic_matrix_15_put(std_logic_matrix_15 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_15 std_logic_matrix_15_get(const std_logic_matrix_15_s *s)
+{
+    size_t i;
+    std_logic_matrix_15 v;
+    for (i = 0; i < 3; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_15_drive(std_logic_matrix_15_s *s, std_logic_matrix_15 v)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_15_register(vs_kernel *k, std_logic_matrix_15_s *s, std_logic_matrix_15 v)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_15_leaves(std_logic_matrix_15_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 3; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_15_eq(std_logic_matrix_15 a, std_logic_matrix_15 b)
+{
+    size_t i;
+    for (i = 0; i < 3; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
 typedef struct fp_unit_in_vector_type_4
 {
     fp_unit_in_type a[4];
@@ -14929,26 +15095,26 @@ static inline int commutation_matrix_3_eq(commutation_matrix_3 a, commutation_ma
     return 1;
 }
 
-typedef struct std_logic_matrix_15
+typedef struct std_logic_matrix_16
 {
     uint64_t a[4];
-} std_logic_matrix_15;
-typedef struct std_logic_matrix_15_s
+} std_logic_matrix_16;
+typedef struct std_logic_matrix_16_s
 {
     vs_sig a[4];
-} std_logic_matrix_15_s;
+} std_logic_matrix_16_s;
 
-static inline std_logic_matrix_15 std_logic_matrix_15_zero(void)
+static inline std_logic_matrix_16 std_logic_matrix_16_zero(void)
 {
-    std_logic_matrix_15 v;
+    std_logic_matrix_16 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_15 std_logic_matrix_15_fill(uint64_t e)
+static inline std_logic_matrix_16 std_logic_matrix_16_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_15 v;
+    std_logic_matrix_16 v;
     for (i = 0; i < 4; i++)
     {
         v.a[i] = e;
@@ -14956,16 +15122,16 @@ static inline std_logic_matrix_15 std_logic_matrix_15_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_15 std_logic_matrix_15_put(std_logic_matrix_15 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_16 std_logic_matrix_16_put(std_logic_matrix_16 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_15 std_logic_matrix_15_get(const std_logic_matrix_15_s *s)
+static inline std_logic_matrix_16 std_logic_matrix_16_get(const std_logic_matrix_16_s *s)
 {
     size_t i;
-    std_logic_matrix_15 v;
+    std_logic_matrix_16 v;
     for (i = 0; i < 4; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -14973,7 +15139,7 @@ static inline std_logic_matrix_15 std_logic_matrix_15_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_15_drive(std_logic_matrix_15_s *s, std_logic_matrix_15 v)
+static inline void std_logic_matrix_16_drive(std_logic_matrix_16_s *s, std_logic_matrix_16 v)
 {
     size_t i;
     for (i = 0; i < 4; i++)
@@ -14982,7 +15148,7 @@ static inline void std_logic_matrix_15_drive(std_logic_matrix_15_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_15_register(vs_kernel *k, std_logic_matrix_15_s *s, std_logic_matrix_15 v)
+static inline void std_logic_matrix_16_register(vs_kernel *k, std_logic_matrix_16_s *s, std_logic_matrix_16 v)
 {
     size_t i;
     for (i = 0; i < 4; i++)
@@ -14991,7 +15157,7 @@ static inline void std_logic_matrix_15_register(vs_kernel *k, std_logic_matrix_1
     }
 }
 
-static inline size_t std_logic_matrix_15_leaves(std_logic_matrix_15_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_16_leaves(std_logic_matrix_16_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -15002,7 +15168,7 @@ static inline size_t std_logic_matrix_15_leaves(std_logic_matrix_15_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_15_eq(std_logic_matrix_15 a, std_logic_matrix_15 b)
+static inline int std_logic_matrix_16_eq(std_logic_matrix_16 a, std_logic_matrix_16 b)
 {
     size_t i;
     for (i = 0; i < 4; i++)
@@ -15095,89 +15261,6 @@ static inline int fp_unit_in_vector_type_5_eq(fp_unit_in_vector_type_5 a, fp_uni
     return 1;
 }
 
-typedef struct std_logic_matrix_16
-{
-    uint64_t a[5];
-} std_logic_matrix_16;
-typedef struct std_logic_matrix_16_s
-{
-    vs_sig a[5];
-} std_logic_matrix_16_s;
-
-static inline std_logic_matrix_16 std_logic_matrix_16_zero(void)
-{
-    std_logic_matrix_16 v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline std_logic_matrix_16 std_logic_matrix_16_fill(uint64_t e)
-{
-    size_t i;
-    std_logic_matrix_16 v;
-    for (i = 0; i < 5; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline std_logic_matrix_16 std_logic_matrix_16_put(std_logic_matrix_16 v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline std_logic_matrix_16 std_logic_matrix_16_get(const std_logic_matrix_16_s *s)
-{
-    size_t i;
-    std_logic_matrix_16 v;
-    for (i = 0; i < 5; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void std_logic_matrix_16_drive(std_logic_matrix_16_s *s, std_logic_matrix_16 v)
-{
-    size_t i;
-    for (i = 0; i < 5; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void std_logic_matrix_16_register(vs_kernel *k, std_logic_matrix_16_s *s, std_logic_matrix_16 v)
-{
-    size_t i;
-    for (i = 0; i < 5; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t std_logic_matrix_16_leaves(std_logic_matrix_16_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 5; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int std_logic_matrix_16_eq(std_logic_matrix_16 a, std_logic_matrix_16 b)
-{
-    size_t i;
-    for (i = 0; i < 5; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
 typedef struct std_logic_matrix_17
 {
     uint64_t a[5];
@@ -15252,6 +15335,89 @@ static inline size_t std_logic_matrix_17_leaves(std_logic_matrix_17_s *s, vs_sig
 }
 
 static inline int std_logic_matrix_17_eq(std_logic_matrix_17 a, std_logic_matrix_17 b)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct std_logic_matrix_18
+{
+    uint64_t a[5];
+} std_logic_matrix_18;
+typedef struct std_logic_matrix_18_s
+{
+    vs_sig a[5];
+} std_logic_matrix_18_s;
+
+static inline std_logic_matrix_18 std_logic_matrix_18_zero(void)
+{
+    std_logic_matrix_18 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_18 std_logic_matrix_18_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_18 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_18 std_logic_matrix_18_put(std_logic_matrix_18 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_18 std_logic_matrix_18_get(const std_logic_matrix_18_s *s)
+{
+    size_t i;
+    std_logic_matrix_18 v;
+    for (i = 0; i < 5; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_18_drive(std_logic_matrix_18_s *s, std_logic_matrix_18 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_18_register(vs_kernel *k, std_logic_matrix_18_s *s, std_logic_matrix_18 v)
+{
+    size_t i;
+    for (i = 0; i < 5; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_18_leaves(std_logic_matrix_18_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 5; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_18_eq(std_logic_matrix_18 a, std_logic_matrix_18 b)
 {
     size_t i;
     for (i = 0; i < 5; i++)
@@ -15344,26 +15510,26 @@ static inline int commutation_matrix_4_eq(commutation_matrix_4 a, commutation_ma
     return 1;
 }
 
-typedef struct std_logic_matrix_18
+typedef struct std_logic_matrix_19
 {
     uint64_t a[5];
-} std_logic_matrix_18;
-typedef struct std_logic_matrix_18_s
+} std_logic_matrix_19;
+typedef struct std_logic_matrix_19_s
 {
     vs_sig a[5];
-} std_logic_matrix_18_s;
+} std_logic_matrix_19_s;
 
-static inline std_logic_matrix_18 std_logic_matrix_18_zero(void)
+static inline std_logic_matrix_19 std_logic_matrix_19_zero(void)
 {
-    std_logic_matrix_18 v;
+    std_logic_matrix_19 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_18 std_logic_matrix_18_fill(uint64_t e)
+static inline std_logic_matrix_19 std_logic_matrix_19_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_18 v;
+    std_logic_matrix_19 v;
     for (i = 0; i < 5; i++)
     {
         v.a[i] = e;
@@ -15371,16 +15537,16 @@ static inline std_logic_matrix_18 std_logic_matrix_18_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_18 std_logic_matrix_18_put(std_logic_matrix_18 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_19 std_logic_matrix_19_put(std_logic_matrix_19 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_18 std_logic_matrix_18_get(const std_logic_matrix_18_s *s)
+static inline std_logic_matrix_19 std_logic_matrix_19_get(const std_logic_matrix_19_s *s)
 {
     size_t i;
-    std_logic_matrix_18 v;
+    std_logic_matrix_19 v;
     for (i = 0; i < 5; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -15388,7 +15554,7 @@ static inline std_logic_matrix_18 std_logic_matrix_18_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_18_drive(std_logic_matrix_18_s *s, std_logic_matrix_18 v)
+static inline void std_logic_matrix_19_drive(std_logic_matrix_19_s *s, std_logic_matrix_19 v)
 {
     size_t i;
     for (i = 0; i < 5; i++)
@@ -15397,7 +15563,7 @@ static inline void std_logic_matrix_18_drive(std_logic_matrix_18_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_18_register(vs_kernel *k, std_logic_matrix_18_s *s, std_logic_matrix_18 v)
+static inline void std_logic_matrix_19_register(vs_kernel *k, std_logic_matrix_19_s *s, std_logic_matrix_19 v)
 {
     size_t i;
     for (i = 0; i < 5; i++)
@@ -15406,7 +15572,7 @@ static inline void std_logic_matrix_18_register(vs_kernel *k, std_logic_matrix_1
     }
 }
 
-static inline size_t std_logic_matrix_18_leaves(std_logic_matrix_18_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_19_leaves(std_logic_matrix_19_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -15417,7 +15583,7 @@ static inline size_t std_logic_matrix_18_leaves(std_logic_matrix_18_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_18_eq(std_logic_matrix_18 a, std_logic_matrix_18 b)
+static inline int std_logic_matrix_19_eq(std_logic_matrix_19 a, std_logic_matrix_19 b)
 {
     size_t i;
     for (i = 0; i < 5; i++)
@@ -15510,26 +15676,26 @@ static inline int fp_unit_in_vector_type_6_eq(fp_unit_in_vector_type_6 a, fp_uni
     return 1;
 }
 
-typedef struct std_logic_matrix_19
+typedef struct std_logic_matrix_20
 {
     uint64_t a[6];
-} std_logic_matrix_19;
-typedef struct std_logic_matrix_19_s
+} std_logic_matrix_20;
+typedef struct std_logic_matrix_20_s
 {
     vs_sig a[6];
-} std_logic_matrix_19_s;
+} std_logic_matrix_20_s;
 
-static inline std_logic_matrix_19 std_logic_matrix_19_zero(void)
+static inline std_logic_matrix_20 std_logic_matrix_20_zero(void)
 {
-    std_logic_matrix_19 v;
+    std_logic_matrix_20 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_19 std_logic_matrix_19_fill(uint64_t e)
+static inline std_logic_matrix_20 std_logic_matrix_20_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_19 v;
+    std_logic_matrix_20 v;
     for (i = 0; i < 6; i++)
     {
         v.a[i] = e;
@@ -15537,16 +15703,16 @@ static inline std_logic_matrix_19 std_logic_matrix_19_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_19 std_logic_matrix_19_put(std_logic_matrix_19 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_20 std_logic_matrix_20_put(std_logic_matrix_20 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_19 std_logic_matrix_19_get(const std_logic_matrix_19_s *s)
+static inline std_logic_matrix_20 std_logic_matrix_20_get(const std_logic_matrix_20_s *s)
 {
     size_t i;
-    std_logic_matrix_19 v;
+    std_logic_matrix_20 v;
     for (i = 0; i < 6; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -15554,7 +15720,7 @@ static inline std_logic_matrix_19 std_logic_matrix_19_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_19_drive(std_logic_matrix_19_s *s, std_logic_matrix_19 v)
+static inline void std_logic_matrix_20_drive(std_logic_matrix_20_s *s, std_logic_matrix_20 v)
 {
     size_t i;
     for (i = 0; i < 6; i++)
@@ -15563,7 +15729,7 @@ static inline void std_logic_matrix_19_drive(std_logic_matrix_19_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_19_register(vs_kernel *k, std_logic_matrix_19_s *s, std_logic_matrix_19 v)
+static inline void std_logic_matrix_20_register(vs_kernel *k, std_logic_matrix_20_s *s, std_logic_matrix_20 v)
 {
     size_t i;
     for (i = 0; i < 6; i++)
@@ -15572,7 +15738,7 @@ static inline void std_logic_matrix_19_register(vs_kernel *k, std_logic_matrix_1
     }
 }
 
-static inline size_t std_logic_matrix_19_leaves(std_logic_matrix_19_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_20_leaves(std_logic_matrix_20_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -15583,7 +15749,7 @@ static inline size_t std_logic_matrix_19_leaves(std_logic_matrix_19_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_19_eq(std_logic_matrix_19 a, std_logic_matrix_19 b)
+static inline int std_logic_matrix_20_eq(std_logic_matrix_20 a, std_logic_matrix_20 b)
 {
     size_t i;
     for (i = 0; i < 6; i++)
@@ -15676,26 +15842,26 @@ static inline int commutation_matrix_5_eq(commutation_matrix_5 a, commutation_ma
     return 1;
 }
 
-typedef struct std_logic_matrix_20
+typedef struct std_logic_matrix_21
 {
     uint64_t a[6];
-} std_logic_matrix_20;
-typedef struct std_logic_matrix_20_s
+} std_logic_matrix_21;
+typedef struct std_logic_matrix_21_s
 {
     vs_sig a[6];
-} std_logic_matrix_20_s;
+} std_logic_matrix_21_s;
 
-static inline std_logic_matrix_20 std_logic_matrix_20_zero(void)
+static inline std_logic_matrix_21 std_logic_matrix_21_zero(void)
 {
-    std_logic_matrix_20 v;
+    std_logic_matrix_21 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_20 std_logic_matrix_20_fill(uint64_t e)
+static inline std_logic_matrix_21 std_logic_matrix_21_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_20 v;
+    std_logic_matrix_21 v;
     for (i = 0; i < 6; i++)
     {
         v.a[i] = e;
@@ -15703,16 +15869,16 @@ static inline std_logic_matrix_20 std_logic_matrix_20_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_20 std_logic_matrix_20_put(std_logic_matrix_20 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_21 std_logic_matrix_21_put(std_logic_matrix_21 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_20 std_logic_matrix_20_get(const std_logic_matrix_20_s *s)
+static inline std_logic_matrix_21 std_logic_matrix_21_get(const std_logic_matrix_21_s *s)
 {
     size_t i;
-    std_logic_matrix_20 v;
+    std_logic_matrix_21 v;
     for (i = 0; i < 6; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -15720,7 +15886,7 @@ static inline std_logic_matrix_20 std_logic_matrix_20_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_20_drive(std_logic_matrix_20_s *s, std_logic_matrix_20 v)
+static inline void std_logic_matrix_21_drive(std_logic_matrix_21_s *s, std_logic_matrix_21 v)
 {
     size_t i;
     for (i = 0; i < 6; i++)
@@ -15729,7 +15895,7 @@ static inline void std_logic_matrix_20_drive(std_logic_matrix_20_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_20_register(vs_kernel *k, std_logic_matrix_20_s *s, std_logic_matrix_20 v)
+static inline void std_logic_matrix_21_register(vs_kernel *k, std_logic_matrix_21_s *s, std_logic_matrix_21 v)
 {
     size_t i;
     for (i = 0; i < 6; i++)
@@ -15738,7 +15904,7 @@ static inline void std_logic_matrix_20_register(vs_kernel *k, std_logic_matrix_2
     }
 }
 
-static inline size_t std_logic_matrix_20_leaves(std_logic_matrix_20_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_21_leaves(std_logic_matrix_21_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -15749,7 +15915,7 @@ static inline size_t std_logic_matrix_20_leaves(std_logic_matrix_20_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_20_eq(std_logic_matrix_20 a, std_logic_matrix_20 b)
+static inline int std_logic_matrix_21_eq(std_logic_matrix_21 a, std_logic_matrix_21 b)
 {
     size_t i;
     for (i = 0; i < 6; i++)
@@ -15842,89 +16008,6 @@ static inline int fp_unit_in_vector_type_7_eq(fp_unit_in_vector_type_7 a, fp_uni
     return 1;
 }
 
-typedef struct std_logic_matrix_21
-{
-    uint64_t a[7];
-} std_logic_matrix_21;
-typedef struct std_logic_matrix_21_s
-{
-    vs_sig a[7];
-} std_logic_matrix_21_s;
-
-static inline std_logic_matrix_21 std_logic_matrix_21_zero(void)
-{
-    std_logic_matrix_21 v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline std_logic_matrix_21 std_logic_matrix_21_fill(uint64_t e)
-{
-    size_t i;
-    std_logic_matrix_21 v;
-    for (i = 0; i < 7; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline std_logic_matrix_21 std_logic_matrix_21_put(std_logic_matrix_21 v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline std_logic_matrix_21 std_logic_matrix_21_get(const std_logic_matrix_21_s *s)
-{
-    size_t i;
-    std_logic_matrix_21 v;
-    for (i = 0; i < 7; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void std_logic_matrix_21_drive(std_logic_matrix_21_s *s, std_logic_matrix_21 v)
-{
-    size_t i;
-    for (i = 0; i < 7; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void std_logic_matrix_21_register(vs_kernel *k, std_logic_matrix_21_s *s, std_logic_matrix_21 v)
-{
-    size_t i;
-    for (i = 0; i < 7; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t std_logic_matrix_21_leaves(std_logic_matrix_21_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 7; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int std_logic_matrix_21_eq(std_logic_matrix_21 a, std_logic_matrix_21 b)
-{
-    size_t i;
-    for (i = 0; i < 7; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
 typedef struct std_logic_matrix_22
 {
     uint64_t a[7];
@@ -15999,6 +16082,89 @@ static inline size_t std_logic_matrix_22_leaves(std_logic_matrix_22_s *s, vs_sig
 }
 
 static inline int std_logic_matrix_22_eq(std_logic_matrix_22 a, std_logic_matrix_22 b)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct std_logic_matrix_23
+{
+    uint64_t a[7];
+} std_logic_matrix_23;
+typedef struct std_logic_matrix_23_s
+{
+    vs_sig a[7];
+} std_logic_matrix_23_s;
+
+static inline std_logic_matrix_23 std_logic_matrix_23_zero(void)
+{
+    std_logic_matrix_23 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_23 std_logic_matrix_23_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_23 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_23 std_logic_matrix_23_put(std_logic_matrix_23 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_23 std_logic_matrix_23_get(const std_logic_matrix_23_s *s)
+{
+    size_t i;
+    std_logic_matrix_23 v;
+    for (i = 0; i < 7; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_23_drive(std_logic_matrix_23_s *s, std_logic_matrix_23 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_23_register(vs_kernel *k, std_logic_matrix_23_s *s, std_logic_matrix_23 v)
+{
+    size_t i;
+    for (i = 0; i < 7; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_23_leaves(std_logic_matrix_23_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 7; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_23_eq(std_logic_matrix_23 a, std_logic_matrix_23 b)
 {
     size_t i;
     for (i = 0; i < 7; i++)
@@ -16091,26 +16257,26 @@ static inline int commutation_matrix_6_eq(commutation_matrix_6 a, commutation_ma
     return 1;
 }
 
-typedef struct std_logic_matrix_23
+typedef struct std_logic_matrix_24
 {
     uint64_t a[7];
-} std_logic_matrix_23;
-typedef struct std_logic_matrix_23_s
+} std_logic_matrix_24;
+typedef struct std_logic_matrix_24_s
 {
     vs_sig a[7];
-} std_logic_matrix_23_s;
+} std_logic_matrix_24_s;
 
-static inline std_logic_matrix_23 std_logic_matrix_23_zero(void)
+static inline std_logic_matrix_24 std_logic_matrix_24_zero(void)
 {
-    std_logic_matrix_23 v;
+    std_logic_matrix_24 v;
     memset(&v, 0, sizeof(v));
     return v;
 }
 
-static inline std_logic_matrix_23 std_logic_matrix_23_fill(uint64_t e)
+static inline std_logic_matrix_24 std_logic_matrix_24_fill(uint64_t e)
 {
     size_t i;
-    std_logic_matrix_23 v;
+    std_logic_matrix_24 v;
     for (i = 0; i < 7; i++)
     {
         v.a[i] = e;
@@ -16118,16 +16284,16 @@ static inline std_logic_matrix_23 std_logic_matrix_23_fill(uint64_t e)
     return v;
 }
 
-static inline std_logic_matrix_23 std_logic_matrix_23_put(std_logic_matrix_23 v, size_t pos, uint64_t e)
+static inline std_logic_matrix_24 std_logic_matrix_24_put(std_logic_matrix_24 v, size_t pos, uint64_t e)
 {
     v.a[pos] = e;
     return v;
 }
 
-static inline std_logic_matrix_23 std_logic_matrix_23_get(const std_logic_matrix_23_s *s)
+static inline std_logic_matrix_24 std_logic_matrix_24_get(const std_logic_matrix_24_s *s)
 {
     size_t i;
-    std_logic_matrix_23 v;
+    std_logic_matrix_24 v;
     for (i = 0; i < 7; i++)
     {
         v.a[i] = s->a[i].cur;
@@ -16135,7 +16301,7 @@ static inline std_logic_matrix_23 std_logic_matrix_23_get(const std_logic_matrix
     return v;
 }
 
-static inline void std_logic_matrix_23_drive(std_logic_matrix_23_s *s, std_logic_matrix_23 v)
+static inline void std_logic_matrix_24_drive(std_logic_matrix_24_s *s, std_logic_matrix_24 v)
 {
     size_t i;
     for (i = 0; i < 7; i++)
@@ -16144,7 +16310,7 @@ static inline void std_logic_matrix_23_drive(std_logic_matrix_23_s *s, std_logic
     }
 }
 
-static inline void std_logic_matrix_23_register(vs_kernel *k, std_logic_matrix_23_s *s, std_logic_matrix_23 v)
+static inline void std_logic_matrix_24_register(vs_kernel *k, std_logic_matrix_24_s *s, std_logic_matrix_24 v)
 {
     size_t i;
     for (i = 0; i < 7; i++)
@@ -16153,7 +16319,7 @@ static inline void std_logic_matrix_23_register(vs_kernel *k, std_logic_matrix_2
     }
 }
 
-static inline size_t std_logic_matrix_23_leaves(std_logic_matrix_23_s *s, vs_sig **out)
+static inline size_t std_logic_matrix_24_leaves(std_logic_matrix_24_s *s, vs_sig **out)
 {
     size_t i;
     size_t n = 0;
@@ -16164,7 +16330,7 @@ static inline size_t std_logic_matrix_23_leaves(std_logic_matrix_23_s *s, vs_sig
     return n;
 }
 
-static inline int std_logic_matrix_23_eq(std_logic_matrix_23 a, std_logic_matrix_23 b)
+static inline int std_logic_matrix_24_eq(std_logic_matrix_24 a, std_logic_matrix_24 b)
 {
     size_t i;
     for (i = 0; i < 7; i++)
@@ -16257,89 +16423,6 @@ static inline int fp_unit_in_vector_type_8_eq(fp_unit_in_vector_type_8 a, fp_uni
     return 1;
 }
 
-typedef struct std_logic_matrix_24
-{
-    uint64_t a[8];
-} std_logic_matrix_24;
-typedef struct std_logic_matrix_24_s
-{
-    vs_sig a[8];
-} std_logic_matrix_24_s;
-
-static inline std_logic_matrix_24 std_logic_matrix_24_zero(void)
-{
-    std_logic_matrix_24 v;
-    memset(&v, 0, sizeof(v));
-    return v;
-}
-
-static inline std_logic_matrix_24 std_logic_matrix_24_fill(uint64_t e)
-{
-    size_t i;
-    std_logic_matrix_24 v;
-    for (i = 0; i < 8; i++)
-    {
-        v.a[i] = e;
-    }
-    return v;
-}
-
-static inline std_logic_matrix_24 std_logic_matrix_24_put(std_logic_matrix_24 v, size_t pos, uint64_t e)
-{
-    v.a[pos] = e;
-    return v;
-}
-
-static inline std_logic_matrix_24 std_logic_matrix_24_get(const std_logic_matrix_24_s *s)
-{
-    size_t i;
-    std_logic_matrix_24 v;
-    for (i = 0; i < 8; i++)
-    {
-        v.a[i] = s->a[i].cur;
-    }
-    return v;
-}
-
-static inline void std_logic_matrix_24_drive(std_logic_matrix_24_s *s, std_logic_matrix_24 v)
-{
-    size_t i;
-    for (i = 0; i < 8; i++)
-    {
-        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline void std_logic_matrix_24_register(vs_kernel *k, std_logic_matrix_24_s *s, std_logic_matrix_24 v)
-{
-    size_t i;
-    for (i = 0; i < 8; i++)
-    {
-        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
-    }
-}
-
-static inline size_t std_logic_matrix_24_leaves(std_logic_matrix_24_s *s, vs_sig **out)
-{
-    size_t i;
-    size_t n = 0;
-    for (i = 0; i < 8; i++)
-    {
-        out[n++] = &s->a[i];
-    }
-    return n;
-}
-
-static inline int std_logic_matrix_24_eq(std_logic_matrix_24 a, std_logic_matrix_24 b)
-{
-    size_t i;
-    for (i = 0; i < 8; i++)
-    {
-        if (!(a.a[i] == b.a[i])) { return 0; }
-    }
-    return 1;
-}
-
 typedef struct std_logic_matrix_25
 {
     uint64_t a[8];
@@ -16414,6 +16497,89 @@ static inline size_t std_logic_matrix_25_leaves(std_logic_matrix_25_s *s, vs_sig
 }
 
 static inline int std_logic_matrix_25_eq(std_logic_matrix_25 a, std_logic_matrix_25 b)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct std_logic_matrix_26
+{
+    uint64_t a[8];
+} std_logic_matrix_26;
+typedef struct std_logic_matrix_26_s
+{
+    vs_sig a[8];
+} std_logic_matrix_26_s;
+
+static inline std_logic_matrix_26 std_logic_matrix_26_zero(void)
+{
+    std_logic_matrix_26 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_26 std_logic_matrix_26_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_26 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_26 std_logic_matrix_26_put(std_logic_matrix_26 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_26 std_logic_matrix_26_get(const std_logic_matrix_26_s *s)
+{
+    size_t i;
+    std_logic_matrix_26 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_26_drive(std_logic_matrix_26_s *s, std_logic_matrix_26 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_26_register(vs_kernel *k, std_logic_matrix_26_s *s, std_logic_matrix_26 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_26_leaves(std_logic_matrix_26_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 8; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_26_eq(std_logic_matrix_26 a, std_logic_matrix_26 b)
 {
     size_t i;
     for (i = 0; i < 8; i++)
@@ -16502,6 +16668,172 @@ static inline int commutation_matrix_7_eq(commutation_matrix_7 a, commutation_ma
     for (i = 0; i < 8; i++)
     {
         if (!std_logic_matrix_9_eq(a.a[i], b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct std_logic_matrix_27
+{
+    uint64_t a[8];
+} std_logic_matrix_27;
+typedef struct std_logic_matrix_27_s
+{
+    vs_sig a[8];
+} std_logic_matrix_27_s;
+
+static inline std_logic_matrix_27 std_logic_matrix_27_zero(void)
+{
+    std_logic_matrix_27 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_27 std_logic_matrix_27_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_27 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_27 std_logic_matrix_27_put(std_logic_matrix_27 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_27 std_logic_matrix_27_get(const std_logic_matrix_27_s *s)
+{
+    size_t i;
+    std_logic_matrix_27 v;
+    for (i = 0; i < 8; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_27_drive(std_logic_matrix_27_s *s, std_logic_matrix_27 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_27_register(vs_kernel *k, std_logic_matrix_27_s *s, std_logic_matrix_27 v)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_27_leaves(std_logic_matrix_27_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 8; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_27_eq(std_logic_matrix_27 a, std_logic_matrix_27 b)
+{
+    size_t i;
+    for (i = 0; i < 8; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
+    }
+    return 1;
+}
+
+typedef struct std_logic_matrix_28
+{
+    uint64_t a[2];
+} std_logic_matrix_28;
+typedef struct std_logic_matrix_28_s
+{
+    vs_sig a[2];
+} std_logic_matrix_28_s;
+
+static inline std_logic_matrix_28 std_logic_matrix_28_zero(void)
+{
+    std_logic_matrix_28 v;
+    memset(&v, 0, sizeof(v));
+    return v;
+}
+
+static inline std_logic_matrix_28 std_logic_matrix_28_fill(uint64_t e)
+{
+    size_t i;
+    std_logic_matrix_28 v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = e;
+    }
+    return v;
+}
+
+static inline std_logic_matrix_28 std_logic_matrix_28_put(std_logic_matrix_28 v, size_t pos, uint64_t e)
+{
+    v.a[pos] = e;
+    return v;
+}
+
+static inline std_logic_matrix_28 std_logic_matrix_28_get(const std_logic_matrix_28_s *s)
+{
+    size_t i;
+    std_logic_matrix_28 v;
+    for (i = 0; i < 2; i++)
+    {
+        v.a[i] = s->a[i].cur;
+    }
+    return v;
+}
+
+static inline void std_logic_matrix_28_drive(std_logic_matrix_28_s *s, std_logic_matrix_28 v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_drive(&s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline void std_logic_matrix_28_register(vs_kernel *k, std_logic_matrix_28_s *s, std_logic_matrix_28 v)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        vs_register_signal(k, &s->a[i], (uint64_t) (v.a[i]));
+    }
+}
+
+static inline size_t std_logic_matrix_28_leaves(std_logic_matrix_28_s *s, vs_sig **out)
+{
+    size_t i;
+    size_t n = 0;
+    for (i = 0; i < 2; i++)
+    {
+        out[n++] = &s->a[i];
+    }
+    return n;
+}
+
+static inline int std_logic_matrix_28_eq(std_logic_matrix_28 a, std_logic_matrix_28 b)
+{
+    size_t i;
+    for (i = 0; i < 2; i++)
+    {
+        if (!(a.a[i] == b.a[i])) { return 0; }
     }
     return 1;
 }

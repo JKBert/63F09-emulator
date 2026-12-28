@@ -190,11 +190,11 @@ struct bac_63f81_n8_g1
     vs_sig s_cpu_mrdy;
     vs_sig s_cpu_dma_breq_n;
     vs_sig s_cpu_halt_n;
-    std_logic_matrix_24_s s_cpu_eirq_n;
+    std_logic_matrix_25_s s_cpu_eirq_n;
     vs_sig s_cpu_rw_n;
     std_logic_matrix_9_s s_cpu_a;
-    std_logic_matrix_25_s s_cpu_d_in;
-    std_logic_matrix_25_s s_cpu_d_out;
+    std_logic_matrix_26_s s_cpu_d_in;
+    std_logic_matrix_26_s s_cpu_d_out;
     vs_sig s_cpu_ba;
     vs_sig s_cpu_bs;
     vs_sig s_cpu_fic;
@@ -216,7 +216,7 @@ struct bac_63f81_n8_g1
     vs_sig s_rem_e_s;
     vs_sig s_core_vclk_on;
     vs_sig s_core_rem_cs;
-    std_logic_matrix_25_s s_core_rem_d_out;
+    std_logic_matrix_26_s s_core_rem_d_out;
     vs_sig s_cfg_d;
     vs_sig s_stopping;
     vs_sig s_reg_configuration;
@@ -233,8 +233,8 @@ struct bac_63f81_n8_g1
     vs_sig s_master_r;
     interrupted_cpu_type_s s_signal_last_interrupted_cpu;
     commutation_matrix_7_s s_ccs_a;
-    std_logic_matrix_25_s s_ccs_rw_n;
-    std_logic_matrix_25_s s_ccs_bus_granted;
+    std_logic_matrix_27_s s_ccs_rw_n;
+    std_logic_matrix_27_s s_ccs_bus_granted;
     std_logic_matrix_12_s s_irq_cpu_mask;
     vs_sig s_irq_sel_v;
     struct bac_63f81_n8_g2 *g_core_0;
@@ -484,13 +484,13 @@ static void bac_63f81_n8_g4_p0(void *inst)
 static void bac_63f81_n8_g4_p1(void *inst)
 {
     bac_63f81_n8_g4 *self = inst;
-    vs_drive_bits(&self->up->up->up->s_ccs_rw_n.a[(self->up->gp_j) - 0], ((self->up->up->gp_i) - 0), (UINT64_C(1)), ((self->up->up->up->s_ccs_rw_n.a[(self->up->up->gp_i) - 0].cur >> ((self->up->up->gp_i) - 0)) & 1));
+    vs_drive_bits(&self->up->up->up->s_ccs_rw_n.a[(self->up->gp_j) - 0], (7 - (self->up->up->gp_i)), (UINT64_C(1)), ((self->up->up->up->s_ccs_rw_n.a[(self->up->up->gp_i) - 0].cur >> (7 - (self->up->up->gp_i))) & 1));
 }
 
 static void bac_63f81_n8_g4_p2(void *inst)
 {
     bac_63f81_n8_g4 *self = inst;
-    vs_drive_bits(&self->up->up->up->s_ccs_bus_granted.a[(self->up->gp_j) - 0], ((self->up->up->gp_i) - 0), (UINT64_C(1)), ((self->up->up->up->s_ccs_bus_granted.a[(self->up->up->gp_i) - 0].cur >> ((self->up->up->gp_i) - 0)) & 1));
+    vs_drive_bits(&self->up->up->up->s_ccs_bus_granted.a[(self->up->gp_j) - 0], (7 - (self->up->up->gp_i)), (UINT64_C(1)), ((self->up->up->up->s_ccs_bus_granted.a[(self->up->up->gp_i) - 0].cur >> (7 - (self->up->up->gp_i))) & 1));
 }
 
 static void bac_63f81_n8_g4_create(vs_kernel *k, bac_63f81_n8_g4 *self, const char *path)
@@ -640,10 +640,10 @@ static void bac_63f81_n8_g2_create(vs_kernel *k, bac_63f81_n8_g2 *self, const ch
     vs_tie_fields(&self->up->s_bus_granted, ((0) + ((7 - (self->gp_i)))) % 64, &self->x21_tie_bus_granted, 0, 1);
     vs_register_signal(k, &self->x22_tie_ccs_address_rw_n_out, (uint64_t) (0));
     vs_name(k, &self->x22_tie_ccs_address_rw_n_out, path, "tie_ccs_address_rw_n_out", 1);
-    vs_tie_fields(&self->x22_tie_ccs_address_rw_n_out, 0, &self->up->s_ccs_rw_n.a[(self->gp_i) - 0], ((0) + (((self->gp_i) - 0))) % 64, 1);
+    vs_tie_fields(&self->x22_tie_ccs_address_rw_n_out, 0, &self->up->s_ccs_rw_n.a[(self->gp_i) - 0], ((0) + ((7 - (self->gp_i)))) % 64, 1);
     vs_register_signal(k, &self->x23_tie_ccs_bus_granted_out, (uint64_t) (0));
     vs_name(k, &self->x23_tie_ccs_bus_granted_out, path, "tie_ccs_bus_granted_out", 1);
-    vs_tie_fields(&self->x23_tie_ccs_bus_granted_out, 0, &self->up->s_ccs_bus_granted.a[(self->gp_i) - 0], ((0) + (((self->gp_i) - 0))) % 64, 1);
+    vs_tie_fields(&self->x23_tie_ccs_bus_granted_out, 0, &self->up->s_ccs_bus_granted.a[(self->gp_i) - 0], ((0) + ((7 - (self->gp_i)))) % 64, 1);
     vs_register_signal(k, &self->x24_tie_mmu_cs, (uint64_t) (0));
     vs_name(k, &self->x24_tie_mmu_cs, path, "tie_mmu_cs", 1);
     vs_tie_fields(&self->up->s_bus_master_is, ((0) + ((7 - (self->gp_i)))) % 64, &self->x24_tie_mmu_cs, 0, 1);
@@ -1381,16 +1381,16 @@ static void bac_63f81_n8_g7_create(vs_kernel *k, bac_63f81_n8_g7 *self, const ch
 
 static uint64_t f_make_cpu_mask_6(bac_63f81_n8_g1 *self, int64_t a_n)
 {
-    uint64_t v_m_18928 = 0;
-    v_m_18928 = UINT64_C(0x0);
+    uint64_t v_m_42000 = 0;
+    v_m_42000 = UINT64_C(0x0);
     for (int64_t i_3 = INT64_C(0); i_3 <= INT64_C(7); i_3++)
     {
         if ((i_3 < a_n))
         {
-            v_m_18928 = (v_m_18928 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)(1) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
+            v_m_42000 = (v_m_42000 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)(1) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
         }
     }
-    return v_m_18928;
+    return v_m_42000;
 }
 
 static uint64_t f_bool_to_bit_6(bac_63f81_n8_g1 *self, uint64_t a_b)
@@ -2264,12 +2264,12 @@ static void bac_63f81_n8_g1_create(vs_kernel *k, bac_63f81_n8_g1 *self, const ch
     vs_name(k, &self->s_cpu_dma_breq_n, path, "cpu_dma_breq_n", 8);
     vs_register_signal(k, &self->s_cpu_halt_n, (uint64_t) (0));
     vs_name(k, &self->s_cpu_halt_n, path, "cpu_halt_n", 8);
-    std_logic_matrix_24_register(k, &self->s_cpu_eirq_n, std_logic_matrix_24_zero());
+    std_logic_matrix_25_register(k, &self->s_cpu_eirq_n, std_logic_matrix_25_zero());
     vs_register_signal(k, &self->s_cpu_rw_n, (uint64_t) (0));
     vs_name(k, &self->s_cpu_rw_n, path, "cpu_rw_n", 8);
     std_logic_matrix_9_register(k, &self->s_cpu_a, std_logic_matrix_9_zero());
-    std_logic_matrix_25_register(k, &self->s_cpu_d_in, std_logic_matrix_25_zero());
-    std_logic_matrix_25_register(k, &self->s_cpu_d_out, std_logic_matrix_25_zero());
+    std_logic_matrix_26_register(k, &self->s_cpu_d_in, std_logic_matrix_26_zero());
+    std_logic_matrix_26_register(k, &self->s_cpu_d_out, std_logic_matrix_26_zero());
     vs_register_signal(k, &self->s_cpu_ba, (uint64_t) (0));
     vs_name(k, &self->s_cpu_ba, path, "cpu_ba", 8);
     vs_register_signal(k, &self->s_cpu_bs, (uint64_t) (0));
@@ -2311,7 +2311,7 @@ static void bac_63f81_n8_g1_create(vs_kernel *k, bac_63f81_n8_g1 *self, const ch
     vs_name(k, &self->s_core_vclk_on, path, "core_vclk_on", 8);
     vs_register_signal(k, &self->s_core_rem_cs, (uint64_t) (0));
     vs_name(k, &self->s_core_rem_cs, path, "core_rem_cs", 8);
-    std_logic_matrix_25_register(k, &self->s_core_rem_d_out, std_logic_matrix_25_zero());
+    std_logic_matrix_26_register(k, &self->s_core_rem_d_out, std_logic_matrix_26_zero());
     vs_register_signal(k, &self->s_cfg_d, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_cfg_d, path, "cfg_d", 8);
     vs_register_signal(k, &self->s_stopping, (uint64_t) (UINT64_C(0x0)));
@@ -2341,8 +2341,8 @@ static void bac_63f81_n8_g1_create(vs_kernel *k, bac_63f81_n8_g1 *self, const ch
     vs_name(k, &self->s_master_r, path, "master_r", 8);
     interrupted_cpu_type_register(k, &self->s_signal_last_interrupted_cpu, interrupted_cpu_type_zero());
     commutation_matrix_7_register(k, &self->s_ccs_a, commutation_matrix_7_zero());
-    std_logic_matrix_25_register(k, &self->s_ccs_rw_n, std_logic_matrix_25_zero());
-    std_logic_matrix_25_register(k, &self->s_ccs_bus_granted, std_logic_matrix_25_zero());
+    std_logic_matrix_27_register(k, &self->s_ccs_rw_n, std_logic_matrix_27_zero());
+    std_logic_matrix_27_register(k, &self->s_ccs_bus_granted, std_logic_matrix_27_zero());
     std_logic_matrix_12_register(k, &self->s_irq_cpu_mask, std_logic_matrix_12_zero());
     vs_register_signal(k, &self->s_irq_sel_v, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_irq_sel_v, path, "irq_sel_v", 27);
@@ -2554,7 +2554,7 @@ static void bac_63f81_n8_g1_create(vs_kernel *k, bac_63f81_n8_g1 *self, const ch
     {
         vs_sig *sens[9];
         size_t n = 0;
-        n += std_logic_matrix_25_leaves(&self->s_cpu_d_out, sens + n);
+        n += std_logic_matrix_26_leaves(&self->s_cpu_d_out, sens + n);
         sens[n++] = &self->s_slac_do;
         vs_register_process(k, bac_63f81_n8_g1_p15, self, sens, n);
     }
@@ -2569,7 +2569,7 @@ static void bac_63f81_n8_g1_create(vs_kernel *k, bac_63f81_n8_g1 *self, const ch
     {
         vs_sig *sens[9];
         size_t n = 0;
-        n += std_logic_matrix_25_leaves(&self->s_cpu_d_out, sens + n);
+        n += std_logic_matrix_26_leaves(&self->s_cpu_d_out, sens + n);
         sens[n++] = &self->s_slac_do;
         vs_register_process(k, bac_63f81_n8_g1_p17, self, sens, n);
     }
@@ -2641,7 +2641,7 @@ static void bac_63f81_n8_g1_create(vs_kernel *k, bac_63f81_n8_g1 *self, const ch
         uint64_t masks[11];
         { size_t j; for (j = 0; j < 11; j++) { masks[j] = UINT64_MAX; } }
         size_t n = 0;
-        n += std_logic_matrix_25_leaves(&self->s_core_rem_d_out, sens + n);
+        n += std_logic_matrix_26_leaves(&self->s_core_rem_d_out, sens + n);
         masks[n] = UINT64_C(0xF000);
         sens[n++] = &self->s_a_bus;
         masks[n] = UINT64_C(0xFFFFF0000);

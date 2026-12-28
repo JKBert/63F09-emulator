@@ -2013,12 +2013,12 @@ static int64_t f_mrdy_source_2(dmc_63f41_n3_g0 *self, uint64_t a_ad)
 
 static void p_advance_2(dmc_63f41_n3_g0 *self, uint64_t a_cs, uint64_t *a_xsv, uint64_t *a_xv1, uint64_t *a_xv2, uint64_t *a_xv3, sla_t *a_xla1, sd_t *a_xd1, sd_t *a_xd2, sd_t *a_xd3, anch_t *a_xanch, uint64_t *a_xlru)
 {
-    int64_t v_s_19056 = INT64_C(0);
-    uint64_t v_found_19728 = 0;
-    uint64_t v_consk_19600 = 0;
-    uint64_t v_m1_19568 = 0;
-    uint64_t v_m2_19792 = 0;
-    uint64_t v_m3_20592 = 0;
+    int64_t v_s_42448 = INT64_C(0);
+    uint64_t v_found_42384 = 0;
+    uint64_t v_consk_42320 = 0;
+    uint64_t v_m1_42288 = 0;
+    uint64_t v_m2_42352 = 0;
+    uint64_t v_m3_42256 = 0;
     for (int64_t i_11 = INT64_C(0); i_11 <= INT64_C(1); i_11++)
     {
         if ((a_cs & (((i_11 == INT64_C(0)) & (self->s_spk0_r.cur == 1)) | ((i_11 == INT64_C(1)) & (self->s_spk1_r.cur == 1)))))
@@ -2034,27 +2034,27 @@ static void p_advance_2(dmc_63f41_n3_g0 *self, uint64_t a_cs, uint64_t *a_xsv, u
     }
     if (self->v68_arrive)
     {
-        v_found_19728 = 0;
+        v_found_42384 = 0;
         for (int64_t i_13 = INT64_C(0); i_13 <= INT64_C(1); i_13++)
         {
-            if ((((v_found_19728 ^ UINT64_C(0x1)) & UINT64_C(0x1)) & ((((*a_xsv) >> (1 - (i_13))) & 1) == 1)))
+            if ((((v_found_42384 ^ UINT64_C(0x1)) & UINT64_C(0x1)) & ((((*a_xsv) >> (1 - (i_13))) & 1) == 1)))
             {
-                v_consk_19600 = (a_cs & (((i_13 == INT64_C(0)) & (self->s_spk0_r.cur == 1)) | ((i_13 == INT64_C(1)) & (self->s_spk1_r.cur == 1))));
-                if (v_consk_19600)
+                v_consk_42320 = (a_cs & (((i_13 == INT64_C(0)) & (self->s_spk0_r.cur == 1)) | ((i_13 == INT64_C(1)) & (self->s_spk1_r.cur == 1))));
+                if (v_consk_42320)
                 {
-                    v_m1_19568 = (((self->s_z0.cur >> (1 - (i_13))) & 1) == 1);
-                    v_m2_19792 = (((self->s_z1.cur >> (1 - (i_13))) & 1) == 1);
-                    v_m3_20592 = (((self->s_z2.cur >> (1 - (i_13))) & 1) == 1);
+                    v_m1_42288 = (((self->s_z0.cur >> (1 - (i_13))) & 1) == 1);
+                    v_m2_42352 = (((self->s_z1.cur >> (1 - (i_13))) & 1) == 1);
+                    v_m3_42256 = (((self->s_z2.cur >> (1 - (i_13))) & 1) == 1);
                 }
                 else
                 {
-                    v_m1_19568 = (((self->s_z1.cur >> (1 - (i_13))) & 1) == 1);
-                    v_m2_19792 = (((self->s_z2.cur >> (1 - (i_13))) & 1) == 1);
-                    v_m3_20592 = (((self->s_z3.cur >> (1 - (i_13))) & 1) == 1);
+                    v_m1_42288 = (((self->s_z1.cur >> (1 - (i_13))) & 1) == 1);
+                    v_m2_42352 = (((self->s_z2.cur >> (1 - (i_13))) & 1) == 1);
+                    v_m3_42256 = (((self->s_z3.cur >> (1 - (i_13))) & 1) == 1);
                 }
-                if (v_m1_19568)
+                if (v_m1_42288)
                 {
-                    v_found_19728 = 1;
+                    v_found_42384 = 1;
                     (*a_xanch).a[(i_13) - 0] = self->s_current_block.cur;
                     (*a_xv1) = ((*a_xv1) & ~((UINT64_C(1)) << (1 - (i_13)))) | (((uint64_t)(f_b2l_2(self, self->v68_arm1)) << (1 - (i_13))) & ((UINT64_C(1)) << (1 - (i_13))));
                     (*a_xd1).a[(i_13) - 0] = self->s_next1_d.cur;
@@ -2064,9 +2064,9 @@ static void p_advance_2(dmc_63f41_n3_g0 *self, uint64_t a_cs, uint64_t *a_xsv, u
                     (*a_xd3).a[(i_13) - 0] = self->s_next3_d.cur;
                     (*a_xlru) = f_b2l_2(self, (i_13 == INT64_C(0)));
                 }
-                else if (v_m2_19792)
+                else if (v_m2_42352)
                 {
-                    v_found_19728 = 1;
+                    v_found_42384 = 1;
                     (*a_xanch).a[(i_13) - 0] = self->s_current_block.cur;
                     (*a_xv1) = ((*a_xv1) & ~((UINT64_C(1)) << (1 - (i_13)))) | (((uint64_t)(f_b2l_2(self, self->v68_arm2)) << (1 - (i_13))) & ((UINT64_C(1)) << (1 - (i_13))));
                     (*a_xd1).a[(i_13) - 0] = self->s_next2_d.cur;
@@ -2075,9 +2075,9 @@ static void p_advance_2(dmc_63f41_n3_g0 *self, uint64_t a_cs, uint64_t *a_xsv, u
                     (*a_xv3) = ((*a_xv3) & ~((UINT64_C(1)) << (1 - (i_13)))) | (((uint64_t)(0) << (1 - (i_13))) & ((UINT64_C(1)) << (1 - (i_13))));
                     (*a_xlru) = f_b2l_2(self, (i_13 == INT64_C(0)));
                 }
-                else if (v_m3_20592)
+                else if (v_m3_42256)
                 {
-                    v_found_19728 = 1;
+                    v_found_42384 = 1;
                     (*a_xanch).a[(i_13) - 0] = self->s_current_block.cur;
                     (*a_xv1) = ((*a_xv1) & ~((UINT64_C(1)) << (1 - (i_13)))) | (((uint64_t)(f_b2l_2(self, self->v68_arm3)) << (1 - (i_13))) & ((UINT64_C(1)) << (1 - (i_13))));
                     (*a_xd1).a[(i_13) - 0] = self->s_next3_d.cur;
@@ -2087,25 +2087,25 @@ static void p_advance_2(dmc_63f41_n3_g0 *self, uint64_t a_cs, uint64_t *a_xsv, u
                 }
             }
         }
-        if (((v_found_19728 ^ UINT64_C(0x1)) & UINT64_C(0x1)))
+        if (((v_found_42384 ^ UINT64_C(0x1)) & UINT64_C(0x1)))
         {
             if (((*a_xlru) == 0))
             {
-                v_s_19056 = INT64_C(0);
+                v_s_42448 = INT64_C(0);
             }
             else
             {
-                v_s_19056 = INT64_C(1);
+                v_s_42448 = INT64_C(1);
             }
-            (*a_xsv) = ((*a_xsv) & ~((UINT64_C(1)) << (1 - (v_s_19056)))) | (((uint64_t)(1) << (1 - (v_s_19056))) & ((UINT64_C(1)) << (1 - (v_s_19056))));
-            (*a_xanch).a[(v_s_19056) - 0] = self->s_current_block.cur;
-            (*a_xla1).a[(v_s_19056) - 0] = self->s_la_buf1.cur;
-            (*a_xv1) = ((*a_xv1) & ~((UINT64_C(1)) << (1 - (v_s_19056)))) | (((uint64_t)(f_b2l_2(self, self->v68_arm1)) << (1 - (v_s_19056))) & ((UINT64_C(1)) << (1 - (v_s_19056))));
-            (*a_xd1).a[(v_s_19056) - 0] = self->s_next1_d.cur;
-            (*a_xv2) = ((*a_xv2) & ~((UINT64_C(1)) << (1 - (v_s_19056)))) | (((uint64_t)(f_b2l_2(self, (self->v68_arm1 & self->v68_arm2))) << (1 - (v_s_19056))) & ((UINT64_C(1)) << (1 - (v_s_19056))));
-            (*a_xd2).a[(v_s_19056) - 0] = self->s_next2_d.cur;
-            (*a_xv3) = ((*a_xv3) & ~((UINT64_C(1)) << (1 - (v_s_19056)))) | (((uint64_t)(f_b2l_2(self, ((self->v68_arm1 & self->v68_arm2) & self->v68_arm3))) << (1 - (v_s_19056))) & ((UINT64_C(1)) << (1 - (v_s_19056))));
-            (*a_xd3).a[(v_s_19056) - 0] = self->s_next3_d.cur;
+            (*a_xsv) = ((*a_xsv) & ~((UINT64_C(1)) << (1 - (v_s_42448)))) | (((uint64_t)(1) << (1 - (v_s_42448))) & ((UINT64_C(1)) << (1 - (v_s_42448))));
+            (*a_xanch).a[(v_s_42448) - 0] = self->s_current_block.cur;
+            (*a_xla1).a[(v_s_42448) - 0] = self->s_la_buf1.cur;
+            (*a_xv1) = ((*a_xv1) & ~((UINT64_C(1)) << (1 - (v_s_42448)))) | (((uint64_t)(f_b2l_2(self, self->v68_arm1)) << (1 - (v_s_42448))) & ((UINT64_C(1)) << (1 - (v_s_42448))));
+            (*a_xd1).a[(v_s_42448) - 0] = self->s_next1_d.cur;
+            (*a_xv2) = ((*a_xv2) & ~((UINT64_C(1)) << (1 - (v_s_42448)))) | (((uint64_t)(f_b2l_2(self, (self->v68_arm1 & self->v68_arm2))) << (1 - (v_s_42448))) & ((UINT64_C(1)) << (1 - (v_s_42448))));
+            (*a_xd2).a[(v_s_42448) - 0] = self->s_next2_d.cur;
+            (*a_xv3) = ((*a_xv3) & ~((UINT64_C(1)) << (1 - (v_s_42448)))) | (((uint64_t)(f_b2l_2(self, ((self->v68_arm1 & self->v68_arm2) & self->v68_arm3))) << (1 - (v_s_42448))) & ((UINT64_C(1)) << (1 - (v_s_42448))));
+            (*a_xd3).a[(v_s_42448) - 0] = self->s_next3_d.cur;
             (*a_xlru) = (((*a_xlru) ^ UINT64_C(0x1)) & UINT64_C(0x1));
         }
     }

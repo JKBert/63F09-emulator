@@ -233,8 +233,8 @@ struct bac_63f81_n3_g1
     vs_sig s_master_r;
     interrupted_cpu_type_s s_signal_last_interrupted_cpu;
     commutation_matrix_2_s s_ccs_a;
-    statb_t_3_s s_ccs_rw_n;
-    statb_t_3_s s_ccs_bus_granted;
+    std_logic_matrix_15_s s_ccs_rw_n;
+    std_logic_matrix_15_s s_ccs_bus_granted;
     std_logic_matrix_12_s s_irq_cpu_mask;
     vs_sig s_irq_sel_v;
     struct bac_63f81_n3_g2 *g_core_0;
@@ -484,13 +484,13 @@ static void bac_63f81_n3_g4_p0(void *inst)
 static void bac_63f81_n3_g4_p1(void *inst)
 {
     bac_63f81_n3_g4 *self = inst;
-    vs_drive_bits(&self->up->up->up->s_ccs_rw_n.a[(self->up->gp_j) - 0], ((self->up->up->gp_i) - 0), (UINT64_C(1)), ((self->up->up->up->s_ccs_rw_n.a[(self->up->up->gp_i) - 0].cur >> ((self->up->up->gp_i) - 0)) & 1));
+    vs_drive_bits(&self->up->up->up->s_ccs_rw_n.a[(self->up->gp_j) - 0], (2 - (self->up->up->gp_i)), (UINT64_C(1)), ((self->up->up->up->s_ccs_rw_n.a[(self->up->up->gp_i) - 0].cur >> (2 - (self->up->up->gp_i))) & 1));
 }
 
 static void bac_63f81_n3_g4_p2(void *inst)
 {
     bac_63f81_n3_g4 *self = inst;
-    vs_drive_bits(&self->up->up->up->s_ccs_bus_granted.a[(self->up->gp_j) - 0], ((self->up->up->gp_i) - 0), (UINT64_C(1)), ((self->up->up->up->s_ccs_bus_granted.a[(self->up->up->gp_i) - 0].cur >> ((self->up->up->gp_i) - 0)) & 1));
+    vs_drive_bits(&self->up->up->up->s_ccs_bus_granted.a[(self->up->gp_j) - 0], (2 - (self->up->up->gp_i)), (UINT64_C(1)), ((self->up->up->up->s_ccs_bus_granted.a[(self->up->up->gp_i) - 0].cur >> (2 - (self->up->up->gp_i))) & 1));
 }
 
 static void bac_63f81_n3_g4_create(vs_kernel *k, bac_63f81_n3_g4 *self, const char *path)
@@ -640,10 +640,10 @@ static void bac_63f81_n3_g2_create(vs_kernel *k, bac_63f81_n3_g2 *self, const ch
     vs_tie_fields(&self->up->s_bus_granted, ((0) + ((2 - (self->gp_i)))) % 64, &self->x21_tie_bus_granted, 0, 1);
     vs_register_signal(k, &self->x22_tie_ccs_address_rw_n_out, (uint64_t) (0));
     vs_name(k, &self->x22_tie_ccs_address_rw_n_out, path, "tie_ccs_address_rw_n_out", 1);
-    vs_tie_fields(&self->x22_tie_ccs_address_rw_n_out, 0, &self->up->s_ccs_rw_n.a[(self->gp_i) - 0], ((0) + (((self->gp_i) - 0))) % 64, 1);
+    vs_tie_fields(&self->x22_tie_ccs_address_rw_n_out, 0, &self->up->s_ccs_rw_n.a[(self->gp_i) - 0], ((0) + ((2 - (self->gp_i)))) % 64, 1);
     vs_register_signal(k, &self->x23_tie_ccs_bus_granted_out, (uint64_t) (0));
     vs_name(k, &self->x23_tie_ccs_bus_granted_out, path, "tie_ccs_bus_granted_out", 1);
-    vs_tie_fields(&self->x23_tie_ccs_bus_granted_out, 0, &self->up->s_ccs_bus_granted.a[(self->gp_i) - 0], ((0) + (((self->gp_i) - 0))) % 64, 1);
+    vs_tie_fields(&self->x23_tie_ccs_bus_granted_out, 0, &self->up->s_ccs_bus_granted.a[(self->gp_i) - 0], ((0) + ((2 - (self->gp_i)))) % 64, 1);
     vs_register_signal(k, &self->x24_tie_mmu_cs, (uint64_t) (0));
     vs_name(k, &self->x24_tie_mmu_cs, path, "tie_mmu_cs", 1);
     vs_tie_fields(&self->up->s_bus_master_is, ((0) + ((2 - (self->gp_i)))) % 64, &self->x24_tie_mmu_cs, 0, 1);
@@ -1381,16 +1381,16 @@ static void bac_63f81_n3_g7_create(vs_kernel *k, bac_63f81_n3_g7 *self, const ch
 
 static uint64_t f_make_cpu_mask_1(bac_63f81_n3_g1 *self, int64_t a_n)
 {
-    uint64_t v_m_57424 = 0;
-    v_m_57424 = UINT64_C(0x0);
+    uint64_t v_m_38288 = 0;
+    v_m_38288 = UINT64_C(0x0);
     for (int64_t i_3 = INT64_C(0); i_3 <= INT64_C(7); i_3++)
     {
         if ((i_3 < a_n))
         {
-            v_m_57424 = (v_m_57424 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)(1) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
+            v_m_38288 = (v_m_38288 & ~((UINT64_C(1)) << ((i_3) - 0))) | (((uint64_t)(1) << ((i_3) - 0)) & ((UINT64_C(1)) << ((i_3) - 0)));
         }
     }
-    return v_m_57424;
+    return v_m_38288;
 }
 
 static uint64_t f_bool_to_bit_1(bac_63f81_n3_g1 *self, uint64_t a_b)
@@ -2341,8 +2341,8 @@ static void bac_63f81_n3_g1_create(vs_kernel *k, bac_63f81_n3_g1 *self, const ch
     vs_name(k, &self->s_master_r, path, "master_r", 3);
     interrupted_cpu_type_register(k, &self->s_signal_last_interrupted_cpu, interrupted_cpu_type_zero());
     commutation_matrix_2_register(k, &self->s_ccs_a, commutation_matrix_2_zero());
-    statb_t_3_register(k, &self->s_ccs_rw_n, statb_t_3_zero());
-    statb_t_3_register(k, &self->s_ccs_bus_granted, statb_t_3_zero());
+    std_logic_matrix_15_register(k, &self->s_ccs_rw_n, std_logic_matrix_15_zero());
+    std_logic_matrix_15_register(k, &self->s_ccs_bus_granted, std_logic_matrix_15_zero());
     std_logic_matrix_12_register(k, &self->s_irq_cpu_mask, std_logic_matrix_12_zero());
     vs_register_signal(k, &self->s_irq_sel_v, (uint64_t) (UINT64_C(0x0)));
     vs_name(k, &self->s_irq_sel_v, path, "irq_sel_v", 27);
