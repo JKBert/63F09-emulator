@@ -181,12 +181,12 @@ static void ctx_store_63f8x_n1_g0_create(vs_kernel *k, ctx_store_63f8x_n1_g0 *se
 
 static int64_t f_clog2_1(ctx_store_63f8x_n1 *self, int64_t a_n)
 {
-    int64_t v_r_3536 = INT64_C(0);
-    while ((vs_ipow(INT64_C(2), v_r_3536) < a_n))
+    int64_t v_r_16496 = INT64_C(0);
+    while ((vs_ipow(INT64_C(2), v_r_16496) < a_n))
     {
-        v_r_3536 = (v_r_3536 + INT64_C(1));
+        v_r_16496 = (v_r_16496 + INT64_C(1));
     }
-    return v_r_3536;
+    return v_r_16496;
 }
 
 static uint64_t f_bsw32_0(ctx_store_63f8x_n1 *self, uint64_t a_v)

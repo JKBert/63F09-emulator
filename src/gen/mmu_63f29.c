@@ -1958,10 +1958,6 @@ static void mmu_63f29_g36_p0(void *inst)
             {
                 vs_drive(&self->up->up->s_lru_array.a[(self->up->gp_r) - 0].a[(self->gp_i) - 0], UINT64_C(0x0));
             }
-            else if ((self->up->up->s_lru_array.a[(self->up->gp_r) - 0].a[(self->gp_i) - 0].cur != UINT64_C(0xFF)))
-            {
-                vs_drive(&self->up->up->s_lru_array.a[(self->up->gp_r) - 0].a[(self->gp_i) - 0], ((self->up->up->s_lru_array.a[(self->up->gp_r) - 0].a[(self->gp_i) - 0].cur + (uint64_t)(INT64_C(1))) & UINT64_C(0xFF)));
-            }
         }
         else if ((((self->up->up->s_req_lruw.cur == 1) & ((int64_t) self->up->up->s_req_lruw_ring.cur == self->up->gp_r)) & ((int64_t) self->up->up->s_req_lruw_idx.cur == self->gp_i)))
         {
@@ -2064,14 +2060,14 @@ static void mmu_63f29_g35_create(vs_kernel *k, mmu_63f29_g35 *self, const char *
 
 static int64_t f_log2i_0(mmu_63f29_g3 *self, int64_t a_n)
 {
-    int64_t v_r_96816 = INT64_C(0);
-    int64_t v_v_96880 = INT64_C(1);
-    while ((v_v_96880 < a_n))
+    int64_t v_r_25616 = INT64_C(0);
+    int64_t v_v_25424 = INT64_C(1);
+    while ((v_v_25424 < a_n))
     {
-        v_v_96880 = (v_v_96880 * INT64_C(2));
-        v_r_96816 = (v_r_96816 + INT64_C(1));
+        v_v_25424 = (v_v_25424 * INT64_C(2));
+        v_r_25616 = (v_r_25616 + INT64_C(1));
     }
-    return v_r_96816;
+    return v_r_25616;
 }
 
 static void mmu_63f29_g3_p0(void *inst)

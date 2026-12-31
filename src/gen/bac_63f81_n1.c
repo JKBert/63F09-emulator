@@ -340,6 +340,12 @@ static void bac_63f81_n1_g1_i0(void *inst)
 static void bac_63f81_n1_g1_p1(void *inst)
 {
     bac_63f81_n1_g1 *self = inst;
+    vs_drive(&self->up->s_reg_ipi, UINT64_C(0x0));
+}
+
+static void bac_63f81_n1_g1_p2(void *inst)
+{
+    bac_63f81_n1_g1 *self = inst;
     if (((((*self->up->p_ba).cur == 1) & ((*self->up->p_bs).cur == 0)) | (self->up->s_core1_waiting.cur == 1)))
     {
         vs_drive(&self->up->s_cores_wait, 1);
@@ -350,37 +356,37 @@ static void bac_63f81_n1_g1_p1(void *inst)
     }
 }
 
-static void bac_63f81_n1_g1_p2(void *inst)
+static void bac_63f81_n1_g1_p3(void *inst)
 {
     bac_63f81_n1_g1 *self = inst;
     vs_drive(&(*self->up->p_e_n), (((*self->up->p_e).cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
 }
 
-static void bac_63f81_n1_g1_p3(void *inst)
+static void bac_63f81_n1_g1_p4(void *inst)
 {
     bac_63f81_n1_g1 *self = inst;
     vs_drive(&(*self->up->p_e_d), (*self->up->p_e).cur);
 }
 
-static void bac_63f81_n1_g1_p4(void *inst)
+static void bac_63f81_n1_g1_p5(void *inst)
 {
     bac_63f81_n1_g1 *self = inst;
     vs_drive(&(*self->up->p_memclk), (((*self->up->p_e).cur ^ UINT64_C(0x1)) & UINT64_C(0x1)));
 }
 
-static void bac_63f81_n1_g1_p5(void *inst)
+static void bac_63f81_n1_g1_p6(void *inst)
 {
     bac_63f81_n1_g1 *self = inst;
     vs_drive(&(*self->up->p_bus_master), (uint64_t)(INT64_C(0)));
 }
 
-static void bac_63f81_n1_g1_p6(void *inst)
+static void bac_63f81_n1_g1_p7(void *inst)
 {
     bac_63f81_n1_g1 *self = inst;
     vs_drive(&(*self->up->p_mmu_d_out), UINT64_C(0xFF));
 }
 
-static void bac_63f81_n1_g1_p7(void *inst)
+static void bac_63f81_n1_g1_p8(void *inst)
 {
     bac_63f81_n1_g1 *self = inst;
     vs_drive(&self->up->s_bac_reg_out, UINT64_C(0x0));
@@ -1030,6 +1036,7 @@ static void bac_63f81_n1_g1_create(vs_kernel *k, bac_63f81_n1_g1 *self, const ch
         sens[n++] = &self->up->s_lock_ok;
         vs_register_process(k, bac_63f81_n1_g1_i0, self, sens, n);
     }
+    vs_register_process(k, bac_63f81_n1_g1_p1, self, NULL, 0);
 
     {
         vs_sig *sens[3];
@@ -1037,13 +1044,6 @@ static void bac_63f81_n1_g1_create(vs_kernel *k, bac_63f81_n1_g1 *self, const ch
         sens[n++] = &(*self->up->p_ba);
         sens[n++] = &(*self->up->p_bs);
         sens[n++] = &self->up->s_core1_waiting;
-        vs_register_process(k, bac_63f81_n1_g1_p1, self, sens, n);
-    }
-
-    {
-        vs_sig *sens[1];
-        size_t n = 0;
-        sens[n++] = &(*self->up->p_e);
         vs_register_process(k, bac_63f81_n1_g1_p2, self, sens, n);
     }
 
@@ -1060,9 +1060,16 @@ static void bac_63f81_n1_g1_create(vs_kernel *k, bac_63f81_n1_g1 *self, const ch
         sens[n++] = &(*self->up->p_e);
         vs_register_process(k, bac_63f81_n1_g1_p4, self, sens, n);
     }
-    vs_register_process(k, bac_63f81_n1_g1_p5, self, NULL, 0);
+
+    {
+        vs_sig *sens[1];
+        size_t n = 0;
+        sens[n++] = &(*self->up->p_e);
+        vs_register_process(k, bac_63f81_n1_g1_p5, self, sens, n);
+    }
     vs_register_process(k, bac_63f81_n1_g1_p6, self, NULL, 0);
     vs_register_process(k, bac_63f81_n1_g1_p7, self, NULL, 0);
+    vs_register_process(k, bac_63f81_n1_g1_p8, self, NULL, 0);
 }
 
 static void bac_63f81_n1_p0(void *inst)
@@ -1535,6 +1542,11 @@ static void bac_63f81_n1_p12(void *inst)
             vs_drive(&self->s_slp_rd, (self->s_sb_cause.cur & UINT64_C(0xFF)));
             break;
         }
+        case UINT64_C(0x6):
+        {
+            vs_drive(&self->s_slp_rd, self->s_reg_ipi.cur);
+            break;
+        }
         case UINT64_C(0x8):
         {
             vs_drive(&self->s_slp_rd, ((self->v12_t >> (24)) & UINT64_C(0xFF)));
@@ -1947,6 +1959,8 @@ void bac_63f81_n1_create(vs_kernel *k, bac_63f81_n1 *self, const char *path, int
     vs_name(k, &self->s_sb_busy, path, "sb_busy", 1);
     vs_register_signal(k, &self->s_slp_rd, (uint64_t) (0));
     vs_name(k, &self->s_slp_rd, path, "slp_rd", 8);
+    vs_register_signal(k, &self->s_reg_ipi, (uint64_t) (0));
+    vs_name(k, &self->s_reg_ipi, path, "reg_ipi", 8);
     vs_register_signal(k, &self->s_sa_l1, (uint64_t) (0));
     vs_name(k, &self->s_sa_l1, path, "sa_l1", 27);
     vs_register_signal(k, &self->s_sa_l2, (uint64_t) (0));
@@ -2247,7 +2261,7 @@ void bac_63f81_n1_create(vs_kernel *k, bac_63f81_n1 *self, const char *path, int
     }
 
     {
-        vs_sig *sens[10];
+        vs_sig *sens[11];
         size_t n = 0;
         sens[n++] = &(*self->p_a);
         sens[n++] = &self->s_sb_mode;
@@ -2259,6 +2273,7 @@ void bac_63f81_n1_create(vs_kernel *k, bac_63f81_n1 *self, const char *path, int
         sens[n++] = &self->s_sb_ttog;
         sens[n++] = &self->s_sb_ta2;
         sens[n++] = &self->s_sb_cnt;
+        sens[n++] = &self->s_reg_ipi;
         vs_register_process(k, bac_63f81_n1_p12, self, sens, n);
     }
 

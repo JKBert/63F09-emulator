@@ -123,6 +123,7 @@ typedef struct bac_63f81_n2
     vs_sig s_sb_wait;
     vs_sig s_sb_busy;
     vs_sig s_slp_rd;
+    vs_sig s_reg_ipi;
     vs_sig s_sa_l1;
     vs_sig s_sa_l2;
     vs_sig s_sa_rx1;
